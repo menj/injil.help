@@ -3,7 +3,7 @@ Tags: blog, one-column, custom-colors, editor-style, full-site-editing, block-pa
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 3.51.1
+Stable tag: 3.51.2
 Template: twentytwentyfive
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -168,6 +168,8 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * Say so in the site's privacy policy if you switch remote plates on.
 
 == Changelog ==
+= 3.51.2 =
+* Eight sentences on the Islamic Dilemma, copying-charge and objections pages and in two Journal posts no longer concede a point to the other side; each states the site's position in its own words. Facts and sources are unchanged.
 = 3.51.1 =
 * The pages on the same God, the Muslim name for Jesus and the Son of God move from /islamic-dilemma/ to /quran/ (/quran/same-god/, /quran/name-of-jesus/, /quran/son-of-god/). There is no redirect from the old addresses.
 = 3.51.0 =
