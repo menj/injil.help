@@ -2,6 +2,15 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.51.2
+
+The pages answer critics without conceding them a point, as the rule of 30 November 2026 in `SSOT.md` requires.
+
+- Changed: on the Islamic Dilemma page, four sentences that credited the historical reply or the argument's proponents with being right, or called a question fair, now state the site's position in its own words: the Qur'an does not say the earlier scripture was lost; Gabriel Said Reynolds has written that the Qur'an stands closer to the New Testament than the New Testament stands to the Hebrew Bible; the first half of the reply on "son of God" holds; the Muslim reading of the texts on Aḥmad stands on the texts themselves.
+- Changed: on the copying-charge page the heading "What can be conceded" is now "What the Qur'an's first hearers already knew", over the same paragraph. On the objections page the Oasis video's objection is introduced "as the video makes it".
+- Changed: two Journal posts lose their concessions. The post on "a word from God" goes straight to the answer, and the post on Codex Sinaiticus states the textual critics' view of it as a fact, then answers what it cannot prove.
+- Every fact, quotation and source on these pages is unchanged. "Stated fairly" stays in the excerpts and front-page lines, where it describes how accurately the site quotes the other side.
+
 ## 3.51.1
 
 The three question pages move to the Qur'an section.
