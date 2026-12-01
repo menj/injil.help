@@ -2,6 +2,11 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.51.6
+
+The header menu can be read.
+
+- Fixed: the Arabic and Greek line under each label in the header menu was set at 14px and 12px beside a 15px label, too small to read, and the Arabic had no room for its vowel marks. The label is now 16px, the Greek 15px and the Arabic 21px with a line height of 1.7. The menu still fits beside the title at 1180px, and below that width it collapses to the button, and the open menu on a phone keeps its own sizes.
 ## 3.51.5
 
 Images open in a lightbox.
