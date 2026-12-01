@@ -3,7 +3,7 @@ Tags: blog, one-column, custom-colors, editor-style, full-site-editing, block-pa
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 3.51.11
+Stable tag: 3.51.12
 Template: twentytwentyfive
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -168,6 +168,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * Say so in the site's privacy policy if you switch remote plates on.
 
 == Changelog ==
+= 3.51.12 =
+* On the page on the copying charge, the sentence on stories of Mary before the Qur'an is a plain statement of fact; it no longer says the site "accepts" it.
+* A theme update uploaded over FTP no longer leaves old page text behind when an admin screen loads before the data files have arrived.
 = 3.51.11 =
 * The answer to “Jesus’ crucifixion is certain history” on the objections page no longer opens with “Agreed”; it states what the Qur’an says (4:157-158).
 = 3.51.10 =

@@ -33,7 +33,7 @@ A block child theme of Twenty Twenty-Five built for one site, The Rightly-Guided
 |---|---|
 | Type | Block theme (theme.json v3), child of `twentytwentyfive` |
 | Folder, text domain, pattern prefix | `injil-help` |
-| Version | `Version:` in `style.css` = `INJIL_HELP_VERSION` in `functions.php` (3.51.11) |
+| Version | `Version:` in `style.css` = `INJIL_HELP_VERSION` in `functions.php` (3.51.12) |
 | PHP in `inc/` | options, social, progress, unlist, unlist-admin, search-permalinks, starter-content, journal, starter-content-pages, gospel-islam, quran-jesus, tafsir, images, seo, schema, schema-content, schema-extend, rank-math, share, contextual-links, login, security, security-detector, error-pages, error-page-html, article (26 files) |
 | Data | `inc/data/` 2.6 MB of JSON: 187 starter pages, the 12 Journal posts (`posts.json`), the gospel narrative, the Qur'anic passages, Thomas (woven sections and two full texts), the infancy gospels, the substitution witnesses, eight commentaries (315,000 words) |
 | Front-end assets | `style.css` 32 KB; `assets/css/ornament.css` 12 KB, `share.css` 3 KB, `bible.css` 3 KB, `login.css` 7 KB, `journal.css` 2 KB, `responsive.css` 2 KB, `justify.css` 1 KB, `toc.css`, `article.css`, `progress.css`, `security.css` (each loaded only where it applies) (phone header, touch targets, focus ring, loaded on every view); `assets/js/ornament.js` 3 KB, `share.js` 2 KB, `progress.js`, and on the admin screens `admin.js`, `security.js` (the Security tools' own forms) and `unlist-admin.js`; all plain, no build step |
@@ -182,7 +182,7 @@ Five tokens serve the Bible layout of the gospel sections, emitted by `injil_hel
 3. Suppresses revisions (`wp_revisions_to_keep` → 0) for the run.
 4. For each definition, in order: finds the page by path (`get_page_by_path`, trashed pages ignored); builds content (`injil_help_page_content()`: the pattern's content, or the parsed body); slashes it; inserts it if missing; if present and `$overwrite`, rewrites it only when the stored content differs and the page is not edited (or `$force`); sets `post_parent` from the path; stores `md5` of the written content in post meta `_injil_help_hash`.
 5. Sets pretty permalinks if the structure is empty and flushes rules only in that case.
-6. Stamps `injil_help_populated` with the version, only when no page failed, and releases the lock.
+6. Stamps `injil_help_populated` with the version and `injil_help_populated_data` with `injil_help_data_fingerprint()`, only when no page failed, and releases the lock. An admin load whose fingerprint differs from the stamped one starts the job again, so a JSON file that reaches the server after the stamp still updates its pages.
 
 `injil_help_page_is_edited()` compares the stored hash with the current content; a mismatch means the owner edited the page. Entry points:
 
@@ -342,7 +342,7 @@ Constants, each optional, set in `wp-config.php`:
 | `INJIL_HELP_SPAM_THRESHOLD` | spam score at which a post is held (default 3) |
 | `INJIL_HELP_SCHEMA_AUTHOR_NAME`, `INJIL_HELP_SCHEMA_AUTHOR_URL` | the schema author, defined in `inc/schema.php` unless set first (`SSOT.md`, Structured data and SEO) |
 
-Actions used: `after_switch_theme`, `admin_init`, `admin_post_injil_help_populate`, `admin_menu`, `admin_enqueue_scripts`, `enqueue_block_assets`, `wp_enqueue_scripts`, `wp_head`, `init`, `after_setup_theme`. Options written: `injil_help_options`, `injil_help_populated`, `injil_help_populating`. Post meta: `_injil_help_hash`.
+Actions used: `after_switch_theme`, `admin_init`, `admin_post_injil_help_populate`, `admin_menu`, `admin_enqueue_scripts`, `enqueue_block_assets`, `wp_enqueue_scripts`, `wp_head`, `init`, `after_setup_theme`. Options written: `injil_help_options`, `injil_help_populated`, `injil_help_populated_data`, `injil_help_populating`. Post meta: `_injil_help_hash`.
 
 ## Performance
 
