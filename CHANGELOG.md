@@ -2,6 +2,12 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.51.5
+
+Images open in a lightbox.
+
+- Changed: a click on a plate or featured image opens the image larger in a dialog (`assets/js/lightbox.js`, `assets/css/lightbox.css`) instead of following the link to Wikimedia Commons, Pexels or Pixabay. The source link stays in the caption, and the dialog repeats it. Escape, a click outside the image or the close button shuts it. A click with Ctrl, Cmd, Shift or Alt still follows the link. Without `<dialog>` support the link works as before.
+
 ## 3.51.4
 
 The plate sits beside the page head text.
