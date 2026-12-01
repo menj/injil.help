@@ -2,6 +2,12 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.51.10
+
+One more objection answered.
+
+- Added: an entry on `resources/objections` for the Christian reply, made in a video debate on the Islamic Dilemma, to the Muslim answers that rest on the rabbis and an oral Torah, on an Injīl older than the gospels, and on an appeal to mystery. It answers the written scroll of Medina (Muslim 1699), the Christians of Najrān and 85:4-10, the manuscripts, the Qur’an’s mention of Muḥammad in the Torah and the Gospel, and the Ebionites. The speakers are not named.
+
 ## 3.51.9
 
 Tighter vertical spacing.
