@@ -32,7 +32,7 @@ function injil_help_option_defaults() {
 		'animate'          => 1,
 		'parallax'         => 'strong',
 		'gospel_layout'    => 'columns',
-		'content_width'    => 'reading',
+		'content_width'    => 'wide',
 		'toc_auto'         => 0,
 		'justify'          => 1,
 		'justify_scope'    => 'all',
@@ -106,7 +106,7 @@ function injil_help_sanitize_options( $in ) {
 	$out['animate']          = empty( $in['animate'] ) ? 0 : 1;
 	$out['parallax']         = injil_help_pick( $in, 'parallax', array( 'strong', 'gentle', 'off' ), 'strong' );
 	$out['gospel_layout']    = injil_help_pick( $in, 'gospel_layout', array( 'columns', 'single', 'plain' ), 'columns' );
-	$out['content_width']    = injil_help_pick( $in, 'content_width', array( 'reading', 'wide', 'full' ), 'reading' );
+	$out['content_width']    = injil_help_pick( $in, 'content_width', array( 'reading', 'wide', 'full' ), 'wide' );
 	$out['toc_auto']         = empty( $in['toc_auto'] ) ? 0 : 1;
 	$out['justify']          = empty( $in['justify'] ) ? 0 : 1;
 	$out['justify_scope']    = injil_help_pick( $in, 'justify_scope', array( 'all', 'posts' ), 'all' );
@@ -217,6 +217,25 @@ add_action(
 			update_option( INJIL_HELP_OPTION, $saved );
 		}
 		update_option( 'injil_help_width_312', 1, false );
+	}
+);
+
+/**
+ * 3.51.8 makes the wide page the default. A site still on the former default, the reading column,
+ * moves to it once; anyone who then picks the reading column again under Theme Options keeps it.
+ */
+add_action(
+	'init',
+	function () {
+		if ( get_option( 'injil_help_width_3518' ) ) {
+			return;
+		}
+		$saved = get_option( INJIL_HELP_OPTION );
+		if ( is_array( $saved ) && 'reading' === ( $saved['content_width'] ?? '' ) ) {
+			$saved['content_width'] = 'wide';
+			update_option( INJIL_HELP_OPTION, $saved );
+		}
+		update_option( 'injil_help_width_3518', 1, false );
 	}
 );
 
@@ -543,11 +562,11 @@ function injil_help_render_options() {
 					'content_width',
 					__( 'Content width', 'injil-help' ),
 					array(
-						'reading' => array( __( 'Reading column', 'injil-help' ), __( '720px of text under the 1240px header, footer and grids (default).', 'injil-help' ), 'dashicons-align-center' ),
-						'wide'    => array( __( 'Wide', 'injil-help' ), __( '1240px, the width of the header and footer.', 'injil-help' ), 'dashicons-align-wide' ),
+						'reading' => array( __( 'Reading column', 'injil-help' ), __( '720px of text under the 1240px header, footer and grids.', 'injil-help' ), 'dashicons-align-center' ),
+						'wide'    => array( __( 'Wide', 'injil-help' ), __( '1240px, the width of the header and footer (default).', 'injil-help' ), 'dashicons-align-wide' ),
 						'full'    => array( __( 'Full width', 'injil-help' ), __( 'Grids, tables and the header fill the page between the side gutters.', 'injil-help' ), 'dashicons-editor-expand' ),
 					),
-					__( 'How wide the page may run. The reading column is the default: 720px of text under the 1240px header, footer, front page and grids. Wide lets the page run to 1240px, and full width to the side gutters. In every case running text stops at a readable measure of about 46rem, and tables and plates marked wide fill the width.', 'injil-help' )
+					__( 'How wide the page may run. Wide is the default: the page runs to 1240px, the width of the header and footer, with running text held to a readable measure at the left edge. The reading column is 720px of text under the 1240px header, footer, front page and grids, and full width to the side gutters. In every case running text stops at a readable measure of about 46rem, and tables and plates marked wide fill the width.', 'injil-help' )
 				);
 				injil_help_ui_toggle( $o, 'toc_auto', __( 'Add a contents list to long pages', 'injil-help' ), __( 'A list of links to the sections, after the breadcrumb row, on every page with 4 or more level-two headings. Put [auto_toc] in a page to place the list yourself.', 'injil-help' ) );
 				injil_help_ui_card_close();

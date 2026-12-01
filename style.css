@@ -5,7 +5,7 @@ Description: Custom child theme of Twenty Twenty-Five built for one site, The Ri
 Author: MENJ
 Author URI: https://menj.blog
 Template: twentytwentyfive
-Version: 3.51.6
+Version: 3.51.8
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 7.4
@@ -321,6 +321,8 @@ body .wp-block-post-content :where(p,li),body .ih-section-head > :where(p){max-w
 
 /* Manuscript plates from Wikimedia Commons */
 .ih-plate{margin:var(--wp--preset--spacing--20) 0 0 !important}
+/* A plate in the page body fills the reading column, as wide as the text above and below it. */
+.wp-block-post-content > .ih-plate{width:100%;max-width:min(var(--ih-measure),100%);margin-left:0 !important;margin-right:auto !important}
 .ih-plate img{border-radius:var(--ih-r-md);background:var(--wp--preset--color--accent-5);box-shadow:0 0 0 6px var(--wp--preset--color--accent-5);width:100%;height:auto;max-height:420px;object-fit:cover}
 .ih-plate figcaption{font-size:13px;line-height:1.45;color:var(--wp--preset--color--muted);text-align:left;margin-top:12px}
 .ih-cover .ih-plate img{box-shadow:0 0 0 6px var(--wp--preset--color--green-deep);background:var(--wp--preset--color--green-deep);max-height:none}
@@ -387,6 +389,9 @@ body .wp-block-post-content :where(p,li),body .ih-section-head > :where(p){max-w
 /* Saying status marks: agree, beyond the measure, unclear, conflict, not needed */
 .ih-s{list-style:none;margin-inline-start:0;padding:.55em .9em;border-inline-start:4px solid var(--ih-mark,var(--wp--preset--color--accent-6));background:var(--ih-tint,transparent);border-radius:0 var(--ih-r-sm) var(--ih-r-sm) 0;margin-bottom:.5em}
 .ih-badge{display:inline-block;font-family:var(--ih-sans);font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:.1em .6em;margin-inline-end:.5em;border-radius:var(--ih-r-pill);background:var(--ih-mark);color:var(--wp--preset--color--base);vertical-align:.1em}
+.wp-block-post-content ul:has(> .ih-s){padding-inline-start:0}
+/* The marks are short labels with a badge: ragged, not stretched. */
+.wp-block-post-content .ih-s{text-align:start !important;hyphens:manual !important}
 .ih-s-agree{--ih-mark:var(--wp--preset--color--accent-1);--ih-tint:var(--wp--preset--color--green-tint)}
 .ih-s-beyond{--ih-mark:var(--wp--preset--color--accent-4);--ih-tint:var(--wp--preset--color--lapis-tint)}
 .ih-s-unclear{--ih-mark:var(--ih-gold-ink);--ih-tint:var(--wp--preset--color--gold-tint)}
