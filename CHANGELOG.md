@@ -2,6 +2,12 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.51.12
+
+A concession removed.
+
+- Changed: on `resources/borrowing`, under "What the Qur'an's first hearers already knew", "This website accepts that stories of Mary circulated before the Qur'an" now reads "Stories of Mary circulated before the Qur'an", a statement of fact in the site's own voice. No fact or source changes.
+
 ## 3.51.11
 
 A concession removed.
