@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'INJIL_HELP_VERSION', '3.51.3' );
+define( 'INJIL_HELP_VERSION', '3.51.6' );
 
 /**
  * The theme's PHP files in inc/, in the order functions.php loads them. The files they pull in
@@ -117,6 +117,9 @@ add_action(
 				wp_enqueue_script( 'injil-help-ornament', get_stylesheet_directory_uri() . '/assets/js/ornament.js', array(), INJIL_HELP_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 			}
 		}
+		// Image lightbox: a click on a plate opens it larger instead of leaving for the source.
+		wp_enqueue_style( 'injil-help-lightbox', get_stylesheet_directory_uri() . '/assets/css/lightbox.css', array( 'injil-help' ), INJIL_HELP_VERSION );
+		wp_enqueue_script( 'injil-help-lightbox', get_stylesheet_directory_uri() . '/assets/js/lightbox.js', array(), INJIL_HELP_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		// Phone layout, touch targets and the focus ring; after the ornament so its rules come last.
 		wp_enqueue_style( 'injil-help-responsive', get_stylesheet_directory_uri() . '/assets/css/responsive.css', array( 'injil-help' ), INJIL_HELP_VERSION );
 	}

@@ -5,7 +5,7 @@ Description: Custom child theme of Twenty Twenty-Five built for one site, The Ri
 Author: MENJ
 Author URI: https://menj.blog
 Template: twentytwentyfive
-Version: 3.51.3
+Version: 3.51.6
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 7.4
@@ -210,6 +210,12 @@ p.ih-cite{margin:0;font-size:13px;color:var(--wp--preset--color--muted)}
 @media (min-width:641px){.ih-section > .ih-entries:not(.ih-entries-list){grid-template-columns:repeat(3,minmax(0,1fr)) !important}.ih-answers:not(.ih-answers-list){grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
 @media (min-width:1200px){.ih-answers:not(.ih-answers-list){grid-template-columns:repeat(4,minmax(0,1fr)) !important}}
 .ih-section-head > * + *{margin-block-start:var(--wp--preset--spacing--10)}
+/* Section heads with a plate: the text on the left, the plate beside it on the right, from 900px. Below that the plate stacks under the text. */
+@media (min-width:900px){
+.ih-section-head:has(> .ih-plate){display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,360px);column-gap:var(--wp--preset--spacing--40);row-gap:0;align-items:start}
+.ih-section-head:has(> .ih-plate) > *{grid-column:1}
+.ih-section-head:has(> .ih-plate) > .ih-plate{grid-column:2;grid-row:1 / span 99;margin:0 !important}
+}
 .ih-section-head h1,.ih-section-head h2{margin-top:6px}
 .ih-section-head h2{font-size:40px;line-height:1.05}
 .ih-section-head h2 a{color:inherit;text-decoration:none}
@@ -249,9 +255,9 @@ p.ih-cite{margin:0;font-size:13px;color:var(--wp--preset--color--muted)}
 .ih-width-full{--wp--style--global--content-size:none;--wp--style--global--wide-size:none}
 .ih-width-full .is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)),.ih-width-full .is-layout-constrained > .alignwide{max-width:none}
 .ih-width-full .ih-aside,.ih-width-full .ih-overview{max-width:none}
-/* A readable measure for running text in every width: paragraphs, lists, headings, folds, capsules and asides stop at about 46rem however wide the page runs; grids, tables, plates, the hero and the diagram keep the full width. Direct children of the content are centred by the constrained layout; text inside wide bands stays where it starts. */
+/* A readable measure for running text in every width: paragraphs, lists, headings, folds, capsules and asides stop at about 46rem however wide the page runs; grids, tables, plates, the hero and the diagram keep the full width. Direct children of the content start at the left edge, in line with the page head; text inside wide bands stays where it starts. */
 :root{--ih-measure:46rem}
-body .wp-block-post-content.is-layout-constrained > :where(p,ul,ol,h2,h3,h4,h5,h6,blockquote,.wp-block-details,.wp-block-quote,.is-style-answer-capsule,.ih-aside,.ih-overview){max-width:min(var(--ih-measure),100%)}
+body .wp-block-post-content.is-layout-constrained > :where(p,ul,ol,h2,h3,h4,h5,h6,blockquote,.wp-block-details,.wp-block-quote,.is-style-answer-capsule,.ih-aside,.ih-overview){max-width:min(var(--ih-measure),100%);margin-left:0 !important;margin-right:auto !important}
 body .wp-block-post-content :where(p,li),body .ih-section-head > :where(p){max-width:var(--ih-measure)}
 .ih-aside{border:1.5px solid var(--wp--preset--color--accent-3);border-radius:var(--ih-r-md);padding:18px 22px;max-width:760px;margin-top:var(--wp--preset--spacing--30) !important}
 .ih-aside > * + *{margin-top:8px}
@@ -362,7 +368,7 @@ body .wp-block-post-content :where(p,li),body .ih-section-head > :where(p){max-w
 
 /* Header menu: the Arabic and Greek line under each label was 14px and 12px, too small to read beside a 15px label. The label,
    the Greek and the Arabic are larger; the Arabic has the line height its vowel marks need. The menu still fits beside the title
-   at 1180px, where it collapses to the button below. */
+   at 1180px; below that it collapses to the button. */
 .ih-nav .wp-block-navigation-item__content{font-size:16px}
 .ih-nav .ih-gloss{font-size:15px;letter-spacing:.06em;line-height:1.45}
 .ih-nav .ih-gloss.ih-ar{font-size:21px;line-height:1.7;letter-spacing:0}
