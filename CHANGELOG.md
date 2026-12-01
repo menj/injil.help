@@ -2,6 +2,24 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.51.11
+
+A concession removed.
+
+- Changed: on `resources/objections` the reply to “Jesus’ crucifixion is certain history” opened with “Agreed”. It now states what the Qur’an says, that they did not kill him and did not crucify him and that God raised him (4:157-158), and points to the page on the end of his earthly mission. No fact or source changes.
+
+## 3.51.10
+
+One more objection answered.
+
+- Added: an entry on `resources/objections` for the Christian reply, made in a video debate on the Islamic Dilemma, to the Muslim answers that rest on the rabbis and an oral Torah, on an Injīl older than the gospels, and on an appeal to mystery. It answers the written scroll of Medina (Muslim 1699), the Christians of Najrān and 85:4-10, the manuscripts, the Qur’an’s mention of Muḥammad in the Torah and the Gospel, and the Ebionites. The speakers are not named.
+
+## 3.51.9
+
+Tighter vertical spacing.
+
+- Changed: the page padding above and below the main column drops from the largest step (up to 80px) to the next (up to 48px); the rule under the page title and the breadcrumb row sit closer to what follows; second-level headings in the text start 24px below the block above, third- and fourth-level headings 16px. CSS only.
+
 ## 3.51.8
 
 Wide is the default page width.
