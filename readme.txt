@@ -3,7 +3,7 @@ Tags: blog, one-column, custom-colors, editor-style, full-site-editing, block-pa
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 3.51.2
+Stable tag: 3.51.5
 Template: twentytwentyfive
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -168,6 +168,12 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * Say so in the site's privacy policy if you switch remote plates on.
 
 == Changelog ==
+= 3.51.5 =
+* A click on a plate or featured image opens it larger in a lightbox instead of leaving for the source. The source link stays in the caption.
+= 3.51.4 =
+* On the four section pages that carry a manuscript plate, the plate now sits beside the heading and introduction on screens 900 pixels wide and up, instead of under them.
+= 3.51.3 =
+* Reading text on wide pages now starts at the left edge of the page head instead of floating in the middle of it.
 = 3.51.2 =
 * Eight sentences on the Islamic Dilemma, copying-charge and objections pages and in two Journal posts no longer concede a point to the other side; each states the site's position in its own words. Facts and sources are unchanged.
 = 3.51.1 =

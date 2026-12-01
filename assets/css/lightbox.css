@@ -1,0 +1,11 @@
+/* Image lightbox (assets/js/lightbox.js). A plate that opens it shows a zoom cursor. */
+.ih-plate a:has(> img),.wp-block-post-featured-image a:has(> img){cursor:zoom-in}
+.ih-lightbox{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;overflow:hidden}
+.ih-lightbox::backdrop{background:rgba(20,18,14,.88)}
+.ih-lightbox__fig{margin:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:clamp(12px,3vw,40px)}
+.ih-lightbox__img{max-width:100%;max-height:calc(100vh - 120px);width:auto;height:auto;object-fit:contain;border-radius:6px;background:#1b1914;box-shadow:0 8px 40px rgba(0,0,0,.5)}
+.ih-lightbox__cap{color:#f3ecdc;font-size:14px;line-height:1.45;text-align:center;max-width:46rem}
+.ih-lightbox__cap a{color:#f3ecdc}
+.ih-lightbox__close{position:absolute;top:10px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:30px;line-height:1;cursor:pointer}
+.ih-lightbox__close:hover,.ih-lightbox__close:focus-visible{background:rgba(255,255,255,.3)}
+html.ih-lightbox-open{overflow:hidden}

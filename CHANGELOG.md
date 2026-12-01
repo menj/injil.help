@@ -2,6 +2,24 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.51.5
+
+Images open in a lightbox.
+
+- Changed: a click on a plate or featured image opens the image larger in a dialog (`assets/js/lightbox.js`, `assets/css/lightbox.css`) instead of following the link to Wikimedia Commons, Pexels or Pixabay. The source link stays in the caption, and the dialog repeats it. Escape, a click outside the image or the close button shuts it. A click with Ctrl, Cmd, Shift or Alt still follows the link. Without `<dialog>` support the link works as before.
+
+## 3.51.4
+
+The plate sits beside the page head text.
+
+- Changed: on the Gospel, Gospels, Paul and Jesus in the Qur’an section pages, the manuscript plate sat under the introduction and left the right of the head empty. From 900 pixels up the head is two columns, text left and plate right; below that the plate stacks as before. CSS only.
+
+## 3.51.3
+
+The reading column lines up with the page head.
+
+- Fixed: on pages set to the wide or full width, paragraphs, lists, headings, folds and capsules were centred in a 46rem measure while the head card above them sat at the left edge, so the text started about 230 pixels to the right of the head with empty space on both sides. The measure now starts at the left edge, in line with the head. Pages at the narrow default width look the same.
+
 ## 3.51.2
 
 The pages answer critics without conceding them a point, as the rule of 30 November 2026 in `SSOT.md` requires.
