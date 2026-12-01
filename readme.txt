@@ -170,6 +170,7 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 == Changelog ==
 = 3.51.12 =
 * On the page on the copying charge, the sentence on stories of Mary before the Qur'an is a plain statement of fact; it no longer says the site "accepts" it.
+* A theme update uploaded over FTP no longer leaves old page text behind when an admin screen loads before the data files have arrived.
 = 3.51.11 =
 * The answer to “Jesus’ crucifixion is certain history” on the objections page no longer opens with “Agreed”; it states what the Qur’an says (4:157-158).
 = 3.51.10 =

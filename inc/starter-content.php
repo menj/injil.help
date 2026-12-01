@@ -761,6 +761,8 @@ function injil_help_populate_finish( $complete = true ) {
 	}
 	if ( $complete ) {
 		update_option( 'injil_help_populated', INJIL_HELP_VERSION );
+		// The data the run read, so a JSON file uploaded after the stamp (an FTP upload in progress) brings one more run.
+		update_option( 'injil_help_populated_data', injil_help_data_fingerprint(), false );
 		// Superseded and dropped items go to the Trash unless edited, unless a guard stops removals (inc/supersede.php).
 		if ( function_exists( 'injil_help_retire_run' ) ) {
 			injil_help_retire_run();
@@ -980,6 +982,8 @@ add_action(
  * Pages edited since the theme wrote them are kept; Theme Options > Content lists them and its
  * "Update all pages" button rewrites them too. A run in which a page could not be written
  * leaves the version unstamped and is retried, the first run after activation included.
+ * The stamp also holds a fingerprint of inc/data/: when a data file changes after the run
+ * (the new functions.php reached the server before the JSON it goes with), the job runs again.
  * Admin-ajax requests are left alone, so the button's own batches are never slowed by the
  * background job.
  */
@@ -991,7 +995,7 @@ add_action(
 		}
 		if ( ! get_option( 'injil_help_populate_job' ) ) {
 			$done = get_option( 'injil_help_populated' );
-			if ( $done && ! version_compare( (string) $done, INJIL_HELP_VERSION, '<' ) ) {
+			if ( $done && ! version_compare( (string) $done, INJIL_HELP_VERSION, '<' ) && get_option( 'injil_help_populated_data' ) === injil_help_data_fingerprint() ) {
 				return;
 			}
 			// No version yet: the first run did not finish, so create what is missing. An older version: rewrite what changed.

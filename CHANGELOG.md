@@ -7,6 +7,7 @@ All notable changes to The Injil theme. The `Changelog` section of `readme.txt` 
 A concession removed.
 
 - Changed: on `resources/borrowing`, under "What the Qur'an's first hearers already knew", "This website accepts that stories of Mary circulated before the Qur'an" now reads "Stories of Mary circulated before the Qur'an", a statement of fact in the site's own voice. No fact or source changes.
+- Fixed: the update after a version change could miss a data file. During an FTP upload an admin screen could load once the new `functions.php` was on the server but before the JSON it goes with, and the run then stamped the version on the old text, so the new text never reached the pages. The stamp now also holds the fingerprint of `inc/data/` (`injil_help_populated_data`), and the job runs again when a data file changes after it. Pages with unchanged text and pages you edited are left alone, as before.
 
 ## 3.51.11
 
