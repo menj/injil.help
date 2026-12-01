@@ -3,7 +3,7 @@ Tags: blog, one-column, custom-colors, editor-style, full-site-editing, block-pa
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 3.51.2
+Stable tag: 3.51.3
 Template: twentytwentyfive
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -168,6 +168,8 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * Say so in the site's privacy policy if you switch remote plates on.
 
 == Changelog ==
+= 3.51.3 =
+* The Arabic and Greek line under each label in the header menu is larger and easier to read, with room for the Arabic vowel marks. The menu still fits beside the title down to 1180 pixels, where it becomes the button.
 = 3.51.2 =
 * Eight sentences on the Islamic Dilemma, copying-charge and objections pages and in two Journal posts no longer concede a point to the other side; each states the site's position in its own words. Facts and sources are unchanged.
 = 3.51.1 =
@@ -536,6 +538,8 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * New screenshot.
 
 == Upgrade Notice ==
+= 3.51.3 =
+Nothing to do. Upload the whole theme and clear the page cache.
 = 3.51.1 =
 Upload the whole theme. Three pages move to /quran/ with no redirect; an unedited copy at the old address goes to the Trash on the first admin load. Update any link you made to the old addresses.
 = 3.51.0 =
