@@ -2,6 +2,12 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.51.7
+
+Plates and colour marks line up with the text.
+
+- Fixed: a plate in a page body was narrower than the text column; it now fills the 46rem reading column. The saying marks (agrees, beyond the measure, unclear) sat about 40px right of the headings because of the list’s own padding, and justified text stretched the gaps in a mark with a badge; they now start at the left edge and stay ragged. CSS only.
+
 ## 3.51.6
 
 The header menu can be read.

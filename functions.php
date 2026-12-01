@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'INJIL_HELP_VERSION', '3.51.6' );
+define( 'INJIL_HELP_VERSION', '3.51.7' );
 
 /**
  * The theme's PHP files in inc/, in the order functions.php loads them. The files they pull in
