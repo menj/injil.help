@@ -2,6 +2,13 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.51.8
+
+Wide is the default page width.
+
+- Changed: `content_width` now defaults to wide, the 1240px of the header and footer, instead of the 720px reading column, which left wide empty margins on large screens. Running text still stops at 46rem and starts at the left edge, in line with the page head.
+- Changed: a site saved on the reading column moves to wide once, the first time it loads (option `injil_help_width_3518`), as 3.32.0 did for full width. Choose the reading column again under Theme Options > Branding to keep it.
+
 ## 3.51.7
 
 Plates and colour marks line up with the text.
