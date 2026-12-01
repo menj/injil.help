@@ -3,7 +3,7 @@ Tags: blog, one-column, custom-colors, editor-style, full-site-editing, block-pa
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 3.51.10
+Stable tag: 3.51.11
 Template: twentytwentyfive
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -168,6 +168,8 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * Say so in the site's privacy policy if you switch remote plates on.
 
 == Changelog ==
+= 3.51.11 =
+* The answer to “Jesus’ crucifixion is certain history” on the objections page no longer opens with “Agreed”; it states what the Qur’an says (4:157-158).
 = 3.51.10 =
 * A new entry on the objections page answers a video debate on the Islamic Dilemma: the oral Torah, the Christians of Najran and the lost Injil.
 = 3.51.9 =

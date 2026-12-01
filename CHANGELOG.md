@@ -2,6 +2,12 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.51.11
+
+A concession removed.
+
+- Changed: on `resources/objections` the reply to “Jesus’ crucifixion is certain history” opened with “Agreed”. It now states what the Qur’an says, that they did not kill him and did not crucify him and that God raised him (4:157-158), and points to the page on the end of his earthly mission. No fact or source changes.
+
 ## 3.51.10
 
 One more objection answered.
