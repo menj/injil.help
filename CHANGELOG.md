@@ -2,6 +2,12 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.51.9
+
+Tighter vertical spacing.
+
+- Changed: the page padding above and below the main column drops from the largest step (up to 80px) to the next (up to 48px); the rule under the page title and the breadcrumb row sit closer to what follows; second-level headings in the text start 24px below the block above, third- and fourth-level headings 16px. CSS only.
+
 ## 3.51.8
 
 Wide is the default page width.

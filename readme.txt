@@ -3,7 +3,7 @@ Tags: blog, one-column, custom-colors, editor-style, full-site-editing, block-pa
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 3.51.8
+Stable tag: 3.51.9
 Template: twentytwentyfive
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -168,6 +168,8 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * Say so in the site's privacy policy if you switch remote plates on.
 
 == Changelog ==
+= 3.51.9 =
+* Tighter vertical spacing: less padding above and below the page, a shorter gap under the breadcrumb, and smaller gaps above headings in the text.
 = 3.51.8 =
 * Wide is the default page width. A site on the reading column moves to it once; choose the reading column again under Theme Options > Branding to keep it.
 = 3.51.7 =
