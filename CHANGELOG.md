@@ -2,6 +2,12 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.51.4
+
+The plate sits beside the page head text.
+
+- Changed: on the Gospel, Gospels, Paul and Jesus in the Qur’an section pages, the manuscript plate sat under the introduction and left the right of the head empty. From 900 pixels up the head is two columns, text left and plate right; below that the plate stacks as before. CSS only.
+
 ## 3.51.3
 
 The reading column lines up with the page head.
