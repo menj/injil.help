@@ -2,6 +2,13 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.51.14
+
+The copying charge in its scholarly form, named and answered.
+
+- Added: on `resources/borrowing`, a section "The charge in its scholarly form" takes the five works that make the case at length, each with its claim stated from the work and a reply: Theodor Nöldeke, "Hatte Muḥammad christliche Lehrer?" (1858); Wilhelm Rudolph, *Die Abhängigkeit des Qorans von Judentum und Christentum* (1922); Heinrich Speyer, *Die biblischen Erzählungen im Qoran* (1931); Charles Cutler Torrey, *The Jewish Foundation of Islam* (1933); and Tommaso Tesei, "Echoes of Pseudepigrapha in the Qur'ān" (2020). A closing part, labelled as the Islamic position, shows that two place the teachers among the Jews and two among the Christians, each against the others, and that Tesei calls the route "an unsolvable question". Each claim carries its page from the work, read on 8 December 2026 (Speyer from a scan, by OCR).
+- Added: the five works and Ṣaḥīḥ al-Bukhārī no. 3 (Waraqa's death soon after the first revelation, read in the Sulṭāniyyah edition at shamela.ws) in the page's sources. The works are cited by their publication details.
+
 ## 3.51.13
 
 A concession removed.
