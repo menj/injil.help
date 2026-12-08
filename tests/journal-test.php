@@ -143,6 +143,16 @@ define( 'OBJECT', 'OBJECT' );
 function get_post( $id ) {
 	return $GLOBALS['ih_store'][ (int) $id ] ?? null;
 }
+// Stands in for an edit saved by another request while the seeder works: the stored row changes
+// once the cache is cleared, and the copy read earlier stays as it was.
+function clean_post_cache( $id ) {
+	if ( isset( $GLOBALS['ih_pending_edit'][ (int) $id ] ) ) {
+		$fresh               = clone $GLOBALS['ih_store'][ (int) $id ];
+		$fresh->post_content = $GLOBALS['ih_pending_edit'][ (int) $id ];
+		$GLOBALS['ih_store'][ (int) $id ] = $fresh;
+		unset( $GLOBALS['ih_pending_edit'][ (int) $id ] );
+	}
+}
 function get_post_meta( $id, $key, $single = false ) {
 	return $GLOBALS['ih_meta'][ $id ][ $key ] ?? '';
 }
@@ -430,6 +440,16 @@ if ( 'kept' !== $page_res || '<p>The owner wrote this.</p>' !== get_post( $page_
 }
 if ( 'updated' !== injil_help_populate_page( 0, $page_def, true, true ) || false === strpos( get_post( $page_id )->post_content, 'Shipped text.' ) ) {
 	ih_fail( 'pages', 'a forced update did not write the unstamped page' );
+}
+
+// An edit saved while the seeder builds the theme's text is seen and kept, not overwritten.
+$race_def = array( 'path' => 'zz-race', 'title' => 'Race title', 'excerpt' => '', 'body' => array( '<!-- wp:paragraph -->', '<p>New shipped text.</p>', '<!-- /wp:paragraph -->' ) );
+$race_id  = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => 'zz-race', 'post_title' => 'Race title', 'post_excerpt' => '', 'post_content' => '<p>Old shipped text.</p>' ) );
+injil_help_stamp_page( $race_id, '<p>Old shipped text.</p>', 'Race title', '' );
+$GLOBALS['ih_pending_edit'][ $race_id ] = '<p>Saved by the owner during the update.</p>';
+$race_res = injil_help_populate_page( 0, $race_def, true, false );
+if ( 'kept' !== $race_res || '<p>Saved by the owner during the update.</p>' !== get_post( $race_id )->post_content ) {
+	ih_fail( 'pages', 'an edit saved during the update was overwritten (' . $race_res . ')' );
 }
 
 echo 'Entries: ' . count( $entries ) . "; published {$published}, scheduled {$scheduled} at 3 November 2026\n";
