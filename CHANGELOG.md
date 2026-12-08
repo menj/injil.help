@@ -2,6 +2,12 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.51.13
+
+A concession removed.
+
+- Changed: on the Islamic Dilemma page, under "The first step: what the Qur'an says is with them", "This website grants a weaker and more exact form, because that is what the verses say" now reads "The verses affirm a weaker and more exact form, and this website holds to what they say". The position rests on the verses, in the site's own voice. No fact or source changes.
+
 ## 3.51.12
 
 A concession removed.
