@@ -676,6 +676,13 @@ function injil_help_populate_page( $order, $def, $overwrite = false, $force = fa
 	}
 	$excerpt = $def['excerpt'] ?? '';
 	if ( $existing ) {
+		// Read the page again, past the cache, just before the edit check: building the content can
+		// take a moment, and an edit saved in another tab meanwhile must be seen, not overwritten.
+		clean_post_cache( $existing->ID );
+		$existing = get_post( $existing->ID );
+		if ( ! $existing ) {
+			return 'failed';
+		}
 		if ( $existing->post_title === $def['title'] && $existing->post_content === $content && $existing->post_excerpt === $excerpt ) {
 			return 'unchanged';
 		}
