@@ -3,7 +3,7 @@ Tags: blog, one-column, custom-colors, editor-style, full-site-editing, block-pa
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 3.51.14
+Stable tag: 3.51.15
 Template: twentytwentyfive
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -168,6 +168,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * Say so in the site's privacy policy if you switch remote plates on.
 
 == Changelog ==
+= 3.51.15 =
+* Front-page section heads with a plate no longer collapse into a column of single letters at 1200px and wider; the plate stacks under the text there.
+
 = 3.51.14 =
 * The page on the copying charge names the five scholarly works that make it (Noldeke, Rudolph, Speyer, Torrey, Tesei) and answers each from its own pages.
 = 3.51.13 =
@@ -561,6 +564,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * New screenshot.
 
 == Upgrade Notice ==
+
+= 3.51.15 =
+CSS fix for the front-page section heads at 1200px and wider. Upload the theme.
 = 3.51.6 =
 Nothing to do. Upload the whole theme and clear the page cache.
 = 3.51.1 =

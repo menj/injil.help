@@ -5,7 +5,7 @@ Description: Custom child theme of Twenty Twenty-Five built for one site, The Ri
 Author: MENJ
 Author URI: https://menj.blog
 Template: twentytwentyfive
-Version: 3.51.14
+Version: 3.51.15
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 7.4
@@ -203,15 +203,15 @@ p.ih-cite{margin:0;font-size:13px;color:var(--wp--preset--color--muted)}
 /* Home and section blocks */
 .ih-section{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--wp--preset--spacing--30) var(--wp--preset--spacing--40);margin-block-start:var(--wp--preset--spacing--50) !important}
 .ih-section > *{margin:0 !important}
-@media (min-width:1200px){.ih-section{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}}
+@media (min-width:1200px){.ih-section{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.ih-section > .ih-section-head{align-self:start}}
 /* Card grids always end on a full row: the front-page sections set nine or six cards in three columns, the FAQ band eight in four (two below 1200px); one column on phones. The column count is fixed, not auto-fill, so a row is never left half empty. */
 .ih-section > .ih-entries:not(.ih-entries-list){display:grid !important;grid-template-columns:minmax(0,1fr) !important}
 .ih-answers:not(.ih-answers-list){display:grid !important;grid-template-columns:minmax(0,1fr) !important}
 @media (min-width:641px){.ih-section > .ih-entries:not(.ih-entries-list){grid-template-columns:repeat(3,minmax(0,1fr)) !important}.ih-answers:not(.ih-answers-list){grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
 @media (min-width:1200px){.ih-answers:not(.ih-answers-list){grid-template-columns:repeat(4,minmax(0,1fr)) !important}}
 .ih-section-head > * + *{margin-block-start:var(--wp--preset--spacing--10)}
-/* Section heads with a plate: the text on the left, the plate beside it on the right, from 900px. Below that the plate stacks under the text. */
-@media (min-width:900px){
+/* Section heads with a plate: the text on the left, the plate beside it on the right, from 900px to 1199px. Below that the plate stacks under the text; from 1200px the head is the narrow column of the section grid, so it stacks there too. */
+@media (min-width:900px) and (max-width:1199px){
 .ih-section-head:has(> .ih-plate){display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,360px);column-gap:var(--wp--preset--spacing--40);row-gap:0;align-items:start}
 .ih-section-head:has(> .ih-plate) > *{grid-column:1}
 .ih-section-head:has(> .ih-plate) > .ih-plate{grid-column:2;grid-row:1 / span 99;margin:0 !important}

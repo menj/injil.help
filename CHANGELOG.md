@@ -2,6 +2,12 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.51.15
+
+Front-page section heads no longer collapse into a column of single letters.
+
+- Fixed: at 1200px and wider, a section head that carries a plate (the five gospels, Paul, the Qur'an and the other front-page parts) was split into two columns inside a column that is already one third of the page, which left the text about 30px wide and ran it letter by letter down 7,000 pixels. The two-column head now applies only from 900px to 1199px; from 1200px the plate stacks under the text, and the head aligns to the top of its row instead of stretching to the height of the cards.
+
 ## 3.51.14
 
 The copying charge in its scholarly form, named and answered.
