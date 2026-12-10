@@ -1,7 +1,7 @@
 /*
  * Drop cap (inc/dropcap.php). The first running paragraph of the text: the first child of the
  * content, or the paragraph after the claim label. The letter is styled with ::first-letter, so
- * the text is read whole. "diamond" draws a diamond outline behind the letter; "plain" sets the
+ * the text is read whole. "star" draws an eight-pointed star (the khatim, as in the section ornament) behind the letter; "plain" sets the
  * letter large. Colours follow the palette.
  */
 body.ih-dropcap .wp-block-post-content > :is(p:first-child, .ih-breadcrumb + p, p[class*="is-style-label-"] + p):not([class*="ih-"], [class*="is-style"], .has-text-align-center, [dir="rtl"], :lang(ar))::first-letter {
@@ -10,17 +10,35 @@ body.ih-dropcap .wp-block-post-content > :is(p:first-child, .ih-breadcrumb + p, 
 	font-weight: 400;
 	line-height: 1;
 	color: var(--wp--preset--color--accent-2, currentColor);
-	font-size: 2.6em;
+	font-size: 3em;
 	margin: .08em .5em 0 .05em;
 	padding: .18em .3em .2em;
 	text-align: center;
 	text-transform: uppercase;
 	text-indent: 0;
 }
-body.ih-dropcap-diamond .wp-block-post-content > :is(p:first-child, .ih-breadcrumb + p, p[class*="is-style-label-"] + p):not([class*="ih-"], [class*="is-style"], .has-text-align-center, [dir="rtl"], :lang(ar))::first-letter {
-	background: var(--ih-dropcap-diamond, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M50 1.5 98.5 50 50 98.5 1.5 50Z' fill='none' stroke='%238a1f1f' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")) center / 100% 100% no-repeat;
-	margin: .12em .7em .1em .15em;
-	padding: .2em .62em .22em;
+body.ih-dropcap-star .wp-block-post-content > :is(p:first-child, .ih-breadcrumb + p, p[class*="is-style-label-"] + p):not([class*="ih-"], [class*="is-style"], .has-text-align-center, [dir="rtl"], :lang(ar))::first-letter {
+	background: var(--ih-dropcap-star, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50.0%202.0L64.1%2016.1L83.9%2016.1L83.9%2035.9L98.0%2050.0L83.9%2064.1L83.9%2083.9L64.1%2083.9L50.0%2098.0L35.9%2083.9L16.1%2083.9L16.1%2064.1L2.0%2050.0L16.1%2035.9L16.1%2016.1L35.9%2016.1Z' fill='none' stroke='%238a1f1f' stroke-width='1.6' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")) center / contain no-repeat;
+	margin: .08em .5em .1em .05em;
+	padding: .3em .46em .28em;
+	min-width: 1.5em;
+	box-sizing: border-box;
+}
+/* Blackletter: UnifrakturCook (SIL OFL), served unmodified from assets/fonts/. Capital only, no outline. */
+@font-face {
+	font-family: "IH Blackletter";
+	src: url("../fonts/UnifrakturCook-Bold.ttf") format("truetype");
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+body.ih-dropcap-blackletter .wp-block-post-content > :is(p:first-child, .ih-breadcrumb + p, p[class*="is-style-label-"] + p):not([class*="ih-"], [class*="is-style"], .has-text-align-center, [dir="rtl"], :lang(ar))::first-letter {
+	font-family: "IH Blackletter", var(--ih-display, serif);
+	font-weight: 700;
+	font-size: 4.9em;
+	line-height: .78;
+	margin: .04em .1em 0 .02em;
+	padding: 0;
 }
 @media (max-width: 600px) {
 	body.ih-dropcap .wp-block-post-content > :is(p:first-child, .ih-breadcrumb + p, p[class*="is-style-label-"] + p):not([class*="ih-"], [class*="is-style"])::first-letter { font-size: 2.1em; }

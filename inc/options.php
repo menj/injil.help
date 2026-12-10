@@ -84,7 +84,7 @@ function injil_help_option_defaults() {
 		'endmark_custom'   => '',
 		'endmark_color'    => '',
 		'fn_tooltips'      => 1,
-		'dropcap'          => 'diamond',
+		'dropcap'          => 'star',
 		'hreflang'         => 1,
 		'hreflang_lang'    => '',
 		'hreflang_xdefault' => 'self',
@@ -189,7 +189,10 @@ function injil_help_sanitize_options( $in ) {
 	$out['endmark_custom'] = mb_substr( sanitize_text_field( $in['endmark_custom'] ?? '' ), 0, 4 );
 	$out['endmark_color']  = (string) sanitize_hex_color( $in['endmark_color'] ?? '' );
 	$out['fn_tooltips']    = empty( $in['fn_tooltips'] ) ? 0 : 1;
-	$out['dropcap']        = injil_help_pick( $in, 'dropcap', array( 'diamond', 'plain', 'none' ), 'diamond' );
+	if ( isset( $in['dropcap'] ) && 'diamond' === $in['dropcap'] ) {
+		$in['dropcap'] = 'star';
+	}
+	$out['dropcap']        = injil_help_pick( $in, 'dropcap', array( 'star', 'plain', 'blackletter', 'none' ), 'star' );
 	$out['hreflang']       = empty( $in['hreflang'] ) ? 0 : 1;
 	$out['hreflang_lang']  = function_exists( 'injil_help_hreflang_code' ) ? injil_help_hreflang_code( sanitize_text_field( $in['hreflang_lang'] ?? '' ) ) : '';
 	if ( 'x-default' === $out['hreflang_lang'] ) {
@@ -731,8 +734,9 @@ function injil_help_render_options() {
 					'dropcap',
 					__( 'Style', 'injil-help' ),
 					array(
-						'diamond' => array( __( 'Diamond', 'injil-help' ), __( 'The letter inside a diamond outline.', 'injil-help' ), 'dashicons-editor-textcolor' ),
+						'star'    => array( __( 'Eight-pointed star', 'injil-help' ), __( 'The letter inside a double-lined eight-pointed star, the same ornament that opens each section.', 'injil-help' ), 'dashicons-star-empty' ),
 						'plain'   => array( __( 'Plain letter', 'injil-help' ), __( 'A large letter with no outline.', 'injil-help' ), 'dashicons-editor-bold' ),
+						'blackletter' => array( __( 'Blackletter', 'injil-help' ), __( 'A large capital in UnifrakturCook, in the manner of a printed Bible.', 'injil-help' ), 'dashicons-book' ),
 						'none'    => array( __( 'None', 'injil-help' ), __( 'No drop cap.', 'injil-help' ), 'dashicons-dismiss' ),
 					)
 				);
