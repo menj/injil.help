@@ -2,6 +2,13 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.51.16
+
+The FAQs are an accordion, and the front-page FAQ band loses its double box.
+
+- Changed: the FAQ band on the front page and the list on `/answers/` use fold-out items (`is-style-faq` Details blocks) in one column, closed until opened. Each summary opens with the claim label (scholarly consensus, minority view or Islamic position) and then the question; the answer and the link to the full evidence sit inside. The FAQPage in the structured data reads the same questions as before, with the label left out of the question text (`inc/schema.php`); with Rank Math active, Rank Math keeps the page's schema as set out under Theme Options > SEO.
+- Fixed: the head of the FAQ band was a second tinted card inside the tinted band; it now sits flat inside it. The "All FAQs" link keeps its distance from the last item.
+
 ## 3.51.15
 
 Front-page section heads no longer collapse into a column of single letters.

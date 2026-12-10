@@ -366,6 +366,7 @@ function injil_help_collect_faq( $blocks, &$items ) {
 		$class = $block['attrs']['className'] ?? '';
 		if ( 'core/details' === $block['blockName'] && false !== strpos( $class, 'is-style-faq' ) ) {
 			if ( preg_match( '#<summary>(.*?)</summary>#s', $block['innerHTML'], $q ) ) {
+				$q[1]   = preg_replace( '#<span class="ih-faq-label[^"]*">.*?</span>#s', '', $q[1] ); // the claim label is shown, not part of the question.
 				$answer = '';
 				foreach ( $block['innerBlocks'] as $inner ) {
 					$answer .= ' ' . wp_strip_all_tags( injil_help_schema_render( $inner ) );

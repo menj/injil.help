@@ -3,7 +3,7 @@ Tags: blog, one-column, custom-colors, editor-style, full-site-editing, block-pa
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 3.51.15
+Stable tag: 3.51.16
 Template: twentytwentyfive
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -168,6 +168,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * Say so in the site's privacy policy if you switch remote plates on.
 
 == Changelog ==
+= 3.51.16 =
+* The FAQs on the front page and the FAQ page are an accordion, with the claim label on each question. The FAQ band no longer shows a box inside a box.
+
 = 3.51.15 =
 * Front-page section heads with a plate no longer collapse into a column of single letters at 1200px and wider; the plate stacks under the text there.
 
@@ -564,6 +567,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * New screenshot.
 
 == Upgrade Notice ==
+
+= 3.51.16 =
+FAQs become an accordion. Upload the theme; a copy of the FAQ page you edited is kept as it is until you use Update all pages from the theme.
 
 = 3.51.15 =
 CSS fix for the front-page section heads at 1200px and wider. Upload the theme.
