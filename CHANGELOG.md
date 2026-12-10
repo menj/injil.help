@@ -2,6 +2,12 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.52.2
+
+The drop cap frame is a pointed arch.
+
+- Changed: the star frame of 3.52.1 is a pointed arch with a double line and a three-lobed finial. The shape is a church lancet window and a mosque mihrab at once, so it belongs to both traditions without being either. Stored choices of "diamond" and "star" read as "arch"; the option is Theme Options > Reading > Drop cap > Pointed arch. The contents marker keeps the eight-pointed star.
+
 ## 3.52.1
 
 A fourth drop cap, and the diamond becomes the site's own star.
@@ -15,7 +21,7 @@ Four more plugins built in, a wider text column, and PHP 8.4 as the minimum.
 
 - Changed: the theme requires PHP 8.4 or later (`Requires PHP` in `style.css` and `readme.txt`, `README.md`, `SSOT.md`). WordPress refuses to install or switch to the theme on an older PHP; for a theme copied in by hand, `functions.php` stops and shows an admin notice. The new files use typed signatures, `never`, `str_contains` and `str_ends_with`. No code of the theme used a feature removed or deprecated in PHP 8.4 (implicit nullable parameter types and the like).
 - Changed: running text fills the page column. The 46rem reading measure is gone (`--ih-measure` is 100%), so paragraphs, lists, folds, notes, the "Read next" box and the share row end on the same right edge as the header, the grids and the footer. A plate in the text sits at the right from 900px with the words wrapping beside it; a plate above a block of columns spans the column in a framed band. The earlier measure returns with `--ih-measure:46rem` in Additional CSS.
-- Added: Drop cap (`inc/dropcap.php`, `assets/css/dropcap.css`). The first letter of the first running paragraph of a post or page is set large inside a double-lined eight-pointed star, the khatim that the section ornament already uses. It is `::first-letter` styling only, so screen readers and search engines read the word whole; right-to-left text, gloss lines and hub pages get none. The star is drawn in the red accent chosen under Colours. Theme Options > Reading > Drop cap sets star, plain letter, blackletter or none.
+- Added: Drop cap (`inc/dropcap.php`, `assets/css/dropcap.css`). The first letter of the first running paragraph of a post or page is set large under a double-lined pointed arch, a church lancet window and a mosque mihrab in one shape. It is `::first-letter` styling only, so screen readers and search engines read the word whole; right-to-left text, gloss lines and hub pages get none. The arch is drawn in the red accent chosen under Colours. Theme Options > Reading > Drop cap sets arch, plain letter, blackletter or none.
 - Changed: the contents list (`assets/css/toc.css`, new `assets/js/toc.js`) is a boxed list under a heading in capitals, with an eight-pointed star on the section being read. From 1100px it stays in a left rail beside the text while the page scrolls. The notes under "Notes" run in two columns from 900px.
 - Added: End mark (`inc/endmark.php`, `assets/css/endmark.css`), after the Endmark plugin 4.4.0. A small ornament closes the last running paragraph before the Notes or Sources. Theme Options > Reading > End mark sets it on or off, the post types, the symbol (star, diamond, square, fleuron or up to four characters of your own) and the colour. Hub pages, quotations, lists, tables, figures, folds and label lines get none. It is skipped while the Endmark plugin is active.
 - Added: Footnote tooltips (`inc/footnote-tips.php`, `assets/js/footnote-tips.js`, `assets/css/footnote-tips.css`), after Footnotes Made Easy. Pointing at or tabbing to a note number shows the note beside it; Escape closes it; a click still goes to the note, and a touch screen gets no tooltip. Plain JavaScript, no jQuery. Switch it off under Theme Options > Reading.
