@@ -2,6 +2,12 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.52.3
+
+More profile networks.
+
+- Added: 29 more networks for the profile icons (Theme Options > Sharing > Profile links), all from the Minimalist Social Icons Pack already used for the share row: Discord, Medium, Spotify, SoundCloud, Twitch, Vimeo, Snapchat, Signal, WeChat, Tumblr, Flickr, Behance, Dribbble, Quora, Issuu, Scribd, Goodreads, Academia.edu, Wikipedia, Wikidata, WordPress, WordPress.org profile, ORCID, OCLC WorldCat, VIAF, ISNI, Fiverr, Suno and GTribe. The icons are in `assets/icons/social/`. Only a profile with an address shows, so nothing changes on the site until one is entered. Scribd's icon is by Font Awesome (CC BY 4.0): the Credits page text names it with LinkedIn.
+
 ## 3.52.2
 
 The drop cap frame is a pointed arch.

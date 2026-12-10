@@ -126,7 +126,7 @@ Constants read from `wp-config.php`: `INJIL_HELP_SECURITY_LOCK`, `INJIL_HELP_ALL
 
 ## Built-in plugin features (3.21.0)
 
-- Profile links: `inc/social.php`, inline SVG from `assets/icons/social/`, footer row after `.ih-legal`, shortcode `[injil_help_social]`, pattern `profile-links`.
+- Profile links (41 networks since 3.52.3, the Minimalist Social Icons Pack): `inc/social.php`, inline SVG from `assets/icons/social/`, footer row after `.ih-legal`, shortcode `[injil_help_social]`, pattern `profile-links`.
 - Image lightbox: `assets/js/lightbox.js`, `assets/css/lightbox.css`; loaded on every front-end page; opens `.ih-plate`, `.wp-block-image` and featured-image links in a `<dialog>`, the source link stays in the caption.
 - Reading progress bar: `inc/progress.php`, `assets/css/progress.css`, `assets/js/progress.js`; singular views of `progress_types`, never the front page; `aria-hidden`, decorative.
 - Unlisted posts: `inc/unlist.php`, `inc/unlist-admin.php`; post meta `_injil_help_unlisted` per post, the option `injil_help_unlisted` rebuilt from it on every save and mirrored to the plugin's `unlist_posts`, whose later changes are taken over (fingerprint in `injil_help_unlisted_src`); `injil_help_unlisted_live_ids()` gives the plugin's list while it is active; filter `injil_help_unlist_enabled`.
