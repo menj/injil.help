@@ -1,7 +1,7 @@
 <?php
 /**
  * Profile links (3.21.0): the site's own profiles as a row of icons from the Minimalist Social
- * Icons Pack (GPL; LinkedIn from Font Awesome Free, CC BY 4.0), inlined as SVG so they take
+ * Icons Pack (GPL; LinkedIn and Scribd from Font Awesome Free, CC BY 4.0), inlined as SVG so they take
  * currentColor from the palette. The addresses are set in Theme Options › Sharing. The row
  * shows in the footer when "Show in the footer" is on, and anywhere through the shortcode
  * [injil_help_social] or the "Profile links" pattern. A network without an address is skipped,
@@ -30,6 +30,35 @@ function injil_help_social_networks() {
 			'mastodon'  => 'Mastodon',
 			'github'    => 'GitHub',
 			'substack'  => 'Substack',
+			'discord' => 'Discord',
+			'medium' => 'Medium',
+			'spotify' => 'Spotify',
+			'soundcloud' => 'SoundCloud',
+			'twitch' => 'Twitch',
+			'vimeo' => 'Vimeo',
+			'snapchat' => 'Snapchat',
+			'signal' => 'Signal',
+			'wechat' => 'WeChat',
+			'tumblr' => 'Tumblr',
+			'flickr' => 'Flickr',
+			'behance' => 'Behance',
+			'dribbble' => 'Dribbble',
+			'quora' => 'Quora',
+			'issuu' => 'Issuu',
+			'scribd' => 'Scribd',
+			'goodreads' => 'Goodreads',
+			'academia' => 'Academia.edu',
+			'wikipedia' => 'Wikipedia',
+			'wikidata' => 'Wikidata',
+			'wordpress' => 'WordPress',
+			'wordpress-profile' => 'WordPress.org profile',
+			'orcid' => 'ORCID',
+			'oclc' => 'OCLC WorldCat',
+			'viaf' => 'VIAF',
+			'isni' => 'ISNI',
+			'fiverr' => 'Fiverr',
+			'suno' => 'Suno',
+			'gtribe' => 'GTribe',
 		)
 	);
 }
