@@ -5,10 +5,10 @@ Description: Custom child theme of Twenty Twenty-Five built for one site, The Ri
 Author: MENJ
 Author URI: https://menj.blog
 Template: twentytwentyfive
-Version: 3.51.16
+Version: 3.52.0
 Requires at least: 6.6
 Tested up to: 6.8
-Requires PHP: 7.4
+Requires PHP: 8.4
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Text Domain: injil-help
@@ -254,11 +254,11 @@ p.ih-cite{margin:0;font-size:13px;color:var(--wp--preset--color--muted)}
 .ih-width-full{--wp--style--global--content-size:none;--wp--style--global--wide-size:none}
 .ih-width-full .is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)),.ih-width-full .is-layout-constrained > .alignwide{max-width:none}
 .ih-width-full .ih-aside,.ih-width-full .ih-overview{max-width:none}
-/* A readable measure for running text in every width: paragraphs, lists, headings, folds, capsules and asides stop at about 46rem however wide the page runs; grids, tables, plates, the hero and the diagram keep the full width. Direct children of the content start at the left edge, in line with the page head; text inside wide bands stays where it starts. */
-:root{--ih-measure:46rem}
+/* Running text fills the page column: paragraphs, lists, headings, folds, capsules and asides run the full width of the header, the grids and the footer, so every block ends on the same right edge (3.52.0; the 46rem measure of earlier releases left the right of every article empty). Set --ih-measure to a width, for example 46rem, in the Additional CSS of the Site Editor to bring a narrower measure back. Direct children of the content start at the left edge, in line with the page head. */
+:root{--ih-measure:100%}
 body .wp-block-post-content.is-layout-constrained > :where(p,ul,ol,h2,h3,h4,h5,h6,blockquote,.wp-block-details,.wp-block-quote,.is-style-answer-capsule,.ih-aside,.ih-overview){max-width:min(var(--ih-measure),100%);margin-left:0 !important;margin-right:auto !important}
 body .wp-block-post-content :where(p,li),body .ih-section-head > :where(p){max-width:var(--ih-measure)}
-.ih-aside{border:1.5px solid var(--wp--preset--color--accent-3);border-radius:var(--ih-r-md);padding:18px 22px;max-width:760px;margin-top:var(--wp--preset--spacing--30) !important}
+.ih-aside{border:1.5px solid var(--wp--preset--color--accent-3);border-radius:var(--ih-r-md);padding:18px 22px;margin-top:var(--wp--preset--spacing--30) !important}
 .ih-aside > * + *{margin-top:8px}
 .ih-next .ih-k{color:var(--wp--preset--color--accent-1)}
 /* Breadcrumb row at the top of every page below the front page */
@@ -276,7 +276,7 @@ body .wp-block-post-content.is-layout-constrained > :where(h3,h4){margin-block-s
 .ih-breadcrumb p{margin:0}
 .ih-breadcrumb .separator{color:var(--wp--preset--color--accent-3);padding:0 2px}
 /* Section index: the overview between the head and the entries */
-.ih-overview{max-width:760px;margin-top:var(--wp--preset--spacing--30)}
+.ih-overview{margin-top:var(--wp--preset--spacing--30)}
 .ih-overview h2{font-size:var(--wp--preset--font-size--large);margin-top:var(--wp--preset--spacing--30)}
 .ih-overview h2:first-child{margin-top:0}
 .ih-overview p{margin-top:var(--wp--preset--spacing--10)}
@@ -337,8 +337,12 @@ body .wp-block-post-content.is-layout-constrained > :where(h3,h4){margin-block-s
 
 /* Manuscript plates from Wikimedia Commons */
 .ih-plate{margin:var(--wp--preset--spacing--20) 0 0 !important}
+.ih-plate > a{display:block}
 /* A plate in the page body fills the reading column, as wide as the text above and below it. */
-.wp-block-post-content > .ih-plate{width:100%;max-width:min(var(--ih-measure),100%);margin-left:0 !important;margin-right:auto !important}
+.wp-block-post-content > .ih-plate{width:100%;max-width:100%;margin-left:0 !important;margin-right:auto !important}
+/* From 900px a plate in the body sits at the right with the text wrapping beside it, so a narrow or tall plate leaves no empty band next to it; grids, tables and wide blocks start below it. */
+.wp-block-post-content{display:flow-root}
+@media (min-width:900px){.wp-block-post-content > .ih-plate:has(+ :is(p,h2,h3,h4,ul,ol,blockquote,details)){float:right;width:min(380px,36%);max-width:380px;margin:6px 0 var(--wp--preset--spacing--30) var(--wp--preset--spacing--40) !important}.wp-block-post-content > .ih-plate:has(+ :is(p,h2,h3,h4,ul,ol,blockquote,details)) img{max-height:520px}.wp-block-post-content > .ih-plate:not(:has(+ :is(p,h2,h3,h4,ul,ol,blockquote,details))){width:100% !important;max-width:100% !important}.wp-block-post-content > .ih-plate:not(:has(+ :is(p,h2,h3,h4,ul,ol,blockquote,details))) img{width:100%;height:320px;max-height:320px;object-fit:contain;object-position:center}.wp-block-post-content > :where(.ih-plate:not(:has(+ :is(p,h2,h3,h4,ul,ol,blockquote,details))),.wp-block-table,.ih-entries,.ih-section,.ih-answers,.ih-cover,.alignwide,.alignfull,.ih-aside,.ih-overview,.ih-next,.ih-dilemma,.ih-parts){clear:both}}
 .ih-plate img{border-radius:var(--ih-r-md);background:var(--wp--preset--color--accent-5);box-shadow:0 0 0 6px var(--wp--preset--color--accent-5);width:100%;height:auto;max-height:420px;object-fit:cover}
 .ih-plate figcaption{font-size:13px;line-height:1.45;color:var(--wp--preset--color--muted);text-align:left;margin-top:12px}
 .ih-cover .ih-plate img{box-shadow:0 0 0 6px var(--wp--preset--color--green-deep);background:var(--wp--preset--color--green-deep);max-height:none}
@@ -419,6 +423,8 @@ body .wp-block-post-content.is-layout-constrained > :where(h3,h4){margin-block-s
 /* Footnotes */
 .ih-fnref a{text-decoration:none;font-family:var(--ih-sans);font-weight:600;color:var(--wp--preset--color--accent-2);padding:0 .1em}
 .wp-block-post-content .ih-footnotes li{font-size:var(--wp--preset--font-size--small);text-align:start;hyphens:manual;margin-bottom:.5em}
+/* Notes in two columns from 900px, as in a journal: short notes sit side by side and a note is never split across columns. */
+@media (min-width:900px){.wp-block-post-content ol.ih-footnotes{column-count:2;column-gap:var(--wp--preset--spacing--50);list-style-position:outside}.wp-block-post-content ol.ih-footnotes > li{break-inside:avoid}}
 .ih-footnotes li:target{background:var(--wp--preset--color--gold-tint)}
 /* Collapse the menu to its overlay button below 1180px, where seven glossed items no longer fit beside the title */
 @media (min-width:600px) and (max-width:1179px){

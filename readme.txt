@@ -2,8 +2,8 @@
 Tags: blog, one-column, custom-colors, editor-style, full-site-editing, block-patterns, translation-ready
 Requires at least: 6.6
 Tested up to: 6.8
-Requires PHP: 7.4
-Stable tag: 3.51.16
+Requires PHP: 8.4
+Stable tag: 3.52.0
 Template: twentytwentyfive
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -126,6 +126,12 @@ Bump Version in style.css and INJIL_HELP_VERSION in functions.php together, add 
 = How do I add a contents list to a page? =
 Type [auto_toc] in a Shortcode block where the list should go. The list links to the page's level-two and level-three headings, and gives a heading an address if it has none. To have a list on every long page, switch on the option in Theme Options > Branding.
 
+= How do I hide the log-in address? =
+Theme Options > Security > Hidden log-in address. Type a word such as enter and save. The form then opens at that address, and /wp-login.php and /wp-admin/ answer with the 404 page for anyone not logged in. Write the address down. If it is lost, add define( 'INJIL_HELP_HIDE_LOGIN_OFF', true ); to wp-config.php and the usual address works again.
+
+= How do I give a page a version in another language? =
+Open the page in the editor and fill in the box "Language versions": one line per version, language code, a bar, then the full address, for example ms | https://example.org/ms/page/. The theme prints the hreflang links in the head. The same list must appear on each version, pointing back.
+
 = How do I switch off justified text? =
 Theme Options > Reading > Justified text. Switch it off, limit it to Journal posts, turn hyphenation off, or keep phones ragged. Add the class no-justify to a paragraph to skip it. If the Auto Justify Content plugin is active, deactivate it, since the theme now does the same job.
 
@@ -168,6 +174,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * Say so in the site's privacy policy if you switch remote plates on.
 
 == Changelog ==
+= 3.52.0 =
+* Requires PHP 8.4. Running text fills the page column, with plates beside the words. A diamond drop cap opens the text, the contents list stays in a left rail, and the notes run in two columns. Four plugins are built in: an end mark, footnote tooltips, a hidden log-in address and hreflang tags.
+
 = 3.51.16 =
 * The FAQs on the front page and the FAQ page are an accordion, with the claim label on each question. The FAQ band no longer shows a box inside a box.
 
@@ -568,6 +577,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 
 == Upgrade Notice ==
 
+= 3.52.0 =
+Needs PHP 8.4. Text now fills the page width. Deactivate Endmark, Footnotes Made Easy, WPS Hide Login and HrefMaster if you use them; the theme now does their work. Upload the theme.
+
 = 3.51.16 =
 FAQs become an accordion. Upload the theme; a copy of the FAQ page you edited is kept as it is until you use Update all pages from the theme.
 
@@ -685,7 +697,7 @@ Images: assets/brandmark.svg, assets/images/divider.svg, assets/images/arrow-nex
 
 == Credits ==
 Canon history: Samuel Davidson, The Canon of the Bible: Its Formation, History, and Fluctuations (3rd revised ed., New York: Peter Eckler, 1877; Project Gutenberg eBook 30132), a public-domain work cited by page for what each Father, council and manuscript said about the lists of books. Its dates for the gospels have been revised since and the site does not use them.
-Pexels client: inc/pexels.php follows the request in Pexels' official JavaScript client (MIT licence). Justified text: assets/css/justify.css and inc/justify.php adapt the owner's Auto Justify Content plugin (GPL). Contents list: the [auto_toc] shortcode follows the interface of Ikram Hawramani's WordPress Table-of-Contents Shortcode Done Properly (MIT licence, 2025). The code is the theme's own.
+End mark, footnote tooltips, hidden log-in address and hreflang tags: inc/endmark.php, inc/footnote-tips.php, inc/hide-login.php and inc/hreflang.php adapt the behaviour of the Endmark, Footnotes Made Easy, WPS Hide Login and HrefMaster plugins (all GPL). Pexels client: inc/pexels.php follows the request in Pexels' official JavaScript client (MIT licence). Justified text: assets/css/justify.css and inc/justify.php adapt the owner's Auto Justify Content plugin (GPL). Contents list: the [auto_toc] shortcode follows the interface of Ikram Hawramani's WordPress Table-of-Contents Shortcode Done Properly (MIT licence, 2025). The code is the theme's own.
 Share and profile icons (assets/icons/social/): Minimalist Social Icons Pack 2.8, GPL; the profile row adds Instagram, YouTube, TikTok, Mastodon, GitHub and Substack from the same pack. The LinkedIn icon originates from Font Awesome Free (https://fontawesome.com), CC BY 4.0; the credit is carried on the Credits page. The brand marks remain trademarks of their owners. assets/icons/share.svg and link.svg are the theme's own.
 Default social image: Birmingham Qur'an manuscript (Cadbury Research Library, University of Birmingham), public domain, via Wikimedia Commons.
 The classical commentaries (inc/data/tafsir/): English renderings prepared for this website from the public-domain Arabic texts of al-Tabari, al-Baghawi, al-Qurtubi, Ibn Kathir, Tanwir al-Miqbas, al-Jalalayn, al-Durr al-Manthur and al-Sa'di as published at tafsir.app, greattafsirs.com and shamela.ws; the modern editors' apparatus is not translated. Released with the theme under its licence; no second translator has checked them, and the Arabic source is named on every page.
