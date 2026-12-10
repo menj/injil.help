@@ -77,6 +77,7 @@ Bundled in assets/fonts and declared in theme.json, so every face is available i
 * Sabon Next LT: body text. EB Garamond: headings. Kagnue: site title, the titles of the section index pages and home sections, the large numerals and the cover title. Evangelion CPA: labels, kickers, navigation.
 * SBL Greek, SBL Hebrew, SBL BibLit: biblical languages and transliteration (also applied by lang="grc", lang="he").
 * KFGQPC Hafs Uthmanic (the King Fahd Complex face): reserved strictly for Qur'anic text; every Qur'anic gloss in the header, footer and section heads uses it. Its licence allows use, copying and distribution free of charge and forbids any modification; the owner chose on 2026-10-26 to serve a WOFF2 conversion of it nonetheless (lossless for glyphs and OpenType layout, digital signature dropped). Never subset it. The licence is beside it in assets/fonts. Do not use it for anything that is not the Qur'an. Noto Naskh Arabic: hadith. Amiri: all other Arabic. Dubidam Arabic, Arslan Wessam: Arabic display.
+* UnifrakturCook Bold (SIL Open Font License): the Blackletter drop cap, loaded only when that choice is on.
 * Estrangelo Edessa: Syriac. Noto Sans Cuneiform: cuneiform. Special Elite: the corrections log. Ferments, Angel: available, unused by default.
 The class names and language codes that select each face are listed in README.md.
 
@@ -100,11 +101,11 @@ Manuscript images come from Wikimedia Commons, five photographs from Pexels and 
 Appearance > Theme Options holds every setting, in eight tabs. Each tab opens with a short note on how to use it. Click a tab, or move between tabs with the arrow keys, Home and End; nothing reloads until you press Save Changes. Switches turn a feature on or off, cards choose one style of several, and sliders show their number as they move.
 * Colours: nine palette overrides in a grid of colour pickers; an empty field keeps the default.
 * Branding: content width, ornament (Rich, Subtle, Off) and parallax depth as cards; the reveal animation, the footer brandmark and the forced brandmark favicon as switches; a custom favicon URL; the log-in screen design and a note above its form.
-* Sharing: the share row on or off, on posts and on pages; one switch per network, in the order shown; the label of the row; the profile links and whether their icons show in the footer.
-* Reading: justified text (on or off, every page or Journal posts only, hyphenation, phones ragged, selectors to leave alone), then the reading progress bar, the post types that show it, its place (top or bottom), height and colours.
+* Sharing: the share row on or off, on posts and on pages; one switch per network, in the order shown; the label of the row; the profile links (41 networks) and whether their icons show in the footer.
+* Reading: justified text (on or off, every page or Journal posts only, hyphenation, phones ragged, selectors to leave alone), then the drop cap (pointed arch, plain letter, blackletter or none), the end mark and its symbol, footnote tooltips, and the reading progress bar with the post types that show it, its place (top or bottom), height and colours.
 * Contextual links: links to this site and to other sites, each with a slider for the most on one page (4 and 3 by default); more phrases, one per line as phrase | address; pages that get no links.
-* SEO: the theme's SEO output (Automatic, Always on, Always off) as cards; home title and description; pillar page title; default social image URL; author name and URL, profile links (sameAs) and organisation logo for the structured data.
-* Security (administrators): the five hardening switches, then the spam scan, the clean-up buttons and the reports.
+* SEO: the theme's SEO output (Automatic, Always on, Always off) as cards; home title and description; pillar page title; default social image URL; language versions (hreflang); author name and URL, profile links (sameAs) and organisation logo for the structured data.
+* Security (administrators): the five hardening switches, the hidden log-in address, then the spam scan, the clean-up buttons and the reports.
 * Content: the gospel layout as cards; the switch for remote plates; an optional Pexels API key; every starter page with its status, and the buttons that create missing pages or rewrite all of them.
 Below the tabs, the Error pages section shows the pages WordPress uses when it cannot build a page, installs them, and gives the lines for .htaccess.
 The screen's own colours follow the Colours tab. Its stylesheet and script load on that screen only.
@@ -702,7 +703,7 @@ The Injil, Copyright 2025-2026 its author, as named in the style.css header. Dis
 Scripts and styles: the theme's own (assets/css, assets/js), GPLv3 or later, unminified. It uses jQuery, Iris and wp-color-picker as WordPress registers them and bundles no third-party library.
 
 Fonts (assets/fonts), each under its own licence:
-* EB Garamond (Georg Duffner, Octavio Pardo) and Amiri (Khaled Hosny): SIL Open Font License 1.1, licence files OFL-EBGaramond.txt and OFL-Amiri.txt beside them.
+* EB Garamond (Georg Duffner, Octavio Pardo), Amiri (Khaled Hosny) and UnifrakturCook (j. 'mach' wust, Peter Wiegel): SIL Open Font License 1.1, licence files OFL-EBGaramond.txt, OFL-Amiri.txt and OFL-UnifrakturCook.txt beside them. UnifrakturCook is served unmodified.
 * Noto Naskh Arabic and Noto Sans Cuneiform (The Noto Project Authors, https://github.com/notofonts): SIL Open Font License 1.1, stated in the font files.
 * Evangelion CPA (The Evangelion CPA Project Authors, https://github.com/typiconman/Evangelion-CPA): SIL Open Font License 1.1.
 * Special Elite (Astigmatic): Apache License 2.0, stated in the font file.
