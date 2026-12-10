@@ -239,6 +239,7 @@ add_action(
 		$post = get_queried_object();
 		if ( $post instanceof WP_Post && injil_help_toc_page_has_list( $post->post_content ) ) {
 			wp_enqueue_style( 'injil-help-toc', get_stylesheet_directory_uri() . '/assets/css/toc.css', array( 'injil-help' ), INJIL_HELP_VERSION );
+			wp_enqueue_script( 'injil-help-toc', get_stylesheet_directory_uri() . '/assets/js/toc.js', array(), INJIL_HELP_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		}
 	}
 );

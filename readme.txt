@@ -175,7 +175,7 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 
 == Changelog ==
 = 3.52.0 =
-* Requires PHP 8.4. Running text fills the page column, with plates beside the words. Four plugins are built in: an end mark, footnote tooltips, a hidden log-in address and hreflang tags.
+* Requires PHP 8.4. Running text fills the page column, with plates beside the words. A diamond drop cap opens the text, the contents list stays in a left rail, and the notes run in two columns. Four plugins are built in: an end mark, footnote tooltips, a hidden log-in address and hreflang tags.
 
 = 3.51.16 =
 * The FAQs on the front page and the FAQ page are an accordion, with the claim label on each question. The FAQ band no longer shows a box inside a box.

@@ -31,7 +31,7 @@ if ( PHP_VERSION_ID < ( defined( 'INJIL_HELP_PHP_MIN_ID' ) ? INJIL_HELP_PHP_MIN_
  */
 function injil_help_theme_files() {
 	return array(
-		'load' => array( 'options', 'starter-content', 'journal', 'supersede', 'seo', 'schema', 'rank-math', 'share', 'contextual-links', 'security', 'login', 'favicon', 'social', 'progress', 'unlist', 'search-permalinks', 'error-pages', 'article', 'toc', 'pexels', 'a11y', 'justify', 'endmark', 'footnote-tips', 'hide-login', 'hreflang' ),
+		'load' => array( 'options', 'starter-content', 'journal', 'supersede', 'seo', 'schema', 'rank-math', 'share', 'contextual-links', 'security', 'login', 'favicon', 'social', 'progress', 'unlist', 'search-permalinks', 'error-pages', 'article', 'toc', 'pexels', 'a11y', 'justify', 'endmark', 'footnote-tips', 'hide-login', 'hreflang', 'dropcap' ),
 		'also' => array( 'starter-content-pages', 'gospel-islam', 'tafsir', 'quran-jesus', 'images', 'schema-content', 'schema-extend', 'security-detector', 'unlist-admin', 'error-page-html' ),
 	);
 }

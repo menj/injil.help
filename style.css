@@ -423,6 +423,8 @@ body .wp-block-post-content.is-layout-constrained > :where(h3,h4){margin-block-s
 /* Footnotes */
 .ih-fnref a{text-decoration:none;font-family:var(--ih-sans);font-weight:600;color:var(--wp--preset--color--accent-2);padding:0 .1em}
 .wp-block-post-content .ih-footnotes li{font-size:var(--wp--preset--font-size--small);text-align:start;hyphens:manual;margin-bottom:.5em}
+/* Notes in two columns from 900px, as in a journal: short notes sit side by side and a note is never split across columns. */
+@media (min-width:900px){.wp-block-post-content ol.ih-footnotes{column-count:2;column-gap:var(--wp--preset--spacing--50);list-style-position:outside}.wp-block-post-content ol.ih-footnotes > li{break-inside:avoid}}
 .ih-footnotes li:target{background:var(--wp--preset--color--gold-tint)}
 /* Collapse the menu to its overlay button below 1180px, where seven glossed items no longer fit beside the title */
 @media (min-width:600px) and (max-width:1179px){

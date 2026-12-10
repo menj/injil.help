@@ -84,6 +84,7 @@ function injil_help_option_defaults() {
 		'endmark_custom'   => '',
 		'endmark_color'    => '',
 		'fn_tooltips'      => 1,
+		'dropcap'          => 'diamond',
 		'hreflang'         => 1,
 		'hreflang_lang'    => '',
 		'hreflang_xdefault' => 'self',
@@ -188,6 +189,7 @@ function injil_help_sanitize_options( $in ) {
 	$out['endmark_custom'] = mb_substr( sanitize_text_field( $in['endmark_custom'] ?? '' ), 0, 4 );
 	$out['endmark_color']  = (string) sanitize_hex_color( $in['endmark_color'] ?? '' );
 	$out['fn_tooltips']    = empty( $in['fn_tooltips'] ) ? 0 : 1;
+	$out['dropcap']        = injil_help_pick( $in, 'dropcap', array( 'diamond', 'plain', 'none' ), 'diamond' );
 	$out['hreflang']       = empty( $in['hreflang'] ) ? 0 : 1;
 	$out['hreflang_lang']  = function_exists( 'injil_help_hreflang_code' ) ? injil_help_hreflang_code( sanitize_text_field( $in['hreflang_lang'] ?? '' ) ) : '';
 	if ( 'x-default' === $out['hreflang_lang'] ) {
@@ -721,6 +723,19 @@ function injil_help_render_options() {
 					)
 				);
 				injil_help_ui_range( $o, 'progress_height', __( 'Height in pixels', 'injil-help' ), 1, 12, __( 'From 1 to 12. The default is 3.', 'injil-help' ) );
+				injil_help_ui_card_close();
+
+				injil_help_ui_card_open( __( 'Drop cap', 'injil-help' ), __( 'The first letter of the first running paragraph of a post or page is set large. The text is not changed, so screen readers and search engines read the word whole.', 'injil-help' ) );
+				injil_help_ui_cards(
+					$o,
+					'dropcap',
+					__( 'Style', 'injil-help' ),
+					array(
+						'diamond' => array( __( 'Diamond', 'injil-help' ), __( 'The letter inside a diamond outline.', 'injil-help' ), 'dashicons-editor-textcolor' ),
+						'plain'   => array( __( 'Plain letter', 'injil-help' ), __( 'A large letter with no outline.', 'injil-help' ), 'dashicons-editor-bold' ),
+						'none'    => array( __( 'None', 'injil-help' ), __( 'No drop cap.', 'injil-help' ), 'dashicons-dismiss' ),
+					)
+				);
 				injil_help_ui_card_close();
 
 				injil_help_ui_card_open( __( 'End mark', 'injil-help' ), __( 'A small ornament closes the last paragraph of the text, before the Notes and Sources, so the reader sees where the article ends. Pages made of section grids get none.', 'injil-help' ) );
