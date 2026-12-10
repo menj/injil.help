@@ -19,7 +19,7 @@
 
 /*
  * The contents box in the manner of a journal article (3.52.0): a small boxed list under a heading in
- * capitals, the section being read marked with a diamond. From 1100px it stays in a left rail beside
+ * capitals, the section being read marked with an eight-pointed star. From 1100px it stays in a left rail beside
  * the text while the page scrolls; below that it is a box above the text.
  */
 .ih-toc{background:var(--wp--preset--color--base);border-color:var(--wp--preset--color--accent-6);border-radius:var(--ih-r-sm,6px);padding:0}
@@ -30,7 +30,7 @@
 .ih-toc li + li{margin-block-start:.5em}
 .ih-toc a{text-decoration:none;display:block;padding-inline-start:1.1em;position:relative}
 .ih-toc a.is-current{font-weight:600;color:var(--wp--preset--color--accent-1)}
-.ih-toc a.is-current::before{content:"\25C6";position:absolute;inset-inline-start:0;top:.1em;font-size:.7em;color:var(--wp--preset--color--accent-3)}
+.ih-toc a.is-current::before{content:"\2734";position:absolute;inset-inline-start:0;top:.1em;font-size:.7em;color:var(--wp--preset--color--accent-3)}
 .ih-toc a:hover,.ih-toc a:focus-visible{text-decoration:underline;text-decoration-color:var(--wp--preset--color--accent-3)}
 @media (min-width:1100px){
  .wp-block-post-content:has(> .ih-toc){padding-inline-start:calc(280px + var(--wp--preset--spacing--40))}

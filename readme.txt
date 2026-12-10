@@ -3,7 +3,7 @@ Tags: blog, one-column, custom-colors, editor-style, full-site-editing, block-pa
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 8.4
-Stable tag: 3.52.0
+Stable tag: 3.52.1
 Template: twentytwentyfive
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -174,8 +174,12 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * Say so in the site's privacy policy if you switch remote plates on.
 
 == Changelog ==
+= 3.52.1 =
+* The drop cap frame is now an eight-pointed star (the khatim) in place of a diamond.
+* A fourth drop cap, in blackletter (UnifrakturCook), under Theme Options > Reading.
+
 = 3.52.0 =
-* Requires PHP 8.4. Running text fills the page column, with plates beside the words. A diamond drop cap opens the text, the contents list stays in a left rail, and the notes run in two columns. Four plugins are built in: an end mark, footnote tooltips, a hidden log-in address and hreflang tags.
+* Requires PHP 8.4. Running text fills the page column, with plates beside the words. An eight-pointed star drop cap opens the text, the contents list stays in a left rail, and the notes run in two columns. Four plugins are built in: an end mark, footnote tooltips, a hidden log-in address and hreflang tags.
 
 = 3.51.16 =
 * The FAQs on the front page and the FAQ page are an accordion, with the claim label on each question. The FAQ band no longer shows a box inside a box.
@@ -576,6 +580,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * New screenshot.
 
 == Upgrade Notice ==
+
+= 3.52.1 =
+The drop cap is now an eight-pointed star, and there is a blackletter choice. Upload the theme.
 
 = 3.52.0 =
 Needs PHP 8.4. Text now fills the page width. Deactivate Endmark, Footnotes Made Easy, WPS Hide Login and HrefMaster if you use them; the theme now does their work. Upload the theme.
