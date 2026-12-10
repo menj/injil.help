@@ -1,0 +1,12 @@
+/* End mark: the ornament that closes the last paragraph of an article. Colour from the palette unless set in Theme Options. */
+.ih-endmark{
+	display:inline-block;
+	margin-inline-start:.45em;
+	font-family:var(--ih-sans,inherit);
+	font-size:.8em;
+	line-height:1;
+	color:var(--ih-endmark-color,var(--wp--preset--color--accent-2,currentColor));
+	user-select:none;
+	-webkit-user-select:none;
+}
+@media print{.ih-endmark{color:#000}}

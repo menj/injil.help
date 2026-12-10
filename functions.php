@@ -7,7 +7,19 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'INJIL_HELP_VERSION', '3.51.16' );
+define( 'INJIL_HELP_VERSION', '3.52.0' );
+
+// PHP 8.4 or later (3.52.0). WordPress already refuses to install or switch to the theme on an older PHP
+// through the "Requires PHP" header; this covers a theme copied in by hand. The site keeps its parent theme.
+if ( PHP_VERSION_ID < ( defined( 'INJIL_HELP_PHP_MIN_ID' ) ? INJIL_HELP_PHP_MIN_ID : 80400 ) ) { // the constant exists so the self-tests can run on an older PHP.
+	add_action(
+		'admin_notices',
+		static function (): void {
+			echo '<div class="notice notice-error"><p>' . esc_html( sprintf( 'The Injil needs PHP 8.4 or later; this site runs PHP %s. Ask the host to raise the PHP version.', PHP_VERSION ) ) . '</p></div>';
+		}
+	);
+	return;
+}
 
 /**
  * The theme's PHP files in inc/, in the order functions.php loads them. The files they pull in
@@ -19,7 +31,7 @@ define( 'INJIL_HELP_VERSION', '3.51.16' );
  */
 function injil_help_theme_files() {
 	return array(
-		'load' => array( 'options', 'starter-content', 'journal', 'supersede', 'seo', 'schema', 'rank-math', 'share', 'contextual-links', 'security', 'login', 'favicon', 'social', 'progress', 'unlist', 'search-permalinks', 'error-pages', 'article', 'toc', 'pexels', 'a11y', 'justify' ),
+		'load' => array( 'options', 'starter-content', 'journal', 'supersede', 'seo', 'schema', 'rank-math', 'share', 'contextual-links', 'security', 'login', 'favicon', 'social', 'progress', 'unlist', 'search-permalinks', 'error-pages', 'article', 'toc', 'pexels', 'a11y', 'justify', 'endmark', 'footnote-tips', 'hide-login', 'hreflang' ),
 		'also' => array( 'starter-content-pages', 'gospel-islam', 'tafsir', 'quran-jesus', 'images', 'schema-content', 'schema-extend', 'security-detector', 'unlist-admin', 'error-page-html' ),
 	);
 }

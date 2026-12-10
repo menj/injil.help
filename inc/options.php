@@ -77,6 +77,16 @@ function injil_help_option_defaults() {
 		'social_footer'    => 1,
 		'login_design'     => 1,
 		'login_message'    => '',
+		'login_slug'       => '',
+		'endmark'          => 1,
+		'endmark_types'    => array( 'post', 'page' ),
+		'endmark_symbol'   => 'star',
+		'endmark_custom'   => '',
+		'endmark_color'    => '',
+		'fn_tooltips'      => 1,
+		'hreflang'         => 1,
+		'hreflang_lang'    => '',
+		'hreflang_xdefault' => 'self',
 	);
 }
 
@@ -159,6 +169,31 @@ function injil_help_sanitize_options( $in ) {
 	$out['social_footer']    = empty( $in['social_footer'] ) ? 0 : 1;
 	$out['login_design']     = empty( $in['login_design'] ) ? 0 : 1;
 	$out['login_message']    = sanitize_text_field( $in['login_message'] ?? '' );
+	// The hidden log-in address changes only for an administrator, and only to a slug that is safe: not a
+	// query variable, not a page that exists. A bad one keeps the stored address and says why.
+	$out['login_slug'] = (string) ( $stored['login_slug'] ?? '' );
+	if ( current_user_can( 'manage_options' ) && isset( $in['login_slug'] ) ) {
+		$typed = trim( (string) $in['login_slug'] );
+		if ( '' === $typed ) {
+			$out['login_slug'] = '';
+		} elseif ( function_exists( 'injil_help_hl_clean' ) && '' !== injil_help_hl_clean( $typed ) ) {
+			$out['login_slug'] = injil_help_hl_clean( $typed );
+		} else {
+			add_settings_error( INJIL_HELP_OPTION, 'login_slug', __( 'That log-in address cannot be used: it is a word WordPress reserves or a page that already exists. The old address is kept.', 'injil-help' ), 'error' );
+		}
+	}
+	$out['endmark']        = empty( $in['endmark'] ) ? 0 : 1;
+	$out['endmark_types']  = array_values( array_intersect( array_keys( injil_help_progress_type_choices() ), array_map( 'sanitize_key', (array) ( $in['endmark_types'] ?? array() ) ) ) );
+	$out['endmark_symbol'] = injil_help_pick( $in, 'endmark_symbol', array( 'star', 'diamond', 'square', 'fleuron', 'custom' ), 'star' );
+	$out['endmark_custom'] = mb_substr( sanitize_text_field( $in['endmark_custom'] ?? '' ), 0, 4 );
+	$out['endmark_color']  = (string) sanitize_hex_color( $in['endmark_color'] ?? '' );
+	$out['fn_tooltips']    = empty( $in['fn_tooltips'] ) ? 0 : 1;
+	$out['hreflang']       = empty( $in['hreflang'] ) ? 0 : 1;
+	$out['hreflang_lang']  = function_exists( 'injil_help_hreflang_code' ) ? injil_help_hreflang_code( sanitize_text_field( $in['hreflang_lang'] ?? '' ) ) : '';
+	if ( 'x-default' === $out['hreflang_lang'] ) {
+		$out['hreflang_lang'] = '';
+	}
+	$out['hreflang_xdefault'] = injil_help_pick( $in, 'hreflang_xdefault', array( 'self', 'none' ), 'self' );
 	return $out;
 }
 
@@ -688,6 +723,26 @@ function injil_help_render_options() {
 				injil_help_ui_range( $o, 'progress_height', __( 'Height in pixels', 'injil-help' ), 1, 12, __( 'From 1 to 12. The default is 3.', 'injil-help' ) );
 				injil_help_ui_card_close();
 
+				injil_help_ui_card_open( __( 'End mark', 'injil-help' ), __( 'A small ornament closes the last paragraph of the text, before the Notes and Sources, so the reader sees where the article ends. Pages made of section grids get none.', 'injil-help' ) );
+				injil_help_ui_toggle( $o, 'endmark', __( 'Show the end mark', 'injil-help' ), __( 'The mark is decoration; screen readers skip it.', 'injil-help' ) );
+				foreach ( injil_help_progress_type_choices() as $etype => $elabel ) {
+					$eid = 'ih-endmark-types-' . $etype;
+					/* translators: %s: post type name, such as Post or Page */
+					injil_help_ui_row( $eid, sprintf( __( 'Show it on: %s', 'injil-help' ), $elabel ), injil_help_ui_switch( $eid, injil_help_ui_name( 'endmark_types', '[]' ), in_array( $etype, (array) $o['endmark_types'], true ), $etype ), '', 'ih-field--toggle' );
+				}
+				$esym = array();
+				foreach ( injil_help_endmark_symbols() as $ekey => $edef ) {
+					$esym[ $ekey ] = array( $edef[1], 'custom' === $ekey ? __( 'Up to four characters, typed below.', 'injil-help' ) : $edef[0], 'dashicons-star-filled' );
+				}
+				injil_help_ui_cards( $o, 'endmark_symbol', __( 'Symbol', 'injil-help' ), $esym );
+				injil_help_ui_input( $o, 'endmark_custom', __( 'Your own text', 'injil-help' ), 'text', __( 'Used when the symbol above is "Your own text". One to four characters, for example ∎ or ❖.', 'injil-help' ), array( 'maxlength' => '4', 'placeholder' => '∎' ) );
+				injil_help_ui_input( $o, 'endmark_color', __( 'Colour', 'injil-help' ), 'text', __( 'A hex colour such as #8a1f1f. Empty follows the palette (the red accent).', 'injil-help' ), array( 'maxlength' => '7', 'placeholder' => '#8a1f1f' ) );
+				injil_help_ui_card_close();
+
+				injil_help_ui_card_open( __( 'Footnote tooltips', 'injil-help' ), __( 'Pointing at or tabbing to a note number shows the note beside it. A click or a tap still goes to the note.', 'injil-help' ) );
+				injil_help_ui_toggle( $o, 'fn_tooltips', __( 'Show the note beside its number', 'injil-help' ), __( 'Pointer and keyboard only; on a touch screen the number links to the note as before.', 'injil-help' ) );
+				injil_help_ui_card_close();
+
 				injil_help_ui_card_open( __( 'Colours', 'injil-help' ), __( 'Empty uses the primary green for the bar and no track.', 'injil-help' ) );
 				?>
 				<div class="ih-colors">
@@ -743,6 +798,20 @@ function injil_help_render_options() {
 				injil_help_ui_input( $o, 'og_image', __( 'Default social image URL', 'injil-help' ), 'url', __( 'Used when a page has no featured image. Empty uses the Birmingham Qur’an manuscript bundled with the theme (1280 × 833).', 'injil-help' ), array( 'placeholder' => 'https://' ) );
 				injil_help_ui_card_close();
 
+				injil_help_ui_card_open( __( 'Language versions (hreflang)', 'injil-help' ), __( 'A post or page that exists in another language lists its versions in the box "Language versions" in the editor. The theme prints the links in the head. A page with no versions prints nothing.', 'injil-help' ) );
+				injil_help_ui_toggle( $o, 'hreflang', __( 'Print hreflang links', 'injil-help' ), __( 'Also adds the Language versions box to the editor.', 'injil-help' ) );
+				injil_help_ui_input( $o, 'hreflang_lang', __( 'Language of this site', 'injil-help' ), 'text', __( 'A code such as en, ms or ar-SA. It is the page\'s own language in the self-reference. Empty uses the WordPress language.', 'injil-help' ), array( 'maxlength' => '12', 'placeholder' => 'en' ) );
+				injil_help_ui_cards(
+					$o,
+					'hreflang_xdefault',
+					__( 'x-default', 'injil-help' ),
+					array(
+						'self' => array( __( 'This page', 'injil-help' ), __( 'The page that lists versions is also the default for other languages.', 'injil-help' ), 'dashicons-admin-site-alt3' ),
+						'none' => array( __( 'None', 'injil-help' ), __( 'Print no x-default line.', 'injil-help' ), 'dashicons-dismiss' ),
+					)
+				);
+				injil_help_ui_card_close();
+
 				injil_help_ui_card_open( __( 'Structured data', 'injil-help' ), __( 'The Organization and Person nodes in the JSON-LD graph on every page. Empty name and URL fall back to the author of each page.', 'injil-help' ) );
 				injil_help_ui_input( $o, 'author_name', __( 'Author name', 'injil-help' ) );
 				injil_help_ui_input( $o, 'author_url', __( 'Author URL', 'injil-help' ), 'url', __( 'Empty uses the About page.', 'injil-help' ), array( 'placeholder' => 'https://' ) );
@@ -757,6 +826,18 @@ function injil_help_render_options() {
 				injil_help_ui_usage( __( 'The switches close the doors spam tools use to publish from outside the site; all are on by default and writing in the editor is not affected. Below the Save button are the spam scan, the clean-up buttons and the reports. Only an administrator sees this tab in full.', 'injil-help' ) );
 				if ( current_user_can( 'manage_options' ) ) {
 					injil_help_sec_render_settings( $o );
+					injil_help_ui_card_open( __( 'Hidden log-in address', 'injil-help' ), __( 'The log-in form answers at an address of your choice, and /wp-login.php and /wp-admin/ answer with the 404 page for anyone who is not logged in. Nothing is redirected. Leave it empty to keep the usual addresses.', 'injil-help' ) );
+					if ( defined( 'WPS_HIDE_LOGIN_BASENAME' ) ) {
+						echo '<p class="description">' . esc_html__( 'The WPS Hide Login plugin is active and keeps its own address. Deactivate it to use this one.', 'injil-help' ) . '</p>';
+					} elseif ( is_multisite() ) {
+						echo '<p class="description">' . esc_html__( 'Not available on a multisite network.', 'injil-help' ) . '</p>';
+					} else {
+						injil_help_ui_input( $o, 'login_slug', __( 'Log-in address', 'injil-help' ), 'text', __( 'One word or a few joined by hyphens, for example enter. Write the address down: with it set, only it opens the log-in form. If it is lost, add define( \'INJIL_HELP_HIDE_LOGIN_OFF\', true ); to wp-config.php to bring the usual address back.', 'injil-help' ), array( 'placeholder' => 'enter' ) );
+						if ( '' !== (string) $o['login_slug'] && function_exists( 'injil_help_hl_url' ) ) {
+							echo '<p class="description">' . esc_html__( 'Log in at:', 'injil-help' ) . ' <code>' . esc_html( injil_help_hl_url() ) . '</code></p>';
+						}
+					}
+					injil_help_ui_card_close();
 				} else {
 					echo '<div class="ih-card"><p class="description">' . esc_html__( 'Only an administrator can change the Security settings.', 'injil-help' ) . '</p></div>';
 				}

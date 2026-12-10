@@ -26,6 +26,7 @@ $ih_theme = dirname( __DIR__ );
 // ---------- Child runs: functions.php loaded from a copy of the theme with inc/ broken ----------
 if ( isset( $argv[1] ) && 'child' === $argv[1] ) {
 	define( 'ABSPATH', $argv[2] . '/' );
+	define( 'INJIL_HELP_PHP_MIN_ID', 70400 ); // the child loads functions.php on whatever PHP runs the test.
 	define( 'WP_CONTENT_DIR', $argv[2] . '/wp-content' );
 	$GLOBALS['ih_status'] = 0;
 	function wp_doing_cron() { return false; }
