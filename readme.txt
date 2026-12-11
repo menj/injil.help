@@ -3,7 +3,7 @@ Tags: blog, one-column, custom-colors, editor-style, full-site-editing, block-pa
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 8.4
-Stable tag: 3.52.3
+Stable tag: 3.52.4
 Template: twentytwentyfive
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -175,6 +175,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * Say so in the site's privacy policy if you switch remote plates on.
 
 == Changelog ==
+= 3.52.4 =
+* The Islamic Dilemma page links its account of the Qur’an as guardian over earlier scripture (5:48) to a fuller reply on that verse.
+
 = 3.52.3 =
 * 29 more networks for the profile icons, including Wikipedia, Wikidata, ORCID, Goodreads and Academia.edu.
 
@@ -587,6 +590,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * New screenshot.
 
 == Upgrade Notice ==
+
+= 3.52.4 =
+One new link on the Islamic Dilemma page. Upload the theme; the page updates on the next admin screen load unless you edited it.
 
 = 3.52.3 =
 More profile networks. The Credits page text now names Scribd with LinkedIn under Font Awesome; edit the live page if you add a Scribd link. Upload the theme.

@@ -2,6 +2,12 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.52.4
+
+One link on the Islamic Dilemma page.
+
+- Changed: in "Confirming is not certifying every word" on `/islamic-dilemma/`, the words naming the Qur’an as *muhaymin*, guardian over the scripture before it (5:48), link to a fuller reply on that verse (`inc/data/patterns/islamic-dilemma-page.json`).
+
 ## 3.52.3
 
 More profile networks.

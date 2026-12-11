@@ -33,7 +33,7 @@ A block child theme of Twenty Twenty-Five built for one site, The Rightly-Guided
 |---|---|
 | Type | Block theme (theme.json v3), child of `twentytwentyfive` |
 | Folder, text domain, pattern prefix | `injil-help` |
-| Version | `Version:` in `style.css` = `INJIL_HELP_VERSION` in `functions.php` (3.52.3) |
+| Version | `Version:` in `style.css` = `INJIL_HELP_VERSION` in `functions.php` (3.52.4) |
 | PHP in `inc/` | a11y, article, contextual-links, dropcap, endmark, error-page-html, error-pages, favicon, footnote-tips, gospel-islam, hide-login, hreflang, images, journal, justify, login, options, pexels, progress, quran-jesus, rank-math, schema, schema-content, schema-extend, search-permalinks, security, security-detector, seo, share, social, starter-content, starter-content-pages, supersede, tafsir, toc, unlist, unlist-admin (37 files) |
 | Data | `inc/data/` 2.6 MB of JSON: 187 starter pages, the 12 Journal posts (`posts.json`), the gospel narrative, the Qur'anic passages, Thomas (woven sections and two full texts), the infancy gospels, the substitution witnesses, eight commentaries (315,000 words) |
 | Front-end assets | `style.css` 32 KB; `assets/css/ornament.css` 12 KB, `share.css` 3 KB, `bible.css` 3 KB, `login.css` 7 KB, `journal.css` 2 KB, `responsive.css` 2 KB, `justify.css` 1 KB, `toc.css`, `article.css`, `progress.css`, `security.css`, `dropcap.css`, `endmark.css`, `footnote-tips.css`, `lightbox.css` (each loaded only where it applies) (phone header, touch targets, focus ring, loaded on every view); `assets/js/ornament.js` 3 KB, `share.js` 2 KB, `progress.js`, and on the admin screens `admin.js`, `security.js` (the Security tools' own forms) and `unlist-admin.js`; all plain, no build step |
