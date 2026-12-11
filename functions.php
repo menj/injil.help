@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'INJIL_HELP_VERSION', '3.52.3' );
+define( 'INJIL_HELP_VERSION', '3.52.4' );
 
 // PHP 8.4 or later (3.52.0). WordPress already refuses to install or switch to the theme on an older PHP
 // through the "Requires PHP" header; this covers a theme copied in by hand. The site keeps its parent theme.
