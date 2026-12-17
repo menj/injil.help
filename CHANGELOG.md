@@ -2,6 +2,14 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.54.2
+
+Bible reference links: three more review fixes.
+
+- Fixed: a range end of `0` ("John 3:16-0", "Mark 14-0", "Mark 14:1-0:8") leaves the reference unlinked, and a continuation such as "17-99:0" stops instead of carrying chapter 99 forward.
+- Fixed: the name of a continuation link keeps the part-verse letter ("17a" reads "John 3:17a").
+- Changed: the duplicate `title` attribute is gone. The `aria-label` stays.
+
 ## 3.54.1
 
 Bible reference links: stricter checks and a fuller name for each link.
