@@ -3,7 +3,7 @@ Tags: blog, one-column, custom-colors, editor-style, full-site-editing, block-pa
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 8.4
-Stable tag: 3.54.1
+Stable tag: 3.54.2
 Template: twentytwentyfive
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -178,6 +178,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * Say so in the site's privacy policy if you switch remote plates on.
 
 == Changelog ==
+= 3.54.2 =
+* Bible reference links: a range end of 0 is left unlinked, a continuation keeps its part-verse letter in the link name, and the duplicate title attribute is gone.
+
 = 3.54.1 =
 * Bible reference links: the end of a range is checked like the start ("John 3:16-999" is not linked), "1 John 9:1" no longer links as "John 9:1", a bare verse after "Mark 14:1-16:8" links to chapter 16, every link has a full accessible name, and the dotted underline stays in print.
 
@@ -602,6 +605,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * New screenshot.
 
 == Upgrade Notice ==
+
+= 3.54.2 =
+Three small fixes to Bible reference links. Upload the whole theme.
 
 = 3.54.1 =
 Bible reference links are stricter and have fuller names for screen readers. Upload the whole theme.
