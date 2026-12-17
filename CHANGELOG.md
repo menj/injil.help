@@ -10,6 +10,12 @@ Bible references link to The Bible Exposed.
 - Added: spellings are the full names, the usual abbreviations (Matt., Mk, 1 Cor, Ps and the rest), Roman and written-out numbers (II Timothy, First Peter), and the one-chapter books ("Jude 3"). A chapter or verse past the end of a book is not linked, and neither is anything that is not a Bible book (the Qur'an, the Gospel of Thomas, Barnabas, the Didache). 1 Enoch, 1 Clement and 2 Clement link as well, because the reader carries them.
 - Added: never inside a heading, an existing link, code, Arabic, Hebrew or Greek text, the gospel columns, a footnote number or the breadcrumb. Theme Options > Contextual links > Bible references switches the links off; the filters `injil_help_bible_refs_enabled` and `injil_help_bible_ref_base` change the choice and the address.
 
+## 3.52.4
+
+One link on the Islamic Dilemma page.
+
+- Changed: in "Confirming is not certifying every word" on `/islamic-dilemma/`, the words naming the Qur’an as *muhaymin*, guardian over the scripture before it (5:48), link to a fuller reply on that verse (`inc/data/patterns/islamic-dilemma-page.json`).
+
 ## 3.52.3
 
 More profile networks.

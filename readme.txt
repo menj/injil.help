@@ -179,6 +179,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 = 3.53.0 =
 * Bible references such as John 3:16 link to the verse at thebible.exposed. Theme Options > Contextual links has the switch.
 
+= 3.52.4 =
+* The Islamic Dilemma page links its account of the Qur’an as guardian over earlier scripture (5:48) to a fuller reply on that verse.
+
 = 3.52.3 =
 * 29 more networks for the profile icons, including Wikipedia, Wikidata, ORCID, Goodreads and Academia.edu.
 
@@ -594,6 +597,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 
 = 3.53.0 =
 Cited Bible verses now link to thebible.exposed. Upload the theme; switch it off under Contextual links if you do not want it.
+
+= 3.52.4 =
+One new link on the Islamic Dilemma page. Upload the theme; the page updates on the next admin screen load unless you edited it.
 
 = 3.52.3 =
 More profile networks. The Credits page text now names Scribd with LinkedIn under Font Awesome; edit the live page if you add a Scribd link. Upload the theme.

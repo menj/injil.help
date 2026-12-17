@@ -146,6 +146,7 @@ Git Updater reads the theme header and offers the release whose tag matches `Ver
 
 - **3.20.2.** Nothing to do. A page or Journal post that carries no hash from the theme is kept on every update from now on, so it keeps your text and does not take the new one. To give such a page the theme's text, press "Update all pages from the theme".
 - **3.53.0.** Upload the whole theme, including the new `assets/css/bibleref.css`. Every cited Bible verse in the text now links to thebible.exposed; Theme Options > Contextual links > Bible references switches it off. Pages stored in the database get the links as they render, so no page needs to be rewritten.
+- **3.52.4.** Upload the whole theme. The Islamic Dilemma page takes one new link on the next admin screen load. If you edited that page, it is kept; add the link by hand or use "Update all pages from the theme".
 - **3.52.3.** Upload the whole theme. Profile links offer 29 more networks (Theme Options > Sharing); nothing shows until you paste an address. The built-in Credits text now names Scribd with LinkedIn under Font Awesome. The Credits page is stored in the database, so edit it by hand if you add a Scribd link.
 - **3.52.2.** Upload the whole theme. The drop cap frame is a pointed arch. A stored choice of diamond or star reads as the arch, so there is nothing to set.
 - **3.52.1.** Upload the whole theme. Theme Options > Reading > Drop cap has a fourth choice, Blackletter, which loads UnifrakturCook (SIL OFL) from `assets/fonts/`. Upload the new font file and its licence with the rest.
