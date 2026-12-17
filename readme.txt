@@ -3,7 +3,7 @@ Tags: blog, one-column, custom-colors, editor-style, full-site-editing, block-pa
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 8.4
-Stable tag: 3.54.2
+Stable tag: 3.54.3
 Template: twentytwentyfive
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -178,6 +178,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * Say so in the site's privacy policy if you switch remote plates on.
 
 == Changelog ==
+= 3.54.3 =
+* Google Scholar tags now print beside Yoast, Rank Math and All in One SEO, which never printed them.
+
 = 3.54.2 =
 * Bible reference links: a range end of 0 is left unlinked, a continuation keeps its part-verse letter in the link name, and the duplicate title attribute is gone.
 
@@ -605,6 +608,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * New screenshot.
 
 == Upgrade Notice ==
+
+= 3.54.3 =
+Google Scholar tags now print on sites that run an SEO plugin. Upload the whole theme.
 
 = 3.54.2 =
 Three small fixes to Bible reference links. Upload the whole theme.

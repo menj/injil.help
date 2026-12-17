@@ -964,7 +964,7 @@ function injil_help_render_options() {
 				injil_help_ui_input( $o, 'cite_author', __( 'Author name in citations', 'injil-help' ), 'text', __( 'Empty uses the page’s author. Several names are separated by semicolons.', 'injil-help' ), array( 'placeholder' => 'Mohd Elfie Nieshaem Juferi' ) );
 				injil_help_ui_input( $o, 'cite_et_al', __( 'Names before "et al."', 'injil-help' ), 'text', __( 'More authors than this are cut to the first name and "et al."', 'injil-help' ), array( 'maxlength' => '2', 'placeholder' => '3' ) );
 				injil_help_ui_input( $o, 'cite_exclude', __( 'No citation box on these pages', 'injil-help' ), 'text', __( 'Page or post ID numbers, separated by commas.', 'injil-help' ), array( 'placeholder' => '7, 31' ) );
-				injil_help_ui_toggle( $o, 'cite_scholar', __( 'Add Google Scholar tags', 'injil-help' ), __( 'citation_title, citation_author and the rest, in the page head. Skipped while Yoast, Rank Math or All in One SEO is active.', 'injil-help' ) );
+				injil_help_ui_toggle( $o, 'cite_scholar', __( 'Add Google Scholar tags', 'injil-help' ), __( 'citation_title, citation_author and the rest, in the page head. No SEO plugin prints these tags, so they stay on beside Yoast, Rank Math or All in One SEO.', 'injil-help' ) );
 				injil_help_ui_input( $o, 'cite_orcid', __( 'ORCID iD', 'injil-help' ), 'text', __( 'Optional, for example 0000-0002-1825-0097. Added to the Google Scholar tags.', 'injil-help' ), array( 'maxlength' => '40' ) );
 				injil_help_ui_card_close();
 				?>
