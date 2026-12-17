@@ -2,6 +2,14 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.53.0
+
+Bible references link to The Bible Exposed.
+
+- Added: a cited verse links to the reader at thebible.exposed (`inc/bible-links.php`, `assets/css/bibleref.css`, `tests/bible-links-test.php`). "John 3:16" goes to `/bible/john/3/#v16`, a range goes to its first verse, "Mark 14" goes to the chapter, and in "Mark 3:21, 31-35; 6:3" each part links on its own. Only the reference is wrapped, in a link with a dotted underline that sets it apart from the solid links to pages on this site. About 1,400 references in the starter pages are covered.
+- Added: spellings are the full names, the usual abbreviations (Matt., Mk, 1 Cor, Ps and the rest), Roman and written-out numbers (II Timothy, First Peter), and the one-chapter books ("Jude 3"). A chapter or verse past the end of a book is not linked, and neither is anything that is not a Bible book (the Qur'an, the Gospel of Thomas, Barnabas, the Didache). 1 Enoch, 1 Clement and 2 Clement link as well, because the reader carries them.
+- Added: never inside a heading, an existing link, code, Arabic, Hebrew or Greek text, the gospel columns, a footnote number or the breadcrumb. Theme Options > Contextual links > Bible references switches the links off; the filters `injil_help_bible_refs_enabled` and `injil_help_bible_ref_base` change the choice and the address.
+
 ## 3.52.3
 
 More profile networks.

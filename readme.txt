@@ -3,7 +3,7 @@ Tags: blog, one-column, custom-colors, editor-style, full-site-editing, block-pa
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 8.4
-Stable tag: 3.52.3
+Stable tag: 3.53.0
 Template: twentytwentyfive
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -66,6 +66,7 @@ Modelled on apostleofdoom.org: a title-page hero; each part of the study as a bl
 * Hardening under Theme Options > Security: XML-RPC off, application passwords blocked, REST writes only from a browser session, a gambling-spam gate, 410 Gone for removed spam, a spam scan and reports.
 * Manuscript plates copied into the Media Library a few at a time, so readers are served local files. Remote plates are opt-in.
 * A settings screen of cards and tabs, usable by keyboard and on a phone.
+* Bible references: a cited verse such as John 3:16 links to that verse in the reader at thebible.exposed. The link opens the reader; no text is copied.
 * Profile icons in the footer, from the addresses set under Theme Options > Sharing > Profile links, and through the [injil_help_social] shortcode or the Profile links pattern. The icons take the colour of the text around them.
 * Justified text for the text of pages and posts, hyphenated, with a switch for phones; set under Theme Options > Reading.
 * A page of the 44 Arabic dictionaries the website consults (/resources/dictionaries/), and the [auto_toc] contents list.
@@ -103,7 +104,7 @@ Appearance > Theme Options holds every setting, in eight tabs. Each tab opens wi
 * Branding: content width, ornament (Rich, Subtle, Off) and parallax depth as cards; the reveal animation, the footer brandmark and the forced brandmark favicon as switches; a custom favicon URL; the log-in screen design and a note above its form.
 * Sharing: the share row on or off, on posts and on pages; one switch per network, in the order shown; the label of the row; the profile links (41 networks) and whether their icons show in the footer.
 * Reading: justified text (on or off, every page or Journal posts only, hyphenation, phones ragged, selectors to leave alone), then the drop cap (pointed arch, plain letter, blackletter or none), the end mark and its symbol, footnote tooltips, and the reading progress bar with the post types that show it, its place (top or bottom), height and colours.
-* Contextual links: links to this site and to other sites, each with a slider for the most on one page (4 and 3 by default); more phrases, one per line as phrase | address; pages that get no links.
+* Contextual links: Bible references on or off (a cited verse links to thebible.exposed); links to this site and to other sites, each with a slider for the most on one page (4 and 3 by default); more phrases, one per line as phrase | address; pages that get no links.
 * SEO: the theme's SEO output (Automatic, Always on, Always off) as cards; home title and description; pillar page title; default social image URL; language versions (hreflang); author name and URL, profile links (sameAs) and organisation logo for the structured data.
 * Security (administrators): the five hardening switches, the hidden log-in address, then the spam scan, the clean-up buttons and the reports.
 * Content: the gospel layout as cards; the switch for remote plates; an optional Pexels API key; every starter page with its status, and the buttons that create missing pages or rewrite all of them.
@@ -175,6 +176,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * Say so in the site's privacy policy if you switch remote plates on.
 
 == Changelog ==
+= 3.53.0 =
+* Bible references such as John 3:16 link to the verse at thebible.exposed. Theme Options > Contextual links has the switch.
+
 = 3.52.3 =
 * 29 more networks for the profile icons, including Wikipedia, Wikidata, ORCID, Goodreads and Academia.edu.
 
@@ -587,6 +591,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * New screenshot.
 
 == Upgrade Notice ==
+
+= 3.53.0 =
+Cited Bible verses now link to thebible.exposed. Upload the theme; switch it off under Contextual links if you do not want it.
 
 = 3.52.3 =
 More profile networks. The Credits page text now names Scribd with LinkedIn under Font Awesome; edit the live page if you add a Scribd link. Upload the theme.
