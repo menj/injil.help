@@ -33,10 +33,10 @@ A block child theme of Twenty Twenty-Five built for one site, The Rightly-Guided
 |---|---|
 | Type | Block theme (theme.json v3), child of `twentytwentyfive` |
 | Folder, text domain, pattern prefix | `injil-help` |
-| Version | `Version:` in `style.css` = `INJIL_HELP_VERSION` in `functions.php` (3.52.4) |
-| PHP in `inc/` | a11y, article, contextual-links, dropcap, endmark, error-page-html, error-pages, favicon, footnote-tips, gospel-islam, hide-login, hreflang, images, journal, justify, login, options, pexels, progress, quran-jesus, rank-math, schema, schema-content, schema-extend, search-permalinks, security, security-detector, seo, share, social, starter-content, starter-content-pages, supersede, tafsir, toc, unlist, unlist-admin (37 files) |
+| Version | `Version:` in `style.css` = `INJIL_HELP_VERSION` in `functions.php` (3.53.0) |
+| PHP in `inc/` | a11y, article, bible-links, contextual-links, dropcap, endmark, error-page-html, error-pages, favicon, footnote-tips, gospel-islam, hide-login, hreflang, images, journal, justify, login, options, pexels, progress, quran-jesus, rank-math, schema, schema-content, schema-extend, search-permalinks, security, security-detector, seo, share, social, starter-content, starter-content-pages, supersede, tafsir, toc, unlist, unlist-admin (38 files) |
 | Data | `inc/data/` 2.6 MB of JSON: 187 starter pages, the 12 Journal posts (`posts.json`), the gospel narrative, the Qur'anic passages, Thomas (woven sections and two full texts), the infancy gospels, the substitution witnesses, eight commentaries (315,000 words) |
-| Front-end assets | `style.css` 32 KB; `assets/css/ornament.css` 12 KB, `share.css` 3 KB, `bible.css` 3 KB, `login.css` 7 KB, `journal.css` 2 KB, `responsive.css` 2 KB, `justify.css` 1 KB, `toc.css`, `article.css`, `progress.css`, `security.css`, `dropcap.css`, `endmark.css`, `footnote-tips.css`, `lightbox.css` (each loaded only where it applies) (phone header, touch targets, focus ring, loaded on every view); `assets/js/ornament.js` 3 KB, `share.js` 2 KB, `progress.js`, and on the admin screens `admin.js`, `security.js` (the Security tools' own forms) and `unlist-admin.js`; all plain, no build step |
+| Front-end assets | `style.css` 32 KB; `assets/css/ornament.css` 12 KB, `share.css` 3 KB, `bible.css` 3 KB, `login.css` 7 KB, `journal.css` 2 KB, `responsive.css` 2 KB, `justify.css` 1 KB, `toc.css`, `article.css`, `progress.css`, `security.css`, `dropcap.css`, `bibleref.css`, `endmark.css`, `footnote-tips.css`, `lightbox.css` (each loaded only where it applies) (phone header, touch targets, focus ring, loaded on every view); `assets/js/ornament.js` 3 KB, `share.js` 2 KB, `progress.js`, and on the admin screens `admin.js`, `security.js` (the Security tools' own forms) and `unlist-admin.js`; all plain, no build step |
 | Fonts | 16 MB in `assets/fonts/` (35 files), 18 font families with 29 `fontFace` entries in `theme.json`, plus UnifrakturCook for the Blackletter drop cap |
 | Admin | one tabbed page, Appearance › Theme Options, option `injil_help_options` |
 | Updates | Git Updater via the `GitHub Theme URI` and `Primary Branch: main` headers; tag `vX.Y.Z` |
@@ -92,6 +92,7 @@ injil-help/
 │  ├─ social.php          profile links in the footer, shortcode and pattern
 │  ├─ progress.php        reading progress bar
 │  ├─ unlist.php, unlist-admin.php  unlisted posts and pages
+│  ├─ bible-links.php     Bible references linked to thebible.exposed (assets/css/bibleref.css)
 │  ├─ dropcap.php         the drop cap options and body class (assets/css/dropcap.css)
 │  ├─ endmark.php         the end mark (assets/css/endmark.css)
 │  ├─ footnote-tips.php   footnote tooltips (assets/js/footnote-tips.js, assets/css/footnote-tips.css)
@@ -107,7 +108,7 @@ injil-help/
 ├─ assets/css|js|fonts|icons|images   one stylesheet or script per feature, loaded only where the feature is on
 ├─ errors/                static 403, 500, 502, 503, 504 pages for a site at the domain root
 ├─ bin/                   build-error-pages.php (command line only)
-├─ tests/                 fifteen command-line self-tests and `a11y-axe.js`, an axe-core run (export-ignore; refused by .htaccess)
+├─ tests/                 sixteen command-line self-tests and `a11y-axe.js`, an axe-core run (export-ignore; refused by .htaccess)
 ├─ .htaccess              refuses .git*, .claude, tests, bin and *.md in the theme folder
 └─ languages/             .mo files
 ```
@@ -220,6 +221,7 @@ Appearance › Theme Options (`inc/options.php`), one option array `injil_help_o
 | Branding | `login_design` 0\|1 and `login_message` (the log-in screen, `inc/login.php`); `toc_auto` 0\|1 (default 0: the contents list on pages with 4 or more level-two headings); `content_width` reading\|wide\|full (default wide since 3.51.8, reading from 3.32.0 to 3.51.7: wide is the 1240px of the header and footer; reading is the 720px column of theme.json under the 1240px header, footer and grids; full fills the page between the gutters; running text stops at `--ih-measure`, 46rem, in every case; a site saved on full moves to reading once, option `injil_help_width_312`; body class `ih-width-{value}`; at full and wide, prose pages flow in two columns from 1280px with headings, tables, plates, folds and asides spanning both, while pages carrying `.ih-bible` keep the gospel's own columns), `ornament` rich\|subtle\|off, `animate` 0\|1, `parallax` strong\|gentle\|off, `footer_mark`, `favicon_force`, `favicon_url` |
 | Sharing | `share`, `share_types` (post, page), `share_networks` (ordered subset of the network keys), `share_label`; `social_profiles` (network key to profile URL, 41 networks since 3.52.3) and `social_footer` 0\|1 for the profile icons (3.21.0) |
 | Reading | `justify` 0\|1 (default 1), `justify_scope` all\|posts, `justify_hyphens` 0\|1 (default 1), `justify_desktop` 0\|1 (default 0), `justify_exclude` (selectors, cleaned by `injil_help_justify_clean_selectors()`) (3.42.0: justified text, `inc/justify.php`, `assets/css/justify.css`); `progress` 0\|1, `progress_types` (public post types), `progress_position` top\|bottom, `progress_height` 1-12, `progress_color`, `progress_track` (hex, empty follows the palette) (3.21.0) |
+| Bible references | `bible_refs` 0\|1 (default 1; Theme Options > Contextual links) (3.53.0) |
 | Drop cap | `dropcap` arch\|plain\|blackletter\|none (default arch; a stored `diamond` or `star` reads as arch) (3.52.0, 3.52.2, Theme Options > Reading) |
 | End mark, tooltips | `endmark` 0\|1 (default 1), `endmark_types`, `endmark_symbol`, `endmark_custom`, `endmark_color`, `fn_tooltips` 0\|1 (default 1) (3.52.0, Theme Options > Reading) |
 | Log-in address | `login_slug` (empty by default; Theme Options > Security; stored only if `injil_help_hl_clean()` accepts it) (3.52.0) |
@@ -294,6 +296,7 @@ Since 3.21.0 the theme does the work of four plugins. Each of the last three tur
 
 - Profile links, `inc/social.php`. `injil_help_social_markup()` prints a `nav.ih-social` of links, each with an `aria-label` and an inline SVG from `assets/icons/social/{key}.svg` marked `aria-hidden` and `focusable="false"`, filled with `currentColor`. The footer gets it from a `render_block_core/group` filter after `.ih-legal`; the shortcode `[injil_help_social]` and the pattern `injil-help/profile-links` put it elsewhere. `assets/css/social.css` loads only when the row prints.
 - Reading progress bar, `inc/progress.php`. On singular views of the chosen types (never the front page) `wp_body_open` prints `div.ih-progress` with `aria-hidden` and `hidden`; `assets/js/progress.js` unhides it and sets `--ih-read` from a passive scroll listener through `requestAnimationFrame`. It is decorative because the scroll bar carries the same information and a live `progressbar` would be announced on every scroll. Above 600 pixels a top bar sits under the admin bar; below, the admin bar (z-index 99999) covers it until it scrolls away.
+- Bible references, `inc/bible-links.php` (3.53.0): `the_content` at priority 16, after the contextual links (15). The HTML is split into tags and text, as `inc/contextual-links.php` does it, and `injil_help_bibleref_text()` links each reference in text outside the skipped elements (`a`, headings, `code`, `pre`, `sup`, `nav`, `summary`, Arabic, Hebrew and Greek, and the classes in `injil_help_bibleref_forbids()`, among them `ih-bible` and `ih-ar`). A reference is a book from `injil_help_bibleref_books()` (slug as at thebible.exposed, chapter count, spellings), a space, a chapter and optionally a verse, a range, and more verses or chapters after `,` or `;`. The address is `{base}/bible/{slug}/{chapter}/#v{verse}`, the shape the TBE theme (github.com/menj/TBE, `TBE_Bible::url()`) serves; a chapter or verse beyond the book is ignored. `assets/css/bibleref.css` loads only on a page that got a link.
 - Drop cap, `inc/dropcap.php`, `assets/css/dropcap.css`: body classes `ih-dropcap` and `ih-dropcap-arch|plain|blackletter` on singular views; `::first-letter` on the first running paragraph (first child, after the breadcrumb row, or after a claim label); the arch is an SVG data URI in the custom property `--ih-dropcap-arch`, drawn in the accent-2 colour. Option `dropcap` arch|plain|blackletter|none (default arch). Blackletter uses `assets/fonts/UnifrakturCook-Bold.ttf` (SIL OFL, licence beside it, served unmodified because the licence reserves the font name) declared in `dropcap.css`, not in `theme.json`.
 - End mark, `inc/endmark.php`, after Endmark 4.4.0: `the_content` at priority 25 puts `<span class="ih-endmark" aria-hidden="true">` inside the last running paragraph before the Notes, Sources, Read next or share row; no mark on section hubs, inside blockquote, list, table, figure, details, aside or pre, or after a label, gloss or verse line. Options `endmark` (default 1), `endmark_types` (post, page), `endmark_symbol` (star, diamond, square, fleuron, custom), `endmark_custom` (up to 4 characters), `endmark_color` (hex; empty follows `--wp--preset--color--accent-2`). Skipped while the Endmark plugin is active.
 - Footnote tooltips, `inc/footnote-tips.php`, `assets/js/footnote-tips.js`, after Footnotes Made Easy: a `role="tooltip"` element shows the text of the note a `.ih-fnref a` points to, on `mouseenter` and `focus`; the back-link is removed from the copy; Escape closes it; not shown where `(hover: none)`. Option `fn_tooltips` (default 1). Loads on singular views only.
@@ -307,6 +310,8 @@ Since 3.21.0 the theme does the work of four plugins. Each of the last three tur
 `php tests/schema-graph-test.php` checks the structured data of every starter page: valid JSON, unique `@id`s, every reference resolved, image nodes with creditText and licence, and no banned value.
 
 `php tests/supersede-test.php` checks the superseded items: the map and its cycles, the guards, what counts as edited, redirect chains, the log and the dry-run rules.
+
+`php tests/bible-links-test.php` checks the Bible reference links: the forms that link and where each goes, and the text, headings, links, Arabic and non-Bible books that are left alone.
 
 `php tests/embedded-plugins-test.php` checks the end mark's placement and the hreflang codes and lines.
 
@@ -338,6 +343,8 @@ Since 3.21.0 the theme does the work of four plugins. Each of the last three tur
 | `injil_help_breadcrumb_trail( array )`, `injil_help_breadcrumb_html( string )` | edit the breadcrumb trail, or its markup |
 | `injil_help_contextual_links_enabled( bool, WP_Post )`, `injil_help_contextual_links_map( array )` | switch contextual links off for one page; change the shared phrase map |
 | `injil_help_pexels_key( string )` | the Pexels API key, after the constant and the option (`inc/pexels.php`) |
+| `injil_help_bible_refs_enabled( bool )` | whether Bible references are linked on this view (default: the `bible_refs` option) |
+| `injil_help_bible_ref_base( string )` | the reader's address, `https://thebible.exposed` by default |
 | `injil_help_toc_min( int )` | level-two headings a page needs for the automatic contents list (default 4) |
 | `injil_help_remote_images( bool )` | serve plates that have no Media Library copy from Commons and Pexels (never Pixabay) |
 | `injil_help_login_plugin_active( bool )` | whether a log-in plugin owns the log-in screen |

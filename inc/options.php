@@ -85,6 +85,7 @@ function injil_help_option_defaults() {
 		'endmark_color'    => '',
 		'fn_tooltips'      => 1,
 		'dropcap'          => 'arch',
+		'bible_refs'       => 1,
 		'hreflang'         => 1,
 		'hreflang_lang'    => '',
 		'hreflang_xdefault' => 'self',
@@ -193,6 +194,7 @@ function injil_help_sanitize_options( $in ) {
 		$in['dropcap'] = 'arch';
 	}
 	$out['dropcap']        = injil_help_pick( $in, 'dropcap', array( 'arch', 'plain', 'blackletter', 'none' ), 'arch' );
+	$out['bible_refs']     = empty( $in['bible_refs'] ) ? 0 : 1;
 	$out['hreflang']       = empty( $in['hreflang'] ) ? 0 : 1;
 	$out['hreflang_lang']  = function_exists( 'injil_help_hreflang_code' ) ? injil_help_hreflang_code( sanitize_text_field( $in['hreflang_lang'] ?? '' ) ) : '';
 	if ( 'x-default' === $out['hreflang_lang'] ) {
@@ -783,6 +785,10 @@ function injil_help_render_options() {
 				injil_help_ui_range( $o, 'ctx_own_max', __( 'Links to this site on one page', 'injil-help' ), 0, 15, __( 'At most this many, from 0 to 15.', 'injil-help' ) );
 				injil_help_ui_toggle( $o, 'ctx_sister', __( 'Link to pages on the other sites', 'injil-help' ), __( 'Pages on bestofislam.org, apostleofdoom.org, abrahamic-religions.com, compelling-evidence.com, murtadd.org and lailatulqadar.guide.', 'injil-help' ) );
 				injil_help_ui_range( $o, 'ctx_sister_max', __( 'Links to other sites on one page', 'injil-help' ), 0, 10, __( 'At most this many, from 0 to 10.', 'injil-help' ) );
+				injil_help_ui_card_close();
+
+				injil_help_ui_card_open( __( 'Bible references', 'injil-help' ), __( 'A cited verse such as John 3:16 or Mark 3:21, 31-35 links to the reader at thebible.exposed, at that chapter and verse. Only the reference is linked. Qur’an references, Arabic text, headings, the gospel text and existing links are left alone.', 'injil-help' ) );
+				injil_help_ui_toggle( $o, 'bible_refs', __( 'Link Bible references to The Bible Exposed', 'injil-help' ), __( 'On by default. The link opens the verse in the reader; it does not copy the text onto this site.', 'injil-help' ) );
 				injil_help_ui_card_close();
 
 				injil_help_ui_card_open( __( 'Your own phrases', 'injil-help' ) );
