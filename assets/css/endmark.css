@@ -10,3 +10,6 @@
 	-webkit-user-select:none;
 }
 @media print{.ih-endmark{color:#000}}
+.ih-endmark--image img{display:inline-block;vertical-align:middle;width:auto;height:auto;max-height:1.2em;margin:0;padding:0;border:0;border-radius:0;box-shadow:none}
+.ih-endmark-line{margin-block:var(--wp--preset--spacing--40,1rem) 0;text-align:center}
+.ih-endmark-line .ih-endmark{margin-inline-start:0}

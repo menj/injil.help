@@ -83,6 +83,40 @@ function injil_help_option_defaults() {
 		'endmark_symbol'   => 'star',
 		'endmark_custom'   => '',
 		'endmark_color'    => '',
+		'endmark_placement' => 'paragraph',
+		'endmark_type'     => 'symbol',
+		'endmark_image'    => '',
+		'endmark_image_size' => 16,
+		'endmark_svg'      => 0,
+		'endmark_min_words' => 0,
+		'endmark_exclude_posts' => '',
+		'endmark_exclude_terms' => '',
+		'endmark_mobile_hide' => 0,
+		'endmark_amp'      => 1,
+		'endmark_margin'   => '',
+		'endmark_schema'   => 0,
+		'endmark_schema_type' => 'WebPageElement',
+		'abstract_style'   => 'modern',
+		'abstract_radius'  => 8,
+		'abstract_hover'   => 1,
+		'abstract_schema'  => 1,
+		'abstract_schema_type' => 'CreativeWork',
+		'abstract_bg'      => '',
+		'abstract_bg_end'  => '',
+		'abstract_text'    => '',
+		'abstract_title'   => '',
+		'abstract_accent'  => '',
+		'cite_auto'        => 1,
+		'cite_types'       => array( 'post', 'page' ),
+		'cite_position'    => 'bottom',
+		'cite_style'       => 'apa',
+		'cite_formats'     => array( 'apa', 'mla', 'chicago', 'harvard', 'vancouver', 'ieee', 'ama', 'asa', 'turabian', 'wikipedia', 'acs', 'aip', 'nlm', 'aaa', 'apsa', 'oscola', 'nature', 'acm', 'bluebook', 'iso690' ),
+		'cite_export'      => 1,
+		'cite_author'      => '',
+		'cite_et_al'       => 3,
+		'cite_exclude'     => '',
+		'cite_scholar'     => 1,
+		'cite_orcid'       => '',
 		'fn_tooltips'      => 1,
 		'dropcap'          => 'arch',
 		'bible_refs'       => 1,
@@ -189,6 +223,40 @@ function injil_help_sanitize_options( $in ) {
 	$out['endmark_symbol'] = injil_help_pick( $in, 'endmark_symbol', array( 'star', 'diamond', 'square', 'fleuron', 'custom' ), 'star' );
 	$out['endmark_custom'] = mb_substr( sanitize_text_field( $in['endmark_custom'] ?? '' ), 0, 4 );
 	$out['endmark_color']  = (string) sanitize_hex_color( $in['endmark_color'] ?? '' );
+	$out['endmark_placement'] = injil_help_pick( $in, 'endmark_placement', array( 'paragraph', 'notes', 'append' ), 'paragraph' );
+	$out['endmark_type']      = injil_help_pick( $in, 'endmark_type', array( 'symbol', 'image' ), 'symbol' );
+	$out['endmark_image']     = esc_url_raw( (string) ( $in['endmark_image'] ?? '' ) );
+	$out['endmark_image_size'] = max( 8, min( 64, absint( $in['endmark_image_size'] ?? 16 ) ) );
+	$out['endmark_svg']       = empty( $in['endmark_svg'] ) ? 0 : 1;
+	$out['endmark_min_words'] = min( 5000, absint( $in['endmark_min_words'] ?? 0 ) );
+	$out['endmark_exclude_posts'] = implode( ', ', array_filter( array_map( 'absint', preg_split( '/[\s,]+/', (string) ( $in['endmark_exclude_posts'] ?? '' ) ) ?: array() ) ) );
+	$out['endmark_exclude_terms'] = implode( ', ', array_filter( array_map( 'absint', preg_split( '/[\s,]+/', (string) ( $in['endmark_exclude_terms'] ?? '' ) ) ?: array() ) ) );
+	$out['endmark_mobile_hide'] = empty( $in['endmark_mobile_hide'] ) ? 0 : 1;
+	$out['endmark_amp']       = empty( $in['endmark_amp'] ) ? 0 : 1;
+	$margin                   = trim( (string) ( $in['endmark_margin'] ?? '' ) );
+	$out['endmark_margin']    = preg_match( '/^-?\d+(\.\d+)?(em|rem|px)$/', $margin ) ? $margin : '';
+	$out['endmark_schema']    = empty( $in['endmark_schema'] ) ? 0 : 1;
+	$out['endmark_schema_type'] = injil_help_pick( $in, 'endmark_schema_type', array( 'WebPageElement', 'CreativeWork' ), 'WebPageElement' );
+	$out['abstract_style']    = injil_help_pick( $in, 'abstract_style', array( 'modern', 'academic', 'minimal', 'card', 'ruled', 'editorial', 'summary', 'bulletin' ), 'modern' );
+	$out['abstract_radius']   = min( 32, absint( $in['abstract_radius'] ?? 8 ) );
+	$out['abstract_hover']    = empty( $in['abstract_hover'] ) ? 0 : 1;
+	$out['abstract_schema']   = empty( $in['abstract_schema'] ) ? 0 : 1;
+	$out['abstract_schema_type'] = injil_help_pick( $in, 'abstract_schema_type', array( 'CreativeWork', 'ScholarlyArticle', 'Article' ), 'CreativeWork' );
+	foreach ( array( 'abstract_bg', 'abstract_bg_end', 'abstract_text', 'abstract_title', 'abstract_accent' ) as $ckey ) {
+		$out[ $ckey ] = (string) sanitize_hex_color( $in[ $ckey ] ?? '' );
+	}
+	$out['cite_auto']         = empty( $in['cite_auto'] ) ? 0 : 1;
+	$out['cite_types']        = array_values( array_intersect( array_keys( injil_help_progress_type_choices() ), array_map( 'sanitize_key', (array) ( $in['cite_types'] ?? array() ) ) ) );
+	$out['cite_position']     = injil_help_pick( $in, 'cite_position', array( 'bottom', 'top' ), 'bottom' );
+	$cite_all                 = injil_help_option_defaults()['cite_formats'];
+	$out['cite_formats']      = array_values( array_intersect( $cite_all, array_map( 'sanitize_key', (array) ( $in['cite_formats'] ?? array() ) ) ) ) ?: array( 'apa' );
+	$out['cite_style']        = injil_help_pick( $in, 'cite_style', $out['cite_formats'], $out['cite_formats'][0] );
+	$out['cite_export']       = empty( $in['cite_export'] ) ? 0 : 1;
+	$out['cite_author']       = mb_substr( sanitize_text_field( $in['cite_author'] ?? '' ), 0, 200 );
+	$out['cite_et_al']        = max( 1, min( 20, absint( $in['cite_et_al'] ?? 3 ) ) );
+	$out['cite_exclude']      = implode( ', ', array_filter( array_map( 'absint', preg_split( '/[\s,]+/', (string) ( $in['cite_exclude'] ?? '' ) ) ?: array() ) ) );
+	$out['cite_scholar']      = empty( $in['cite_scholar'] ) ? 0 : 1;
+	$out['cite_orcid']        = mb_substr( sanitize_text_field( $in['cite_orcid'] ?? '' ), 0, 40 );
 	$out['fn_tooltips']    = empty( $in['fn_tooltips'] ) ? 0 : 1;
 	if ( isset( $in['dropcap'] ) && in_array( $in['dropcap'], array( 'diamond', 'star' ), true ) ) {
 		$in['dropcap'] = 'arch';
@@ -527,6 +595,7 @@ function injil_help_options_tabs() {
 		'sharing'  => array( __( 'Sharing', 'injil-help' ), 'dashicons-share' ),
 		'reading'  => array( __( 'Reading', 'injil-help' ), 'dashicons-performance' ),
 		'links'    => array( __( 'Contextual links', 'injil-help' ), 'dashicons-admin-links' ),
+		'academic' => array( __( 'Academic', 'injil-help' ), 'dashicons-welcome-learn-more' ),
 		'seo'      => array( __( 'SEO', 'injil-help' ), 'dashicons-search' ),
 		'security' => array( __( 'Security', 'injil-help' ), 'dashicons-shield' ),
 		'content'  => array( __( 'Content', 'injil-help' ), 'dashicons-media-document' ),
@@ -760,6 +829,38 @@ function injil_help_render_options() {
 				injil_help_ui_input( $o, 'endmark_color', __( 'Colour', 'injil-help' ), 'text', __( 'A hex colour such as #8a1f1f. Empty follows the palette (the red accent).', 'injil-help' ), array( 'maxlength' => '7', 'placeholder' => '#8a1f1f' ) );
 				injil_help_ui_card_close();
 
+				injil_help_ui_card_open( __( 'End mark: placement and picture', 'injil-help' ), __( 'Where the mark stands, a picture in place of the symbol, and the pages that get none. A single page can also switch it off in the End mark box beside the editor, or place it by hand with the [endmark] shortcode or the End mark block.', 'injil-help' ) );
+				injil_help_ui_cards(
+					$o,
+					'endmark_placement',
+					__( 'Place', 'injil-help' ),
+					array(
+						'paragraph' => array( __( 'End of the last paragraph', 'injil-help' ), __( 'The mark follows the last word of the text.', 'injil-help' ), 'dashicons-editor-paragraph' ),
+						'notes'     => array( __( 'Before the Notes', 'injil-help' ), __( 'On its own centred line, above the Notes or Sources.', 'injil-help' ), 'dashicons-minus' ),
+						'append'    => array( __( 'End of the page text', 'injil-help' ), __( 'On its own centred line, after everything.', 'injil-help' ), 'dashicons-arrow-down-alt' ),
+					)
+				);
+				injil_help_ui_cards(
+					$o,
+					'endmark_type',
+					__( 'Made of', 'injil-help' ),
+					array(
+						'symbol' => array( __( 'A symbol or text', 'injil-help' ), __( 'The symbol chosen above.', 'injil-help' ), 'dashicons-star-filled' ),
+						'image'  => array( __( 'A picture', 'injil-help' ), __( 'An image from the Media Library, set below.', 'injil-help' ), 'dashicons-format-image' ),
+					)
+				);
+				injil_help_ui_input( $o, 'endmark_image', __( 'Picture address', 'injil-help' ), 'url', __( 'The address of an image in the Media Library. PNG, WebP and AVIF work everywhere.', 'injil-help' ), array( 'placeholder' => 'https://' ) );
+				injil_help_ui_range( $o, 'endmark_image_size', __( 'Picture size in pixels', 'injil-help' ), 8, 64 );
+				injil_help_ui_toggle( $o, 'endmark_svg', __( 'Allow an SVG picture', 'injil-help' ), __( 'Off by default; switch it on only for an SVG you uploaded yourself.', 'injil-help' ) );
+				injil_help_ui_input( $o, 'endmark_margin', __( 'Space before the mark', 'injil-help' ), 'text', __( 'A length such as 0.45em, 0.5rem or 6px. Empty keeps the default.', 'injil-help' ), array( 'maxlength' => '10', 'placeholder' => '0.45em' ) );
+				injil_help_ui_input( $o, 'endmark_min_words', __( 'Fewest words', 'injil-help' ), 'text', __( 'Pages shorter than this get no mark. 0 means every page.', 'injil-help' ), array( 'maxlength' => '4', 'placeholder' => '0' ) );
+				injil_help_ui_input( $o, 'endmark_exclude_terms', __( 'No mark in these categories or tags', 'injil-help' ), 'text', __( 'Category or tag ID numbers, separated by commas.', 'injil-help' ), array( 'placeholder' => '12, 40' ) );
+				injil_help_ui_input( $o, 'endmark_exclude_posts', __( 'No mark on these pages', 'injil-help' ), 'text', __( 'Page or post ID numbers, separated by commas.', 'injil-help' ), array( 'placeholder' => '7, 31' ) );
+				injil_help_ui_toggle( $o, 'endmark_mobile_hide', __( 'Hide it on phones', 'injil-help' ), __( 'Under 768 pixels wide.', 'injil-help' ) );
+				injil_help_ui_toggle( $o, 'endmark_amp', __( 'Leave it out of AMP pages', 'injil-help' ), __( 'Applies only when an AMP plugin is active.', 'injil-help' ) );
+				injil_help_ui_toggle( $o, 'endmark_schema', __( 'Add schema.org JSON-LD for the mark', 'injil-help' ), __( 'A small WebPageElement that is part of the page. Off by default.', 'injil-help' ) );
+				injil_help_ui_card_close();
+
 				injil_help_ui_card_open( __( 'Footnote tooltips', 'injil-help' ), __( 'Pointing at or tabbing to a note number shows the note beside it. A click or a tap still goes to the note.', 'injil-help' ) );
 				injil_help_ui_toggle( $o, 'fn_tooltips', __( 'Show the note beside its number', 'injil-help' ), __( 'Pointer and keyboard only; on a touch screen the number links to the note as before.', 'injil-help' ) );
 				injil_help_ui_card_close();
@@ -794,6 +895,77 @@ function injil_help_render_options() {
 				injil_help_ui_card_open( __( 'Your own phrases', 'injil-help' ) );
 				injil_help_ui_input( $o, 'ctx_extra', __( 'More phrases', 'injil-help' ), 'textarea', __( 'One per line: phrase | address. A path such as /paul/james/ is a page on this site; a full address must be on one of the other sites. These come before the shared map, so a phrase here wins.', 'injil-help' ), array( 'rows' => '6', 'placeholder' => 'Gospel of Peter | /gospels/peter/', 'class' => 'code' ) );
 				injil_help_ui_input( $o, 'ctx_exclude', __( 'Pages without links', 'injil-help' ), 'textarea', __( 'One per line: a page slug (terms) or its path (paul/james).', 'injil-help' ), array( 'rows' => '3', 'placeholder' => 'terms' ) );
+				injil_help_ui_card_close();
+				?>
+			</section>
+
+			<section class="ih-panel" id="panel-academic" role="tabpanel" aria-labelledby="tab-academic" tabindex="0">
+				<?php
+				injil_help_ui_usage( __( 'The Abstract box, the citation box and the Google Scholar tags, built into the theme. Place an abstract with the [abstract] shortcode or the Abstract box block; a citation box appears under each article unless you switch it off or place one with [cite].', 'injil-help' ) );
+
+				injil_help_ui_card_open( __( 'Abstract box', 'injil-help' ), __( 'A boxed, titled summary at the top of an article. Empty colours follow the palette.', 'injil-help' ) );
+				injil_help_ui_cards(
+					$o,
+					'abstract_style',
+					__( 'Look', 'injil-help' ),
+					array(
+						'modern'    => array( __( 'Modern', 'injil-help' ), __( 'Gradient, accent bar, soft shadow.', 'injil-help' ), 'dashicons-align-pull-left' ),
+						'academic'  => array( __( 'Academic', 'injil-help' ), __( 'Dotted frame, spaced capitals.', 'injil-help' ), 'dashicons-welcome-learn-more' ),
+						'minimal'   => array( __( 'Minimal', 'injil-help' ), __( 'A single rule along the top.', 'injil-help' ), 'dashicons-minus' ),
+						'card'      => array( __( 'Card', 'injil-help' ), __( 'Lifted, with a full border.', 'injil-help' ), 'dashicons-index-card' ),
+						'ruled'     => array( __( 'Ruled', 'injil-help' ), __( 'Rules above and below.', 'injil-help' ), 'dashicons-editor-insertmore' ),
+						'editorial' => array( __( 'Editorial', 'injil-help' ), __( 'A double rule and a serif title.', 'injil-help' ), 'dashicons-editor-quote' ),
+						'summary'   => array( __( 'Summary', 'injil-help' ), __( 'Tinted panel, filled title tag.', 'injil-help' ), 'dashicons-tag' ),
+						'bulletin'  => array( __( 'Bulletin', 'injil-help' ), __( 'Corner brackets.', 'injil-help' ), 'dashicons-megaphone' ),
+					)
+				);
+				injil_help_ui_range( $o, 'abstract_radius', __( 'Corner radius in pixels', 'injil-help' ), 0, 32 );
+				injil_help_ui_toggle( $o, 'abstract_hover', __( 'Lift on hover', 'injil-help' ), __( 'A small rise on pointer devices; off for people who ask for less motion.', 'injil-help' ) );
+				injil_help_ui_toggle( $o, 'abstract_schema', __( 'Add schema.org JSON-LD', 'injil-help' ), __( 'The abstract text goes into the page as its abstract property.', 'injil-help' ) );
+				$sid     = 'ih-abstract-schema-type';
+				$sselect = '<select class="ih-input" id="' . esc_attr( $sid ) . '" name="' . esc_attr( injil_help_ui_name( 'abstract_schema_type' ) ) . '">';
+				foreach ( array( 'CreativeWork', 'ScholarlyArticle', 'Article' ) as $stype ) {
+					$sselect .= '<option value="' . esc_attr( $stype ) . '"' . selected( $o['abstract_schema_type'], $stype, false ) . '>' . esc_html( $stype ) . '</option>';
+				}
+				injil_help_ui_row( $sid, __( 'Schema type', 'injil-help' ), $sselect . '</select>' );
+				foreach ( array( 'abstract_bg' => __( 'Background', 'injil-help' ), 'abstract_bg_end' => __( 'Background, second colour', 'injil-help' ), 'abstract_text' => __( 'Text', 'injil-help' ), 'abstract_title' => __( 'Title', 'injil-help' ), 'abstract_accent' => __( 'Accent', 'injil-help' ) ) as $akey => $alabel ) {
+					injil_help_ui_input( $o, $akey, $alabel, 'text', '', array( 'maxlength' => '7', 'placeholder' => '#1f5c4a' ) );
+				}
+				injil_help_ui_card_close();
+
+				injil_help_ui_card_open( __( 'Citations', 'injil-help' ), __( 'A "Cite this page" box in twenty styles, with a copy button and exports. Nothing is sent anywhere: the copy and the downloads are made in the reader’s browser.', 'injil-help' ) );
+				injil_help_ui_toggle( $o, 'cite_auto', __( 'Show the box under each article', 'injil-help' ), __( 'A page with a [cite] shortcode or a Citation box block gets that one only. Pages made of section grids get none.', 'injil-help' ) );
+				foreach ( injil_help_progress_type_choices() as $ctype => $clabel ) {
+					$cid = 'ih-cite-types-' . $ctype;
+					/* translators: %s: post type name, such as Post or Page */
+					injil_help_ui_row( $cid, sprintf( __( 'Show it on: %s', 'injil-help' ), $clabel ), injil_help_ui_switch( $cid, injil_help_ui_name( 'cite_types', '[]' ), in_array( $ctype, (array) $o['cite_types'], true ), $ctype ), '', 'ih-field--toggle' );
+				}
+				injil_help_ui_cards(
+					$o,
+					'cite_position',
+					__( 'Place', 'injil-help' ),
+					array(
+						'bottom' => array( __( 'Under the article', 'injil-help' ), __( 'Above the share row when there is one.', 'injil-help' ), 'dashicons-arrow-down-alt' ),
+						'top'    => array( __( 'Above the article', 'injil-help' ), __( 'Before the first paragraph.', 'injil-help' ), 'dashicons-arrow-up-alt' ),
+					)
+				);
+				$cstyles = function_exists( 'injil_help_cite_styles' ) ? injil_help_cite_styles() : array();
+				$cdefid  = 'ih-cite-style';
+				$cdef    = '<select class="ih-input" id="' . esc_attr( $cdefid ) . '" name="' . esc_attr( injil_help_ui_name( 'cite_style' ) ) . '">';
+				foreach ( $cstyles as $ckey => $cdefn ) {
+					$cdef .= '<option value="' . esc_attr( $ckey ) . '"' . selected( $o['cite_style'], $ckey, false ) . '>' . esc_html( $cdefn[0] ) . '</option>';
+				}
+				injil_help_ui_row( $cdefid, __( 'Style shown first', 'injil-help' ), $cdef . '</select>', __( 'It must be one of the styles ticked below.', 'injil-help' ) );
+				foreach ( $cstyles as $ckey => $cdefn ) {
+					$fid = 'ih-cite-formats-' . $ckey;
+					injil_help_ui_row( $fid, $cdefn[0], injil_help_ui_switch( $fid, injil_help_ui_name( 'cite_formats', '[]' ), in_array( $ckey, (array) $o['cite_formats'], true ), $ckey ), '', 'ih-field--toggle' );
+				}
+				injil_help_ui_toggle( $o, 'cite_export', __( 'Offer downloads', 'injil-help' ), __( 'BibTeX, RIS, EndNote, CSL-JSON, CFF and Dublin Core.', 'injil-help' ) );
+				injil_help_ui_input( $o, 'cite_author', __( 'Author name in citations', 'injil-help' ), 'text', __( 'Empty uses the page’s author. Several names are separated by semicolons.', 'injil-help' ), array( 'placeholder' => 'Mohd Elfie Nieshaem Juferi' ) );
+				injil_help_ui_input( $o, 'cite_et_al', __( 'Names before "et al."', 'injil-help' ), 'text', __( 'More authors than this are cut to the first name and "et al."', 'injil-help' ), array( 'maxlength' => '2', 'placeholder' => '3' ) );
+				injil_help_ui_input( $o, 'cite_exclude', __( 'No citation box on these pages', 'injil-help' ), 'text', __( 'Page or post ID numbers, separated by commas.', 'injil-help' ), array( 'placeholder' => '7, 31' ) );
+				injil_help_ui_toggle( $o, 'cite_scholar', __( 'Add Google Scholar tags', 'injil-help' ), __( 'citation_title, citation_author and the rest, in the page head. Skipped while Yoast, Rank Math or All in One SEO is active.', 'injil-help' ) );
+				injil_help_ui_input( $o, 'cite_orcid', __( 'ORCID iD', 'injil-help' ), 'text', __( 'Optional, for example 0000-0002-1825-0097. Added to the Google Scholar tags.', 'injil-help' ), array( 'maxlength' => '40' ) );
 				injil_help_ui_card_close();
 				?>
 			</section>

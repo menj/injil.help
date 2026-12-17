@@ -26,6 +26,16 @@ function esc_html( $s ) {
 }
 function add_filter() {}
 function add_action() {}
+function add_shortcode() {}
+function absint( $n ) {
+	return abs( (int) $n );
+}
+function esc_url( $u ) {
+	return htmlspecialchars( (string) $u, ENT_QUOTES );
+}
+function wp_parse_url( $u, $c = -1 ) {
+	return parse_url( $u, $c );
+}
 function esc_url_raw( $u, $protocols = null ) {
 	return preg_match( '#^(https?)://#i', $u ) ? $u : '';
 }
@@ -72,6 +82,25 @@ $gloss = '<p>Text.</p><p class="ih-gloss">ΕΥΑΓΓΕΛΙΟΝ</p>';
 t_check( injil_help_endmark_insert( $gloss, '✦' ) === $gloss, 'no mark on a gloss line' );
 t_check( injil_help_endmark_insert( '<h2>Only a heading</h2>', '✦' ) === '<h2>Only a heading</h2>', 'no paragraph, no mark' );
 t_check( str_contains( injil_help_endmark_insert( '<p>A &amp; B.</p>', '<b>' ), '&lt;b&gt;' ), 'the glyph is escaped' );
+
+// Placement (3.54.0): on its own line before the Notes, or at the end.
+$notes = '<p>Text.</p><h2 id="notes">Notes</h2><ol class="wp-block-list ih-footnotes"><li>One.</li></ol>';
+$out   = injil_help_endmark_insert( $notes, '✦', 'notes' );
+t_check( str_contains( $out, '<p class="ih-endmark-line"><span class="ih-endmark" aria-hidden="true">✦</span></p><h2 id="notes">' ), 'notes placement: its own line before the Notes' );
+$out = injil_help_endmark_insert( '<p>Text.</p>', '✦', 'append' );
+t_check( '<p>Text.</p><p class="ih-endmark-line"><span class="ih-endmark" aria-hidden="true">✦</span></p>' === $out, 'append placement: its own line at the end' );
+
+// The mark as HTML: a symbol by default, a picture when chosen, never an SVG unless allowed.
+$GLOBALS['t_opt'] = array( 'endmark_symbol' => 'star' );
+t_check( str_contains( injil_help_endmark_html(), '✦' ), 'the symbol mark' );
+$GLOBALS['t_opt'] = array( 'endmark_type' => 'image', 'endmark_image' => 'https://example.org/m.png', 'endmark_image_size' => 20 );
+t_check( str_contains( injil_help_endmark_html(), '<img src="https://example.org/m.png" alt="" width="20" height="20"' ), 'the picture mark' );
+$GLOBALS['t_opt']['endmark_image'] = 'https://example.org/m.svg';
+t_check( ! str_contains( injil_help_endmark_html(), '<img' ), 'an SVG picture is refused by default' );
+$GLOBALS['t_opt']['endmark_svg'] = 1;
+t_check( str_contains( injil_help_endmark_html(), '<img' ), 'an SVG picture is allowed when switched on' );
+$GLOBALS['t_opt'] = array( 'hreflang_lang' => 'en' );
+t_check( array( 12, 40 ) === injil_help_endmark_ids( '12, 40 12 x' ), 'ID lists are whole numbers without repeats' );
 
 // Hreflang codes.
 t_check( 'ms' === injil_help_hreflang_code( 'MS' ), 'language lower-cased' );

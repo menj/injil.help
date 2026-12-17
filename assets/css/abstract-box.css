@@ -1,0 +1,52 @@
+/* Abstract box (inc/abstract-box.php): eight looks, one set of variables. Colours follow the palette
+   unless Theme Options > Academic or the shortcode sets them. */
+.ih-abstract{
+	--ih-ab-bg-c:var(--ih-ab-bg,var(--wp--preset--color--green-tint,#eef4f0));
+	--ih-ab-bg-end-c:var(--ih-ab-bg-end,var(--wp--preset--color--base,#fff));
+	--ih-ab-text-c:var(--ih-ab-text,var(--wp--preset--color--contrast,#1d2420));
+	--ih-ab-title-c:var(--ih-ab-title,var(--wp--preset--color--accent-1,#1f5c4a));
+	--ih-ab-accent-c:var(--ih-ab-accent,var(--wp--preset--color--accent-2,#8a1f1f));
+	margin-block:1.5rem 1.25rem;
+	padding:1rem 1.25rem;
+	color:var(--ih-ab-text-c);
+	background:var(--ih-ab-bg-c);
+	border-radius:var(--ih-ab-radius,8px);
+	text-align:start;
+	transition:transform .22s ease,box-shadow .22s ease,border-color .18s ease;
+}
+.ih-abstract__title{margin:0 0 .4rem;font-size:1.0625rem;font-weight:700;line-height:1.3;color:var(--ih-ab-title-c)}
+.ih-abstract__subtitle{margin:-.2rem 0 .6rem;font-size:.9rem;font-style:italic;opacity:.8}
+.ih-abstract__content>:first-child{margin-top:0}
+.ih-abstract__content>:last-child{margin-bottom:0}
+.ih-abstract__content ul{list-style:none;padding-inline-start:1.1rem}
+.ih-abstract__content ul>li{position:relative}
+.ih-abstract__content ul>li::before{content:"";position:absolute;inset-inline-start:-1rem;top:.7em;width:.4rem;height:.4rem;border-radius:50%;background:var(--ih-ab-accent-c)}
+.ih-abstract__content ol li::marker{color:var(--ih-ab-accent-c);font-weight:700}
+/* Modern: gradient, accent bar, soft shadow */
+.ih-abstract--modern{border-inline-start:3px solid var(--ih-ab-accent-c);background:linear-gradient(to right top,var(--ih-ab-bg-c),var(--ih-ab-bg-end-c));box-shadow:0 4px 6px rgb(0 0 0/.06)}
+/* Academic: dotted frame, spaced capitals */
+.ih-abstract--academic{padding:1.25rem 1.5rem;border:1px dotted var(--ih-ab-accent-c);border-radius:var(--ih-ab-radius,0)}
+.ih-abstract--academic .ih-abstract__title{text-transform:uppercase;letter-spacing:.08em;font-size:.9375rem}
+/* Minimal: a top rule only */
+.ih-abstract--minimal{background:var(--ih-ab-bg-end-c);border-top:2px solid var(--ih-ab-accent-c)}
+.ih-abstract--minimal .ih-abstract__title{font-size:1rem;letter-spacing:-.01em}
+/* Card: lifted, full border */
+.ih-abstract--card{padding:1.4rem 1.5rem;background:var(--ih-ab-bg-end-c);border:1px solid rgb(0 0 0/.08);box-shadow:0 1px 3px rgb(0 0 0/.06),0 8px 24px rgb(0 0 0/.1)}
+/* Ruled: rules above and below */
+.ih-abstract--ruled{background:transparent;border-block:1px solid var(--ih-ab-accent-c);border-radius:0;padding-inline:0}
+.ih-abstract--ruled .ih-abstract__title{font-variant:small-caps;letter-spacing:.06em}
+/* Editorial: wide margin rule, serif title */
+.ih-abstract--editorial{background:transparent;border-inline-start:6px double var(--ih-ab-accent-c);border-radius:0;padding-inline-start:1.4rem}
+.ih-abstract--editorial .ih-abstract__title{font-family:var(--wp--preset--font-family--sabon,Georgia,serif);font-size:1.25rem}
+/* Summary: tinted panel, accent title block */
+.ih-abstract--summary{background:var(--ih-ab-bg-c);border:1px solid color-mix(in srgb,var(--ih-ab-accent-c) 35%,transparent)}
+.ih-abstract--summary .ih-abstract__title{display:inline-block;margin-bottom:.6rem;padding:.15rem .6rem;color:#fff;background:var(--ih-ab-accent-c);border-radius:2px;font-size:.8125rem;text-transform:uppercase;letter-spacing:.08em}
+/* Bulletin: corner brackets */
+.ih-abstract--bulletin{background:var(--ih-ab-bg-end-c);border:1px solid color-mix(in srgb,var(--ih-ab-accent-c) 25%,transparent);border-radius:0}
+.ih-abstract--bulletin::before,.ih-abstract--bulletin::after{content:"";position:absolute;width:1rem;height:1rem;border:2px solid var(--ih-ab-accent-c)}
+.ih-abstract--bulletin{position:relative}
+.ih-abstract--bulletin::before{inset-block-start:-1px;inset-inline-start:-1px;border-width:2px 0 0 2px}
+.ih-abstract--bulletin::after{inset-block-end:-1px;inset-inline-end:-1px;border-width:0 2px 2px 0}
+@media (hover:hover){.ih-abstract--hover.ih-abstract--modern:hover,.ih-abstract--hover.ih-abstract--card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgb(0 0 0/.13)}.ih-abstract--hover.ih-abstract--academic:hover{border-style:solid}}
+@media (prefers-reduced-motion:reduce){.ih-abstract{transition:none}.ih-abstract--hover:hover{transform:none!important}}
+@media print{.ih-abstract{box-shadow:none;background:none;border:1px solid #000;break-inside:avoid}}
