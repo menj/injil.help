@@ -3,7 +3,7 @@ Tags: blog, one-column, custom-colors, editor-style, full-site-editing, block-pa
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 8.4
-Stable tag: 3.53.0
+Stable tag: 3.54.0
 Template: twentytwentyfive
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -66,6 +66,7 @@ Modelled on apostleofdoom.org: a title-page hero; each part of the study as a bl
 * Hardening under Theme Options > Security: XML-RPC off, application passwords blocked, REST writes only from a browser session, a gambling-spam gate, 410 Gone for removed spam, a spam scan and reports.
 * Manuscript plates copied into the Media Library a few at a time, so readers are served local files. Remote plates are opt-in.
 * A settings screen of cards and tabs, usable by keyboard and on a phone.
+* Abstract box, citations and end mark: the [abstract] shortcode and block, a Cite this page box in twenty styles with copy and downloads (BibTeX, RIS, EndNote, CSL-JSON, CFF, Dublin Core), Google Scholar tags, and a fuller end mark with a picture, three placements, per-page switch, shortcode and block. All three are the owner's plugins, built in.
 * Bible references: a cited verse such as John 3:16 links to that verse in the reader at thebible.exposed. The link opens the reader; no text is copied.
 * Profile icons in the footer, from the addresses set under Theme Options > Sharing > Profile links, and through the [injil_help_social] shortcode or the Profile links pattern. The icons take the colour of the text around them.
 * Justified text for the text of pages and posts, hyphenated, with a switch for phones; set under Theme Options > Reading.
@@ -99,12 +100,13 @@ Manuscript images come from Wikimedia Commons, five photographs from Pexels and 
 * Favicon: if no Site Icon is set under Settings > General > Site Icon (or in the Site Editor), the theme uses its own icons, all drawn from the brandmark: an SVG icon, a 32px icon, a home screen icon, favicon.ico and a web app manifest, on the site, the log-in screen and the admin. Browsers that ask for /favicon.ico get the icon too. A Site Icon takes precedence unless Theme Options > Branding is set to force the brandmark or to use a custom favicon URL.
 
 == Usage ==
-Appearance > Theme Options holds every setting, in eight tabs. Each tab opens with a short note on how to use it. Click a tab, or move between tabs with the arrow keys, Home and End; nothing reloads until you press Save Changes. Switches turn a feature on or off, cards choose one style of several, and sliders show their number as they move.
+Appearance > Theme Options holds every setting, in nine tabs. Each tab opens with a short note on how to use it. Click a tab, or move between tabs with the arrow keys, Home and End; nothing reloads until you press Save Changes. Switches turn a feature on or off, cards choose one style of several, and sliders show their number as they move.
 * Colours: nine palette overrides in a grid of colour pickers; an empty field keeps the default.
 * Branding: content width, ornament (Rich, Subtle, Off) and parallax depth as cards; the reveal animation, the footer brandmark and the forced brandmark favicon as switches; a custom favicon URL; the log-in screen design and a note above its form.
 * Sharing: the share row on or off, on posts and on pages; one switch per network, in the order shown; the label of the row; the profile links (41 networks) and whether their icons show in the footer.
 * Reading: justified text (on or off, every page or Journal posts only, hyphenation, phones ragged, selectors to leave alone), then the drop cap (pointed arch, plain letter, blackletter or none), the end mark and its symbol, footnote tooltips, and the reading progress bar with the post types that show it, its place (top or bottom), height and colours.
 * Contextual links: Bible references on or off (a cited verse links to thebible.exposed); links to this site and to other sites, each with a slider for the most on one page (4 and 3 by default); more phrases, one per line as phrase | address; pages that get no links.
+* Academic: the abstract box (eight looks, corner radius, hover lift, JSON-LD and its type, five optional colours) and the citations (the box under each article, where it goes, the style shown first, which of the twenty styles are offered, downloads, the author name, "et al.", pages without the box, Google Scholar tags, an ORCID iD).
 * SEO: the theme's SEO output (Automatic, Always on, Always off) as cards; home title and description; pillar page title; default social image URL; language versions (hreflang); author name and URL, profile links (sameAs) and organisation logo for the structured data.
 * Security (administrators): the five hardening switches, the hidden log-in address, then the spam scan, the clean-up buttons and the reports.
 * Content: the gospel layout as cards; the switch for remote plates; an optional Pexels API key; every starter page with its status, and the buttons that create missing pages or rewrite all of them.
@@ -176,6 +178,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * Say so in the site's privacy policy if you switch remote plates on.
 
 == Changelog ==
+= 3.54.0 =
+* Three plugins built in: an abstract box ([abstract] or the Abstract box block), a Cite this page box in twenty styles with copy and export buttons ([cite] or the Citation box block), and the rest of the end mark (a picture, placement, exclusions, a switch on each page, [endmark] and a block). Theme Options has a new Academic tab.
+
 = 3.53.0 =
 * Bible references such as John 3:16 link to the verse at thebible.exposed. Theme Options > Contextual links has the switch.
 
@@ -595,6 +600,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 
 == Upgrade Notice ==
 
+= 3.54.0 =
+A Cite this page box now appears under pages and posts by default. Switch it off under Theme Options > Academic if you do not want it. If you run the Abstract Box, CitePress or Endmark plugin, the theme steps aside for that one.
+
 = 3.53.0 =
 Cited Bible verses now link to thebible.exposed. Upload the theme; switch it off under Contextual links if you do not want it.
 
@@ -730,7 +738,7 @@ Images: assets/brandmark.svg, assets/images/divider.svg, assets/images/arrow-nex
 
 == Credits ==
 Canon history: Samuel Davidson, The Canon of the Bible: Its Formation, History, and Fluctuations (3rd revised ed., New York: Peter Eckler, 1877; Project Gutenberg eBook 30132), a public-domain work cited by page for what each Father, council and manuscript said about the lists of books. Its dates for the gospels have been revised since and the site does not use them.
-End mark, footnote tooltips, hidden log-in address and hreflang tags: inc/endmark.php, inc/footnote-tips.php, inc/hide-login.php and inc/hreflang.php adapt the behaviour of the Endmark, Footnotes Made Easy, WPS Hide Login and HrefMaster plugins (all GPL). Pexels client: inc/pexels.php follows the request in Pexels' official JavaScript client (MIT licence). Justified text: assets/css/justify.css and inc/justify.php adapt the owner's Auto Justify Content plugin (GPL). Contents list: the [auto_toc] shortcode follows the interface of Ikram Hawramani's WordPress Table-of-Contents Shortcode Done Properly (MIT licence, 2025). The code is the theme's own.
+Abstract box, citations and the fuller end mark: inc/abstract-box.php, inc/citepress.php and inc/endmark.php adapt the owner's own Abstract Box 2.2.9, CitePress 3.0.1 and Endmark 4.4.0 plugins (GPL). End mark, footnote tooltips, hidden log-in address and hreflang tags: inc/endmark.php, inc/footnote-tips.php, inc/hide-login.php and inc/hreflang.php adapt the behaviour of the Endmark, Footnotes Made Easy, WPS Hide Login and HrefMaster plugins (all GPL). Pexels client: inc/pexels.php follows the request in Pexels' official JavaScript client (MIT licence). Justified text: assets/css/justify.css and inc/justify.php adapt the owner's Auto Justify Content plugin (GPL). Contents list: the [auto_toc] shortcode follows the interface of Ikram Hawramani's WordPress Table-of-Contents Shortcode Done Properly (MIT licence, 2025). The code is the theme's own.
 Share and profile icons (assets/icons/social/): Minimalist Social Icons Pack 2.8, GPL; the profile row adds Instagram, YouTube, TikTok, Mastodon, GitHub, Substack and 29 more networks from the same pack. The LinkedIn and Scribd icons originate from Font Awesome Free (https://fontawesome.com), CC BY 4.0; the credit is carried on the Credits page. The brand marks remain trademarks of their owners. assets/icons/share.svg and link.svg are the theme's own.
 Default social image: Birmingham Qur'an manuscript (Cadbury Research Library, University of Birmingham), public domain, via Wikimedia Commons.
 The classical commentaries (inc/data/tafsir/): English renderings prepared for this website from the public-domain Arabic texts of al-Tabari, al-Baghawi, al-Qurtubi, Ibn Kathir, Tanwir al-Miqbas, al-Jalalayn, al-Durr al-Manthur and al-Sa'di as published at tafsir.app, greattafsirs.com and shamela.ws; the modern editors' apparatus is not translated. Released with the theme under its licence; no second translator has checked them, and the Arabic source is named on every page.

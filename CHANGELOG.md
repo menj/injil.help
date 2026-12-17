@@ -2,6 +2,16 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.54.0
+
+Three plugins built in: Abstract Box, CitePress and the rest of Endmark.
+
+- Added: Abstract box (`inc/abstract-box.php`, `assets/css/abstract-box.css`), after the Abstract Box plugin 2.2.9. The `[abstract]` shortcode and the Abstract box block print a boxed, titled summary in one of eight looks (modern, academic, minimal, card, ruled, editorial, summary, bulletin) with a title element of your choice. Colours follow the palette unless Theme Options > Academic or the shortcode sets them. Schema.org JSON-LD puts the abstract text in the page's `abstract` property, as a CreativeWork, ScholarlyArticle or Article.
+- Added: Citations (`inc/citepress.php`, `assets/css/citepress.css`, `assets/js/citepress.js`), after the CitePress plugin 3.0.1. A "Cite this page" box under each article gives the page in twenty styles with a style picker, a copy button and downloads in BibTeX, RIS, EndNote, CSL-JSON, CFF and Dublin Core. `[cite]` (and the old `[citepress_cite]`) and the Citation box block place one by hand; `[cite mode="inline"]` prints a short reference such as (Juferi, 2026). Google Scholar tags go into the head unless Yoast, Rank Math or All in One SEO is active. The copy and the downloads are made in the reader's browser and nothing is sent anywhere. The plugin's analytics tables and numbered bibliography are not built in.
+- Added: the rest of Endmark. A picture in place of the symbol (with an SVG switch), three places for the mark (end of the last paragraph, before the Notes, end of the text), a smallest word count, exclusions by category, tag and page ID, no mark on phones or AMP, a margin, a Disable switch in the End mark box beside the editor, the `[endmark]` shortcode, the End mark block and optional JSON-LD (`WebPageElement` or `CreativeWork`).
+- Added: a ninth tab, Academic, in Theme Options, for the abstract box and the citations. `assets/js/blocks.js` is the editor script for the three blocks. `tests/academic-test.php` and new checks in `tests/embedded-plugins-test.php`.
+- Added: the filters `injil_help_cite_styles`, `injil_help_cite_inline_templates`, `injil_help_cite_authors`, `injil_help_cite_enabled`, `injil_help_cite_scholar_meta`, `injil_help_cite_scholar_with_seo_plugin`, `injil_help_abstract_schema_enabled`, `injil_help_abstract_schema_type`, `injil_help_endmark_enabled` and `injil_help_endmark_schema_payload`. Each module steps aside while its plugin is active.
+
 ## 3.53.0
 
 Bible references link to The Bible Exposed.
