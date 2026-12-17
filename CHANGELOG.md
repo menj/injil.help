@@ -2,6 +2,16 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.54.1
+
+Bible reference links: stricter checks and a fuller name for each link.
+
+- Fixed: the end of a range is checked like the start. "John 3:16-999", "Mark 14-99" and "John 3:16-5" are left unlinked, as an out-of-range start already was.
+- Fixed: an invalid numbered book such as "1 John 9:1" is left alone as a whole. Its tail is no longer read as "John 9:1".
+- Fixed: after a range that ends in a later chapter, a bare verse belongs to that chapter. "Mark 14:1-16:8, 12" now links "12" to chapter 16.
+- Changed: every Bible reference link carries an `aria-label` with the full reference, so a fragment such as "31-35" has a complete name for a screen reader.
+- Changed: the dotted underline stays in print, so a reference remains distinguishable from plain text on paper.
+
 ## 3.54.0
 
 Three plugins built in: Abstract Box, CitePress and the rest of Endmark.

@@ -12,4 +12,3 @@ a.ih-bibleref:focus-visible{
 	text-decoration-style:solid;
 	text-decoration-color:currentColor;
 }
-@media print{a.ih-bibleref{text-decoration:none}}

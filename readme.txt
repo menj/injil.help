@@ -3,7 +3,7 @@ Tags: blog, one-column, custom-colors, editor-style, full-site-editing, block-pa
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 8.4
-Stable tag: 3.54.0
+Stable tag: 3.54.1
 Template: twentytwentyfive
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -178,6 +178,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * Say so in the site's privacy policy if you switch remote plates on.
 
 == Changelog ==
+= 3.54.1 =
+* Bible reference links: the end of a range is checked like the start ("John 3:16-999" is not linked), "1 John 9:1" no longer links as "John 9:1", a bare verse after "Mark 14:1-16:8" links to chapter 16, every link has a full accessible name, and the dotted underline stays in print.
+
 = 3.54.0 =
 * Three plugins built in: an abstract box ([abstract] or the Abstract box block), a Cite this page box in twenty styles with copy and export buttons ([cite] or the Citation box block), and the rest of the end mark (a picture, placement, exclusions, a switch on each page, [endmark] and a block). Theme Options has a new Academic tab.
 
@@ -599,6 +602,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * New screenshot.
 
 == Upgrade Notice ==
+
+= 3.54.1 =
+Bible reference links are stricter and have fuller names for screen readers. Upload the whole theme.
 
 = 3.54.0 =
 A Cite this page box now appears under pages and posts by default. Switch it off under Theme Options > Academic if you do not want it. If you run the Abstract Box, CitePress or Endmark plugin, the theme steps aside for that one.
