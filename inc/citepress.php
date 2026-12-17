@@ -341,9 +341,6 @@ add_action(
 		if ( ! $post || ! in_array( $post->post_type, (array) injil_help_get_option( 'cite_types' ), true ) || ! injil_help_cite_allowed( $post ) ) {
 			return;
 		}
-		if ( ( class_exists( 'WPSEO_Frontend' ) || class_exists( 'RankMath' ) || class_exists( 'AIOSEO_L10n' ) ) && ! apply_filters( 'injil_help_cite_scholar_with_seo_plugin', false ) ) {
-			return;
-		}
 		$d    = injil_help_cite_data( $post );
 		$meta = array(
 			'citation_title'            => $d['title'],
