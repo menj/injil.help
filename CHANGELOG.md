@@ -2,6 +2,13 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.57.0
+
+The Journal list gets a lead layout.
+
+- Changed: on screens 900 pixels wide and more, the first page of the Journal list (the Journal page, the posts page and the archives) puts the newest entry large and centred beside a stack of two, then the rest in threes, with hairlines between and a heavy rule under the page title. Later pages and narrow screens keep the boxed cards. One entry fills the width; two give the lead and one side entry. (`assets/css/journal.css`)
+- Added: the post's featured image above each entry in the Journal page template (`templates/page-journal.html`). An entry without one shows none.
+
 ## 3.56.0
 
 A single post reads more like a journal article.

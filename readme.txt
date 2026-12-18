@@ -3,7 +3,7 @@ Tags: blog, one-column, custom-colors, editor-style, full-site-editing, block-pa
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 8.4
-Stable tag: 3.56.0
+Stable tag: 3.57.0
 Template: twentytwentyfive
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -179,6 +179,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * Say so in the site's privacy policy if you switch remote plates on.
 
 == Changelog ==
+= 3.57.0 =
+* The Journal list has a lead layout on wide screens: the newest entry large beside a stack of two, then the rest in threes, under a heavy rule. Entries show their featured image when they have one.
+
 = 3.56.0 =
 * A single post has a larger title, a short rule in the byline and a "More in this topic" list of up to three more posts from its category.
 
@@ -615,6 +618,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * New screenshot.
 
 == Upgrade Notice ==
+
+= 3.57.0 =
+The Journal list has a new lead layout. The Journal page template gained a featured image: a saved copy in the Site Editor keeps your version until you reset it. Upload the whole theme.
 
 = 3.56.0 =
 Single posts gain a More in this topic list. The single post template changed: if you edited it in the Site Editor, reset it to take the new one. Upload the whole theme.
