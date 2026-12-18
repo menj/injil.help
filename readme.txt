@@ -3,7 +3,7 @@ Tags: blog, one-column, custom-colors, editor-style, full-site-editing, block-pa
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 8.4
-Stable tag: 3.55.0
+Stable tag: 3.56.0
 Template: twentytwentyfive
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -179,6 +179,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * Say so in the site's privacy policy if you switch remote plates on.
 
 == Changelog ==
+= 3.56.0 =
+* A single post has a larger title, a short rule in the byline and a "More in this topic" list of up to three more posts from its category.
+
 = 3.55.0 =
 * A read more gate: a long post shows its opening, fades the rest and offers a Read Full Article button. The whole text stays in the HTML for search engines, and the full article shows without JavaScript and when printing. Set it under Theme Options > Reading. On by default for posts of 350 words or more.
 
@@ -612,6 +615,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * New screenshot.
 
 == Upgrade Notice ==
+
+= 3.56.0 =
+Single posts gain a More in this topic list. The single post template changed: if you edited it in the Site Editor, reset it to take the new one. Upload the whole theme.
 
 = 3.55.0 =
 Long posts now fold behind a Read Full Article button by default. Switch it off under Theme Options > Reading if you do not want it. Upload the whole theme.

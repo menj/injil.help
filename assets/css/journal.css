@@ -22,3 +22,7 @@
 	.ih-journal-card{padding:var(--wp--preset--spacing--20) var(--wp--preset--spacing--30)}
 	.ih-journal-nav > *{max-width:100%}
 }
+
+/* A single post: a larger title, and a short rule between the date and the rest of the byline. */
+.ih-journal-single .ih-journal-head .wp-block-post-title{font-size:clamp(2.1rem,5.2vw,3.4rem);line-height:1.08;text-wrap:balance}
+.ih-journal-single .ih-journal-meta .wp-block-post-date::after{content:"";display:inline-block;width:2.2em;height:2px;margin-inline-start:1em;vertical-align:middle;background:currentColor;opacity:.6}
