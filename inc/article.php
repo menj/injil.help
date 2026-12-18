@@ -73,6 +73,43 @@ function injil_help_article_meta() {
 }
 add_shortcode( 'injil_help_article_meta', 'injil_help_article_meta' );
 
+/**
+ * [injil_help_more_in_topic]: up to three more posts from the first category of the post being read,
+ * newest first, each with its title and date. Nothing is printed when the category has no other post.
+ *
+ * @return string
+ */
+function injil_help_more_in_topic() {
+	$post = injil_help_article_post();
+	if ( ! $post ) {
+		return '';
+	}
+	$cats = get_the_category( $post->ID );
+	if ( ! $cats ) {
+		return '';
+	}
+	$cat   = $cats[0];
+	$posts = get_posts(
+		array(
+			'cat'                 => (int) $cat->term_id,
+			'post__not_in'        => array( (int) $post->ID ),
+			'posts_per_page'      => 3,
+			'ignore_sticky_posts' => true,
+			'no_found_rows'       => true,
+		)
+	);
+	if ( ! $posts ) {
+		return '';
+	}
+	/* translators: %s: category name. */
+	$out = '<aside class="ih-more" aria-labelledby="ih-more-title"><h2 class="ih-more__title" id="ih-more-title">' . esc_html( sprintf( __( 'More in %s', 'injil-help' ), $cat->name ) ) . '</h2><ul class="ih-more__list">';
+	foreach ( $posts as $p ) {
+		$out .= '<li><a href="' . esc_url( get_permalink( $p ) ) . '">' . esc_html( get_the_title( $p ) ) . '</a> <time datetime="' . esc_attr( get_the_date( 'c', $p ) ) . '">' . esc_html( get_the_date( 'j F Y', $p ) ) . '</time></li>';
+	}
+	return $out . '</ul></aside>';
+}
+add_shortcode( 'injil_help_more_in_topic', 'injil_help_more_in_topic' );
+
 /* Headings and the contents ---------------------------------------------------------------------- */
 
 /**

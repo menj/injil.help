@@ -33,3 +33,12 @@
 .ih-fig{margin-block:var(--wp--preset--spacing--40,2rem)}
 .ih-fig img{display:block;width:100%;max-width:520px;height:auto;margin-inline:auto;border:1px solid color-mix(in srgb,var(--wp--preset--color--contrast,#1d1d1d) 16%,transparent)}
 .ih-fig figcaption{max-width:520px;margin-inline:auto;text-align:start;hyphens:manual}
+
+/* "More in this topic": a heavy rule under a small caps title, then a hairline between the entries. */
+.ih-more{max-width:var(--wp--style--global--content-size,720px);margin:var(--wp--preset--spacing--40) auto 0}
+.ih-more__title{margin:0;padding-block-end:.35em;border-block-end:3px solid var(--wp--preset--color--contrast);font-family:var(--ih-sans);font-size:var(--wp--preset--font-size--small);font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.ih-more__list{list-style:none;margin:0;padding:0}
+.ih-more__list li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.2em 1em;margin:0;padding-block:.8em;border-block-end:1px solid var(--wp--preset--color--accent-6);text-align:start}
+.ih-more__list a{font-family:var(--ih-serif);font-size:var(--wp--preset--font-size--large);font-weight:600;line-height:1.3;color:var(--wp--preset--color--contrast);text-decoration:none}
+.ih-more__list a:hover,.ih-more__list a:focus-visible{color:var(--wp--preset--color--accent-1);text-decoration:underline}
+.ih-more__list time{font-family:var(--ih-sans);font-size:var(--wp--preset--font-size--small);letter-spacing:.08em;text-transform:uppercase;color:var(--wp--preset--color--accent-2);white-space:nowrap}

@@ -2,6 +2,14 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.56.0
+
+A single post reads more like a journal article.
+
+- Added: "More in this topic" under a post (`[injil_help_more_in_topic]` in `templates/single.html`, markup in `inc/article.php`, styles in `assets/css/article.css`). It lists up to three more posts from the first category, newest first, with the date, under a heavy rule. Nothing prints when the category has no other post.
+- Changed: the title of a single post is larger and balanced across lines, and a short rule joins the date to the rest of the byline (`assets/css/journal.css`).
+- Added: `tests/more-in-topic-test.php`.
+
 ## 3.55.0
 
 A read more gate for long posts.
