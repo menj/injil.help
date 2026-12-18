@@ -2,6 +2,14 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.55.0
+
+A read more gate for long posts.
+
+- Added: `inc/read-more.php`, `assets/css/read-more.css` and `assets/js/read-more.js`. A long post shows its opening, fades the rest and offers a "Read Full Article" button. The whole text stays in the HTML the server sends, so search engines and AI crawlers read all of it. Without JavaScript, without CSS `:has()` support and when printing, the article shows in full. A footnote link, an anchor link or tabbing below the fold opens it, and a post that barely passes the fold opens at once.
+- Added: a card in Theme Options > Reading: on or off, the post types, every screen or phones only (with the phone width), the height shown, the fewest words, the button text, the fade height, the corner radius, four colour schemes (Automatic, Light, Dark, Custom with six colours), categories, tags and posts that are never folded, and full text for signed-in users. It is on by default for posts of 350 words or more.
+- Added: the filters `injil_help_gate_applies` and `injil_help_gate_priority`, and `tests/read-more-test.php`.
+
 ## 3.54.3
 
 Google Scholar tags on sites with an SEO plugin.
