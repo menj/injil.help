@@ -123,7 +123,7 @@ function injil_help_option_defaults() {
 		'gate_height'        => 600,
 		'gate_min_words'     => 350,
 		'gate_label'         => 'Read Full Article',
-		'gate_scheme'        => 'auto',
+		'gate_scheme'        => 'theme',
 		'gate_fade_height'   => 160,
 		'gate_radius'        => 4,
 		'gate_fade'          => '#ffffff',
@@ -284,7 +284,7 @@ function injil_help_sanitize_options( $in ) {
 	$out['gate_min_words']    = max( 0, min( 20000, (int) ( $in['gate_min_words'] ?? 350 ) ) );
 	$gate_label               = mb_substr( sanitize_text_field( $in['gate_label'] ?? '' ), 0, 60 );
 	$out['gate_label']        = '' !== $gate_label ? $gate_label : $gate_def['gate_label'];
-	$out['gate_scheme']       = injil_help_pick( $in, 'gate_scheme', array( 'auto', 'light', 'dark', 'custom' ), 'auto' );
+	$out['gate_scheme']       = injil_help_pick( $in, 'gate_scheme', array( 'theme', 'auto', 'light', 'dark', 'custom' ), 'theme' );
 	$out['gate_fade_height']  = max( 40, min( 400, (int) ( $in['gate_fade_height'] ?? 160 ) ) );
 	$out['gate_radius']       = max( 0, min( 40, (int) ( $in['gate_radius'] ?? 4 ) ) );
 	foreach ( array( 'gate_fade', 'gate_button_bg', 'gate_button_text', 'gate_button_border', 'gate_hover_bg', 'gate_hover_text' ) as $gkey ) {
@@ -922,12 +922,13 @@ function injil_help_render_options() {
 				injil_help_ui_input( $o, 'gate_min_words', __( 'Fewest words', 'injil-help' ), 'text', __( 'Shorter posts are never folded. 0 means every post.', 'injil-help' ), array( 'maxlength' => '5', 'placeholder' => '350' ) );
 				injil_help_ui_input( $o, 'gate_label', __( 'Button text', 'injil-help' ), 'text', '', array( 'maxlength' => '60', 'placeholder' => 'Read Full Article' ) );
 				injil_help_ui_range( $o, 'gate_fade_height', __( 'Fade height in pixels', 'injil-help' ), 40, 400 );
-				injil_help_ui_range( $o, 'gate_radius', __( 'Button corner radius in pixels', 'injil-help' ), 0, 40 );
+				injil_help_ui_range( $o, 'gate_radius', __( 'Button corner radius in pixels', 'injil-help' ), 0, 40, __( 'The Theme colours use the theme’s pill shape instead.', 'injil-help' ) );
 				injil_help_ui_cards(
 					$o,
 					'gate_scheme',
 					__( 'Colours', 'injil-help' ),
 					array(
+						'theme'  => array( __( 'Theme', 'injil-help' ), __( 'The theme button: green on parchment.', 'injil-help' ), 'dashicons-art' ),
 						'auto'   => array( __( 'Automatic', 'injil-help' ), __( 'Matches the page behind the article.', 'injil-help' ), 'dashicons-admin-appearance' ),
 						'light'  => array( __( 'Light', 'injil-help' ), __( 'White fade, dark button.', 'injil-help' ), 'dashicons-lightbulb' ),
 						'dark'   => array( __( 'Dark', 'injil-help' ), __( 'Dark fade, light button.', 'injil-help' ), 'dashicons-visibility' ),

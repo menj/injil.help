@@ -38,6 +38,18 @@ function injil_help_gate_scheme( string $scheme, array $o ): array {
 			'button-hover-text' => $bg,
 		);
 	};
+	if ( 'theme' === $scheme ) {
+		// The theme's own button: Qur'anic green on parchment, deep green on hover, a pill.
+		return array(
+			'fade'              => 'var(--wp--preset--color--base, #f6f1e6)',
+			'button-bg'         => 'var(--wp--preset--color--accent-1, #1f5c4a)',
+			'button-text'       => 'var(--wp--preset--color--base, #f6f1e6)',
+			'button-border'     => 'var(--wp--preset--color--accent-1, #1f5c4a)',
+			'button-hover-bg'   => 'var(--wp--preset--color--green-deep, #174538)',
+			'button-hover-text' => 'var(--wp--preset--color--base, #f6f1e6)',
+			'radius'            => 'var(--ih-r-pill, 999px)',
+		);
+	}
 	if ( 'light' === $scheme ) {
 		return $set( '#ffffff', '#111111' );
 	}
@@ -158,7 +170,8 @@ add_action(
 			'height'      => (int) $o['gate_height'] . 'px',
 			'fade-height' => (int) $o['gate_fade_height'] . 'px',
 			'radius'      => (int) $o['gate_radius'] . 'px',
-		) + injil_help_gate_scheme( (string) $o['gate_scheme'], $o );
+		);
+		$vars = injil_help_gate_scheme( (string) $o['gate_scheme'], $o ) + $vars; // A scheme may set its own radius.
 		$css  = '';
 		foreach ( $vars as $name => $value ) {
 			$css .= '--ih-' . $name . ':' . $value . ';';

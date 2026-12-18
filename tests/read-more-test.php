@@ -110,6 +110,8 @@ $s = injil_help_gate_scheme( 'dark', $GLOBALS['o'] );
 t_is( 'dark scheme', array( $s['fade'], $s['button-text'], $s['button-hover-text'] ), array( '#121212', '#f2f2f2', '#121212' ) );
 $s = injil_help_gate_scheme( 'custom', $GLOBALS['o'] );
 t_is( 'custom scheme keeps saved colours and fills the rest', array( $s['fade'], $s['button-text'], $s['button-bg'] ), array( '#aa0000', '#00aa00', '#ffffff' ) );
+$s = injil_help_gate_scheme( 'theme', $GLOBALS['o'] );
+t_is( 'theme scheme uses the palette and the pill', array( false !== strpos( $s['button-bg'], '--wp--preset--color--accent-1' ), false !== strpos( $s['button-hover-bg'], '--wp--preset--color--green-deep' ), false !== strpos( $s['radius'], '--ih-r-pill' ) ), array( true, true, true ) );
 $s = injil_help_gate_scheme( 'auto', $GLOBALS['o'] );
 t_is( 'auto scheme follows the palette', false !== strpos( $s['fade'], '--wp--preset--color--base' ), true );
 
