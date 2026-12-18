@@ -3,7 +3,7 @@ Tags: blog, one-column, custom-colors, editor-style, full-site-editing, block-pa
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 8.4
-Stable tag: 3.54.3
+Stable tag: 3.55.0
 Template: twentytwentyfive
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -72,6 +72,7 @@ Modelled on apostleofdoom.org: a title-page hero; each part of the study as a bl
 * Justified text for the text of pages and posts, hyphenated, with a switch for phones; set under Theme Options > Reading.
 * A page of the 44 Arabic dictionaries the website consults (/resources/dictionaries/), and the [auto_toc] contents list.
 * A reading progress bar on single posts and pages, set under Theme Options > Reading.
+* A read more gate for long posts, set under Theme Options > Reading.
 * Unlisted posts and pages: open at their address, missing from every listing, feed, search and sitemap, and marked noindex. Tick Unlist in the editor sidebar or in Quick Edit.
 * Search results at /search/term/, with the base set under Settings > Permalinks.
 == Fonts ==
@@ -104,7 +105,7 @@ Appearance > Theme Options holds every setting, in nine tabs. Each tab opens wit
 * Colours: nine palette overrides in a grid of colour pickers; an empty field keeps the default.
 * Branding: content width, ornament (Rich, Subtle, Off) and parallax depth as cards; the reveal animation, the footer brandmark and the forced brandmark favicon as switches; a custom favicon URL; the log-in screen design and a note above its form.
 * Sharing: the share row on or off, on posts and on pages; one switch per network, in the order shown; the label of the row; the profile links (41 networks) and whether their icons show in the footer.
-* Reading: justified text (on or off, every page or Journal posts only, hyphenation, phones ragged, selectors to leave alone), then the drop cap (pointed arch, plain letter, blackletter or none), the end mark and its symbol, footnote tooltips, and the reading progress bar with the post types that show it, its place (top or bottom), height and colours.
+* Reading: justified text (on or off, every page or Journal posts only, hyphenation, phones ragged, selectors to leave alone), then the drop cap (pointed arch, plain letter, blackletter or none), the end mark and its symbol, footnote tooltips, the read more gate for long posts (post types, phones or every screen, height, fewest words, button text, colour scheme, exclusions), and the reading progress bar with the post types that show it, its place (top or bottom), height and colours.
 * Contextual links: Bible references on or off (a cited verse links to thebible.exposed); links to this site and to other sites, each with a slider for the most on one page (4 and 3 by default); more phrases, one per line as phrase | address; pages that get no links.
 * Academic: the abstract box (eight looks, corner radius, hover lift, JSON-LD and its type, five optional colours) and the citations (the box under each article, where it goes, the style shown first, which of the twenty styles are offered, downloads, the author name, "et al.", pages without the box, Google Scholar tags, an ORCID iD).
 * SEO: the theme's SEO output (Automatic, Always on, Always off) as cards; home title and description; pillar page title; default social image URL; language versions (hreflang); author name and URL, profile links (sameAs) and organisation logo for the structured data.
@@ -178,6 +179,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * Say so in the site's privacy policy if you switch remote plates on.
 
 == Changelog ==
+= 3.55.0 =
+* A read more gate: a long post shows its opening, fades the rest and offers a Read Full Article button. The whole text stays in the HTML for search engines, and the full article shows without JavaScript and when printing. Set it under Theme Options > Reading. On by default for posts of 350 words or more.
+
 = 3.54.3 =
 * Google Scholar tags now print beside Yoast, Rank Math and All in One SEO, which never printed them.
 
@@ -608,6 +612,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * New screenshot.
 
 == Upgrade Notice ==
+
+= 3.55.0 =
+Long posts now fold behind a Read Full Article button by default. Switch it off under Theme Options > Reading if you do not want it. Upload the whole theme.
 
 = 3.54.3 =
 Google Scholar tags now print on sites that run an SEO plugin. Upload the whole theme.

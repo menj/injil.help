@@ -116,6 +116,25 @@ function injil_help_option_defaults() {
 		'cite_et_al'       => 3,
 		'cite_exclude'     => '',
 		'cite_scholar'     => 1,
+		'gate'               => 1,
+		'gate_types'         => array( 'post' ),
+		'gate_devices'       => 'all',
+		'gate_breakpoint'    => 782,
+		'gate_height'        => 600,
+		'gate_min_words'     => 350,
+		'gate_label'         => 'Read Full Article',
+		'gate_scheme'        => 'auto',
+		'gate_fade_height'   => 160,
+		'gate_radius'        => 4,
+		'gate_fade'          => '#ffffff',
+		'gate_button_bg'     => '#ffffff',
+		'gate_button_text'   => '#111111',
+		'gate_button_border' => '#111111',
+		'gate_hover_bg'      => '#111111',
+		'gate_hover_text'    => '#ffffff',
+		'gate_exclude_terms' => '',
+		'gate_exclude_posts' => '',
+		'gate_skip_logged_in' => 0,
 		'cite_orcid'       => '',
 		'fn_tooltips'      => 1,
 		'dropcap'          => 'arch',
@@ -256,6 +275,24 @@ function injil_help_sanitize_options( $in ) {
 	$out['cite_et_al']        = max( 1, min( 20, absint( $in['cite_et_al'] ?? 3 ) ) );
 	$out['cite_exclude']      = implode( ', ', array_filter( array_map( 'absint', preg_split( '/[\s,]+/', (string) ( $in['cite_exclude'] ?? '' ) ) ?: array() ) ) );
 	$out['cite_scholar']      = empty( $in['cite_scholar'] ) ? 0 : 1;
+	$gate_def                 = injil_help_option_defaults();
+	$out['gate']              = empty( $in['gate'] ) ? 0 : 1;
+	$out['gate_types']        = array_values( array_intersect( array_keys( injil_help_progress_type_choices() ), array_map( 'sanitize_key', (array) ( $in['gate_types'] ?? array() ) ) ) );
+	$out['gate_devices']      = injil_help_pick( $in, 'gate_devices', array( 'all', 'mobile' ), 'all' );
+	$out['gate_breakpoint']   = max( 320, min( 1600, (int) ( $in['gate_breakpoint'] ?? 782 ) ) );
+	$out['gate_height']       = max( 200, min( 4000, (int) ( $in['gate_height'] ?? 600 ) ) );
+	$out['gate_min_words']    = max( 0, min( 20000, (int) ( $in['gate_min_words'] ?? 350 ) ) );
+	$gate_label               = mb_substr( sanitize_text_field( $in['gate_label'] ?? '' ), 0, 60 );
+	$out['gate_label']        = '' !== $gate_label ? $gate_label : $gate_def['gate_label'];
+	$out['gate_scheme']       = injil_help_pick( $in, 'gate_scheme', array( 'auto', 'light', 'dark', 'custom' ), 'auto' );
+	$out['gate_fade_height']  = max( 40, min( 400, (int) ( $in['gate_fade_height'] ?? 160 ) ) );
+	$out['gate_radius']       = max( 0, min( 40, (int) ( $in['gate_radius'] ?? 4 ) ) );
+	foreach ( array( 'gate_fade', 'gate_button_bg', 'gate_button_text', 'gate_button_border', 'gate_hover_bg', 'gate_hover_text' ) as $gkey ) {
+		$out[ $gkey ] = sanitize_hex_color( is_string( $in[ $gkey ] ?? null ) ? $in[ $gkey ] : '' ) ?: $gate_def[ $gkey ];
+	}
+	$out['gate_exclude_terms'] = implode( ', ', array_filter( array_map( 'absint', preg_split( '/[\s,]+/', (string) ( $in['gate_exclude_terms'] ?? '' ) ) ?: array() ) ) );
+	$out['gate_exclude_posts'] = implode( ', ', array_filter( array_map( 'absint', preg_split( '/[\s,]+/', (string) ( $in['gate_exclude_posts'] ?? '' ) ) ?: array() ) ) );
+	$out['gate_skip_logged_in'] = empty( $in['gate_skip_logged_in'] ) ? 0 : 1;
 	$out['cite_orcid']        = mb_substr( sanitize_text_field( $in['cite_orcid'] ?? '' ), 0, 40 );
 	$out['fn_tooltips']    = empty( $in['fn_tooltips'] ) ? 0 : 1;
 	if ( isset( $in['dropcap'] ) && in_array( $in['dropcap'], array( 'diamond', 'star' ), true ) ) {
@@ -863,6 +900,53 @@ function injil_help_render_options() {
 
 				injil_help_ui_card_open( __( 'Footnote tooltips', 'injil-help' ), __( 'Pointing at or tabbing to a note number shows the note beside it. A click or a tap still goes to the note.', 'injil-help' ) );
 				injil_help_ui_toggle( $o, 'fn_tooltips', __( 'Show the note beside its number', 'injil-help' ), __( 'Pointer and keyboard only; on a touch screen the number links to the note as before.', 'injil-help' ) );
+				injil_help_ui_card_close();
+
+				injil_help_ui_card_open( __( 'Read more gate', 'injil-help' ), __( 'A long post shows its opening, fades the rest and offers a button that opens the full article. Every reader and every crawler receives the whole text in the HTML; only the screen changes. The full article shows without JavaScript and when printing.', 'injil-help' ) );
+				injil_help_ui_toggle( $o, 'gate', __( 'Fold long posts', 'injil-help' ), __( 'On by default for posts. A footnote link, an anchor link or tabbing below the fold opens the article.', 'injil-help' ) );
+				foreach ( injil_help_progress_type_choices() as $gname => $glabel ) {
+					$gid = 'ih-gate-type-' . $gname;
+					injil_help_ui_row( $gid, sprintf( __( 'Fold: %s', 'injil-help' ), $glabel ), injil_help_ui_switch( $gid, injil_help_ui_name( 'gate_types', '[]' ), in_array( $gname, (array) $o['gate_types'], true ), $gname ), '', 'ih-field--toggle' );
+				}
+				injil_help_ui_cards(
+					$o,
+					'gate_devices',
+					__( 'Where it folds', 'injil-help' ),
+					array(
+						'all'    => array( __( 'Every screen', 'injil-help' ), __( 'Phones, tablets and desktops.', 'injil-help' ), 'dashicons-desktop' ),
+						'mobile' => array( __( 'Phones only', 'injil-help' ), __( 'Below the width set next.', 'injil-help' ), 'dashicons-smartphone' ),
+					)
+				);
+				injil_help_ui_input( $o, 'gate_breakpoint', __( 'Phone width in pixels', 'injil-help' ), 'text', __( 'From 320 to 1600. Used by Phones only.', 'injil-help' ), array( 'maxlength' => '4', 'placeholder' => '782' ) );
+				injil_help_ui_input( $o, 'gate_height', __( 'Height shown before the fade, in pixels', 'injil-help' ), 'text', __( 'From 200 to 4000.', 'injil-help' ), array( 'maxlength' => '4', 'placeholder' => '600' ) );
+				injil_help_ui_input( $o, 'gate_min_words', __( 'Fewest words', 'injil-help' ), 'text', __( 'Shorter posts are never folded. 0 means every post.', 'injil-help' ), array( 'maxlength' => '5', 'placeholder' => '350' ) );
+				injil_help_ui_input( $o, 'gate_label', __( 'Button text', 'injil-help' ), 'text', '', array( 'maxlength' => '60', 'placeholder' => 'Read Full Article' ) );
+				injil_help_ui_range( $o, 'gate_fade_height', __( 'Fade height in pixels', 'injil-help' ), 40, 400 );
+				injil_help_ui_range( $o, 'gate_radius', __( 'Button corner radius in pixels', 'injil-help' ), 0, 40 );
+				injil_help_ui_cards(
+					$o,
+					'gate_scheme',
+					__( 'Colours', 'injil-help' ),
+					array(
+						'auto'   => array( __( 'Automatic', 'injil-help' ), __( 'Matches the page behind the article.', 'injil-help' ), 'dashicons-admin-appearance' ),
+						'light'  => array( __( 'Light', 'injil-help' ), __( 'White fade, dark button.', 'injil-help' ), 'dashicons-lightbulb' ),
+						'dark'   => array( __( 'Dark', 'injil-help' ), __( 'Dark fade, light button.', 'injil-help' ), 'dashicons-visibility' ),
+						'custom' => array( __( 'Custom', 'injil-help' ), __( 'The six colours below.', 'injil-help' ), 'dashicons-art' ),
+					)
+				);
+				?>
+				<div class="ih-colors">
+					<?php foreach ( array( 'gate_fade' => array( __( 'Fade', 'injil-help' ), '#ffffff' ), 'gate_button_bg' => array( __( 'Button', 'injil-help' ), '#ffffff' ), 'gate_button_text' => array( __( 'Button text', 'injil-help' ), '#111111' ), 'gate_button_border' => array( __( 'Button border', 'injil-help' ), '#111111' ), 'gate_hover_bg' => array( __( 'Button on hover', 'injil-help' ), '#111111' ), 'gate_hover_text' => array( __( 'Text on hover', 'injil-help' ), '#ffffff' ) ) as $ckey => $c ) : ?>
+						<div class="ih-color-card">
+							<label class="ih-field__label" for="ih-<?php echo esc_attr( str_replace( '_', '-', $ckey ) ); ?>"><?php echo esc_html( $c[0] ); ?></label>
+							<input type="text" class="ih-color" id="ih-<?php echo esc_attr( str_replace( '_', '-', $ckey ) ); ?>" name="<?php echo esc_attr( injil_help_ui_name( $ckey ) ); ?>" value="<?php echo esc_attr( $o[ $ckey ] ); ?>" data-default-color="<?php echo esc_attr( $c[1] ); ?>">
+						</div>
+					<?php endforeach; ?>
+				</div>
+				<?php
+				injil_help_ui_input( $o, 'gate_exclude_terms', __( 'Never fold these categories or tags', 'injil-help' ), 'text', __( 'Category or tag ID numbers, separated by commas.', 'injil-help' ), array( 'placeholder' => '12, 40' ) );
+				injil_help_ui_input( $o, 'gate_exclude_posts', __( 'Never fold these posts', 'injil-help' ), 'text', __( 'Post ID numbers, separated by commas.', 'injil-help' ), array( 'placeholder' => '7, 31' ) );
+				injil_help_ui_toggle( $o, 'gate_skip_logged_in', __( 'Show the full article to signed-in users', 'injil-help' ) );
 				injil_help_ui_card_close();
 
 				injil_help_ui_card_open( __( 'Colours', 'injil-help' ), __( 'Empty uses the primary green for the bar and no track.', 'injil-help' ) );
