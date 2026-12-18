@@ -73,7 +73,7 @@
 	width: auto;
 	min-height: 48px;
 	margin: 0;
-	padding: 0.75em 2em;
+	padding: 11px 22px;
 	border: 1px solid var(--ih-button-border, #111111);
 	border-radius: var(--ih-radius, 4px);
 	background: var(--ih-button-bg, #ffffff);
@@ -81,7 +81,7 @@
 	color: var(--ih-button-text, #111111);
 	font: inherit;
 	font-size: 1rem;
-	font-weight: 500;
+	font-weight: 600;
 	line-height: 1.2;
 	letter-spacing: 0.01em;
 	text-decoration: none;
