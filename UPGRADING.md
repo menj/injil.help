@@ -145,6 +145,8 @@ The `(.+/)?` covers WordPress in a subfolder of the `.htaccess` folder too, such
 Git Updater reads the theme header and offers the release whose tag matches `Version:`. After the update, the first load of any admin screen rewrites the starter pages whose text changed, keeps pages you edited (marked "edited, kept on update" on the Content tab), keeps no revisions, and flushes rewrite rules only if permalinks had to be set. "Update all pages from the theme" replaces every page, edited ones included, after a confirmation. Take a database backup before updating; open the Content tab once after.
 
 - **3.20.2.** Nothing to do. A page or Journal post that carries no hash from the theme is kept on every update from now on, so it keeps your text and does not take the new one. To give such a page the theme's text, press "Update all pages from the theme".
+- **3.60.7.** Upload the whole theme, then press "Update all pages from the theme" to apply the new notes to pages already created; a page you edited is kept as it is.
+- **3.60.6.** Upload the whole theme, then press "Update all pages from the theme" to apply the shorter notes and the new note to pages already created; a page you edited is kept as it is.
 - **3.60.5.** Upload the whole theme, then press "Update all pages from the theme" to apply the shorter note to pages already created; a page you edited is kept as it is.
 - **3.60.4.** Upload the whole theme, then press "Update all pages from the theme" to apply the lowercase pronouns to pages already created; a page you edited is kept as it is.
 - **3.60.3.** Upload the whole theme, then press "Update all pages from the theme" to apply the wording changes to pages already created; a page you edited is kept as it is.

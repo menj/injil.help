@@ -2,6 +2,20 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.60.7
+
+Notes on characters the Qur'an does not name.
+
+- Added: note 48 on Pontius Pilate (with Caiaphas and Herod Antipas) and note 104 on Judas Iscariot and the unnamed disciples. Joseph already has note 34. Later notes move up, so the narrative has 233 notes.
+- Fixed: the composition page sent readers to the wrong note for the two datings of the baptism; it now says note 51.
+
+## 3.60.6
+
+Shorter footnotes and a note on Mary Magdalene.
+
+- Changed: thirty narrative notes that ran past 800 characters (among them 3, 8, 28, 39, 51, 81, 181 and 187) keep their sources and arguments in fewer words. The longest is now about 1,250 characters.
+- Added: note 217, on the speculation that Mary Magdalene was the wife of Jesus, with its sources (the Gospel of Philip, the Jesus's Wife fragment and its exposure as a forgery, Holy Blood, Holy Grail, The Da Vinci Code) and the answer. Later notes move up by one, so the narrative has 231 notes.
+
 ## 3.60.5
 
 A shorter Qur'an 61:6 note.
