@@ -145,6 +145,7 @@ The `(.+/)?` covers WordPress in a subfolder of the `.htaccess` folder too, such
 Git Updater reads the theme header and offers the release whose tag matches `Version:`. After the update, the first load of any admin screen rewrites the starter pages whose text changed, keeps pages you edited (marked "edited, kept on update" on the Content tab), keeps no revisions, and flushes rewrite rules only if permalinks had to be set. "Update all pages from the theme" replaces every page, edited ones included, after a confirmation. Take a database backup before updating; open the Content tab once after.
 
 - **3.20.2.** Nothing to do. A page or Journal post that carries no hash from the theme is kept on every update from now on, so it keeps your text and does not take the new one. To give such a page the theme's text, press "Update all pages from the theme".
+- **3.58.3.** Upload the whole theme. The tags are written on the first admin load, to posts you have not edited; for an edited post, press "Update all pages from the theme". Tags you added yourself stay.
 - **3.58.2.** Upload the whole theme. Nothing else to do.
 - **3.58.1.** Upload the whole theme. The narrative's notes are renumbered (237 become 230). Press "Update all pages from the theme" to apply the new text to pages already created.
 - **3.58.0.** Upload the whole theme. The new page /gospels/synoptic-parallels/ is created from the first admin load, and the synoptic problem page gains a link to it in its Read next row; a page you have edited is kept.
