@@ -67,7 +67,7 @@ function injil_help_article_meta() {
 	/* translators: %d: minutes. */
 	$out = '<span class="ih-meta-item ih-reading-time">' . esc_html( sprintf( _n( '%d minute to read', '%d minutes to read', $minutes, 'injil-help' ), $minutes ) ) . '</span>';
 	if ( (int) get_post_modified_time( 'U', true, $post ) - (int) get_post_time( 'U', true, $post ) >= DAY_IN_SECONDS ) {
-		$out .= '<span class="ih-meta-item ih-updated">' . esc_html__( 'Updated', 'injil-help' ) . ' <time datetime="' . esc_attr( (string) get_post_modified_time( 'c', true, $post ) ) . '">' . esc_html( (string) get_the_modified_date( 'j F Y', $post ) ) . '</time></span>';
+		$out .= '<span class="ih-meta-item ih-updated">' . esc_html__( 'Updated', 'injil-help' ) . ' <time datetime="' . esc_attr( (string) get_post_modified_time( 'c', true, $post ) ) . '">' . esc_html( (string) get_the_modified_date( 'j M Y', $post ) ) . '</time></span>';
 	}
 	return $out;
 }
@@ -104,7 +104,7 @@ function injil_help_more_in_topic() {
 	/* translators: %s: category name. */
 	$out = '<aside class="ih-more" aria-labelledby="ih-more-title"><h2 class="ih-more__title" id="ih-more-title">' . esc_html( sprintf( __( 'More in %s', 'injil-help' ), $cat->name ) ) . '</h2><ul class="ih-more__list">';
 	foreach ( $posts as $p ) {
-		$out .= '<li><a href="' . esc_url( get_permalink( $p ) ) . '">' . esc_html( get_the_title( $p ) ) . '</a> <time datetime="' . esc_attr( get_the_date( 'c', $p ) ) . '">' . esc_html( get_the_date( 'j F Y', $p ) ) . '</time></li>';
+		$out .= '<li><a href="' . esc_url( get_permalink( $p ) ) . '">' . esc_html( get_the_title( $p ) ) . '</a> <time datetime="' . esc_attr( get_the_date( 'c', $p ) ) . '">' . esc_html( get_the_date( 'j M Y', $p ) ) . '</time></li>';
 	}
 	return $out . '</ul></aside>';
 }

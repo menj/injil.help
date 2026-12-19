@@ -5,7 +5,7 @@ Description: Custom child theme of Twenty Twenty-Five built for one site, The Ri
 Author: MENJ
 Author URI: https://menj.blog
 Template: twentytwentyfive
-Version: 3.60.8
+Version: 3.61.0
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 8.4
@@ -326,6 +326,7 @@ body .wp-block-post-content.is-layout-constrained > :where(h3,h4){margin-block-s
 .ih-hadith{font-family:var(--wp--preset--font-family--naskh);direction:rtl}
 .ih-translit{font-family:var(--wp--preset--font-family--sbl-biblit)}
 .ih-record,.ih-record td,.ih-record th{font-family:var(--wp--preset--font-family--special-elite) !important}
+.ih-record .ih-record-date th{background:var(--wp--preset--color--accent-5);color:var(--wp--preset--color--accent-1);font-size:.95em;text-align:start;letter-spacing:.03em}
 .wp-block-site-title{font-family:var(--ih-display)}
 /* Kagnue, the display face, also carries the large titles of the section index pages and the home sections, and the big numerals; it lacks the dotted transliteration letters, so it is not used for page titles that may carry them. */
 .ih-section-head h1,.ih-section-head h2,.ih-numeral{font-family:var(--ih-display);font-weight:400;letter-spacing:.01em}

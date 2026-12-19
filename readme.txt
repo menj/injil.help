@@ -3,7 +3,7 @@ Tags: blog, one-column, custom-colors, editor-style, full-site-editing, block-pa
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 8.4
-Stable tag: 3.60.8
+Stable tag: 3.61.0
 Template: twentytwentyfive
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -182,6 +182,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * Say so in the site's privacy policy if you switch remote plates on.
 
 == Changelog ==
+= 3.61.0 =
+* The Sitemap page is a set of cards by section with a jump bar, a count and a line for each page. Dates read 1 Jan 2020 everywhere readers see them. The corrections log gains the recent corrections and shows each date once.
+
 = 3.60.8 =
 * The Gospel of Thomas page gains two sections: the early mentions of the book, and whether it is Gnostic, with how the Qur'an answers what it teaches.
 
@@ -668,6 +671,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * New screenshot.
 
 == Upgrade Notice ==
+
+= 3.61.0 =
+A redesigned Sitemap, a new date format and a longer corrections log. Upload the whole theme, then press "Update all pages from the theme" to refresh the corrections page.
 
 = 3.60.8 =
 Two new sections on the Gospel of Thomas page. Upload the whole theme, then press "Update all pages from the theme" to apply them to the saved page.
