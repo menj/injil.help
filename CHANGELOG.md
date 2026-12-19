@@ -2,6 +2,13 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.60.4
+
+A capital pronoun means God.
+
+- Fixed: "He", "His", "Him" and "Himself" for Jesus, John and other people are lowercase in `narrative.json` (the three reports in section 27, "he hath a demon", "he hath said it", "he that hath a purse" and others) and in the bonus chapter to the Galatians. The heading "Jesus and his followers" and the matching line on the composition page follow. Capitals stay where the pronoun is God, and at the start of a sentence.
+- Not changed: titles of books ("Jesus and His Teachings") and the translated tafsir reports, which keep their authors' wording.
+
 ## 3.60.3
 
 A style pass over the site text.

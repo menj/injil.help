@@ -3,7 +3,7 @@ Tags: blog, one-column, custom-colors, editor-style, full-site-editing, block-pa
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 8.4
-Stable tag: 3.60.3
+Stable tag: 3.60.4
 Template: twentytwentyfive
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -182,6 +182,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * Say so in the site's privacy policy if you switch remote plates on.
 
 == Changelog ==
+= 3.60.4 =
+* Pronouns for Jesus are no longer capitalised in the narrative and the bonus chapters. A capital pronoun now means God only.
+
 = 3.60.3 =
 * A style pass over the site text: six sentences that pointed at unnamed scholars now say the claim itself, and one excerpt no longer opens with a denial.
 
@@ -653,6 +656,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * New screenshot.
 
 == Upgrade Notice ==
+
+= 3.60.4 =
+A wording fix on the gospel and bonus pages. Upload the whole theme, then press "Update all pages from the theme" to apply it to saved pages.
 
 = 3.60.3 =
 Small wording changes on five pages. Upload the whole theme, then press "Update all pages from the theme" to apply them to saved pages.
