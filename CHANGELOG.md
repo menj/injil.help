@@ -2,6 +2,14 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.60.0
+
+A chapter list beside each gospel section.
+
+- Added: section side navigation (`inc/section-nav.php`, `assets/css/section-nav.css`). Each of the 27 sections of The Gospel According to Islam lists the 4 to 6 sections of its chapter beside the text, marks the current one (`aria-current="page"`) and links to all 27. It is built on the server from `narrative.json` and added through the `the_content` filter, so the saved pages do not change and it works without JavaScript. From 1000px it is a sticky column on the left; below that it sits above the text. Option `section_nav`, default 1.
+- Changed: margin notes stand down on these pages, where the chapter list and the Bible columns already share the width.
+- Added: `tests/section-nav-test.php`.
+
 ## 3.59.0
 
 Notes in the margin, and a reading comfort button.

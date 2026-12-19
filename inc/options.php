@@ -138,6 +138,7 @@ function injil_help_option_defaults() {
 		'cite_orcid'       => '',
 		'fn_tooltips'      => 1,
 		'margin_notes'     => 1,
+		'section_nav'      => 1,
 		'reading_controls' => 1,
 		'dropcap'          => 'arch',
 		'bible_refs'       => 1,
@@ -298,6 +299,7 @@ function injil_help_sanitize_options( $in ) {
 	$out['cite_orcid']        = mb_substr( sanitize_text_field( $in['cite_orcid'] ?? '' ), 0, 40 );
 	$out['fn_tooltips']    = empty( $in['fn_tooltips'] ) ? 0 : 1;
 	$out['margin_notes']     = empty( $in['margin_notes'] ) ? 0 : 1;
+	$out['section_nav']      = empty( $in['section_nav'] ) ? 0 : 1;
 	$out['reading_controls'] = empty( $in['reading_controls'] ) ? 0 : 1;
 	if ( isset( $in['dropcap'] ) && in_array( $in['dropcap'], array( 'diamond', 'star' ), true ) ) {
 		$in['dropcap'] = 'arch';
@@ -908,6 +910,10 @@ function injil_help_render_options() {
 
 				injil_help_ui_card_open( __( 'Margin notes', 'injil-help' ), __( 'On a screen 1100 pixels wide or more, each note stands in the right margin beside the paragraph that cites it. The list under "Notes" stays for phones, print and screen readers.', 'injil-help' ) );
 				injil_help_ui_toggle( $o, 'margin_notes', __( 'Show notes in the margin', 'injil-help' ), __( 'Wide screens only. It replaces the tooltip while it is showing.', 'injil-help' ) );
+				injil_help_ui_card_close();
+
+				injil_help_ui_card_open( __( 'Section navigation', 'injil-help' ), __( 'On the 27 sections of The Gospel According to Islam, a list of the sections in the same chapter stands beside the text, with the current one marked.', 'injil-help' ) );
+				injil_help_ui_toggle( $o, 'section_nav', __( 'Show the chapter list beside the text', 'injil-help' ), __( 'From 1000 pixels wide it is a sticky column on the left; below that it sits above the text.', 'injil-help' ) );
 				injil_help_ui_card_close();
 
 				injil_help_ui_card_open( __( 'Reading comfort', 'injil-help' ), __( 'A small "Aa" button on posts and pages lets a reader choose text size and line spacing. The choice stays in that reader\'s browser; nothing is sent to the site.', 'injil-help' ) );

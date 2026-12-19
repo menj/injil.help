@@ -1,0 +1,62 @@
+/* Section side navigation: the sections of one chapter beside the text. Palette tokens only. */
+.ih-sec-layout{display:block}
+.ih-secnav{
+	box-sizing:border-box;
+	margin:0 0 var(--wp--preset--spacing--40,1.5rem);
+	font-family:var(--ih-serif,inherit);
+}
+.ih-secnav__head{
+	margin:0 0 .5rem;
+	font-family:var(--ih-sans,inherit);
+	font-size:.75rem;
+	font-weight:600;
+	letter-spacing:.08em;
+	text-transform:uppercase;
+	color:var(--wp--preset--color--muted,#6b6158);
+}
+.ih-secnav__list{
+	margin:0;padding:0;list-style:none;
+	border:1px solid var(--wp--preset--color--accent-6,#d8cbb2);
+	border-radius:var(--ih-r-md,14px);
+	background:var(--wp--preset--color--base,#fff);
+	overflow:hidden;
+}
+.ih-secnav__list li{margin:0;border-top:1px solid var(--wp--preset--color--accent-5,#ece3d1)}
+.ih-secnav__list li:first-child{border-top:0}
+.ih-secnav__list a{
+	display:flex;gap:.6rem;align-items:baseline;
+	padding:.7rem 1rem;
+	font-size:1.05rem;line-height:1.3;
+	color:var(--wp--preset--color--contrast,#2a2420);
+	text-decoration:none;
+}
+.ih-secnav__list a:hover{background:var(--wp--preset--color--accent-5,#ece3d1)}
+.ih-secnav__n{
+	flex:none;min-width:1.4em;
+	font-family:var(--ih-sans,inherit);font-size:.8rem;font-weight:600;
+	color:var(--wp--preset--color--muted,#6b6158);
+}
+.ih-secnav__list .is-current a{
+	padding-inline-start:calc(1rem - 4px);
+	border-inline-start:4px solid var(--wp--preset--color--accent-1,#1f5c4a);
+	background:var(--wp--preset--color--green-tint,#dcebe3);
+	color:var(--wp--preset--color--accent-1,#1f5c4a);
+	font-weight:600;
+}
+.ih-secnav__all{
+	display:inline-block;margin-top:.7rem;
+	font-family:var(--ih-sans,inherit);font-size:.85rem;
+	color:var(--wp--preset--color--accent-1,#1f5c4a);
+}
+.ih-secnav a:focus-visible{outline:2px solid var(--wp--preset--color--accent-3,#c39a3f);outline-offset:-2px}
+
+@media (min-width:1000px){
+	.ih-sec-layout{
+		display:grid;
+		grid-template-columns:15rem minmax(0,1fr);
+		column-gap:var(--wp--preset--spacing--50,2.5rem);
+		align-items:start;
+	}
+	.ih-secnav{position:sticky;top:1.5rem;margin:0}
+}
+@media print{.ih-secnav{display:none}.ih-sec-layout{display:block}}

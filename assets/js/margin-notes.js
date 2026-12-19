@@ -3,6 +3,8 @@
 	'use strict';
 	var box = document.querySelector( '.wp-block-post-content' );
 	if ( ! box || ! window.matchMedia ) { return; }
+	// A gospel section already shares its width between the chapter list and the Bible columns.
+	if ( box.querySelector( '.ih-sec-layout' ) ) { return; }
 
 	var refs = Array.prototype.filter.call(
 		box.querySelectorAll( '.ih-fnref a[href^="#fn-"]' ),

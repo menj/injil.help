@@ -74,7 +74,10 @@
         "contents": "Contents",
         "next": "Section %1$d: %2$s →",
         "title": "Section %1$d: %2$s",
-        "excerpt": "Section %d of The Narrative of Jesus, Son of Mary: %s."
+        "excerpt": "Section %d of The Narrative of Jesus, Son of Mary: %s.",
+        "chapter_nav": "Chapter %1$d: %2$s",
+        "chapter_nav_label": "Sections in this chapter",
+        "all_sections": "All %d sections →"
     },
     "quran_passages": {
         "title": "The Qur’an on Jesus",
