@@ -2,6 +2,13 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.60.5
+
+A shorter Qur'an 61:6 note.
+
+- Changed: narrative note 27 ran to about 2,900 characters and filled the screen as a tooltip. It now keeps the Isaiah 9:6 and Qumran argument and states the three expected figures in two sentences, with the references. The note is about 1,070 characters.
+- Changed: a footnote tooltip is capped at 18rem (60% of the screen height) and fades at the foot. The full note stays in the list at the end of the page.
+
 ## 3.60.4
 
 A capital pronoun means God.
