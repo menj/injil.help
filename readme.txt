@@ -3,7 +3,7 @@ Tags: blog, one-column, custom-colors, editor-style, full-site-editing, block-pa
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 8.4
-Stable tag: 3.58.0
+Stable tag: 3.58.1
 Template: twentytwentyfive
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -179,6 +179,10 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * Say so in the site's privacy policy if you switch remote plates on.
 
 == Changelog ==
+= 3.58.1 =
+* "Protevangelium of James 4" is no longer linked to the Epistle of James.
+* One footnote number to a statement: five runs of stacked numbers in the narrative are merged into single notes, and later notes are renumbered.
+
 = 3.58.0 =
 * New page: Synoptic parallels, a table of the passages Matthew, Mark, Luke and John share, with each reference linked to the text.
 
@@ -624,6 +628,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * New screenshot.
 
 == Upgrade Notice ==
+
+= 3.58.1 =
+Five runs of stacked footnote numbers in the narrative are now single notes, so later notes are renumbered. Upload the whole theme.
 
 = 3.58.0 =
 A new page, Synoptic parallels, is written from the first admin load. Upload the whole theme.
