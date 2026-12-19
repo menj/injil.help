@@ -2,6 +2,12 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.60.8
+
+Two sections on the Gospel of Thomas page.
+
+- Added: "Early mentions" (Origen, Cyril of Jerusalem) and "Is it a Gnostic gospel?" (the dispute over the label, after Williams, King and Brakke), with what Thomas says of salvation and the kingdom set against the Qur'an. Three sources added to the page.
+
 ## 3.60.7
 
 Notes on characters the Qur'an does not name.
