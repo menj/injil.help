@@ -2,6 +2,20 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.61.0
+
+The Sitemap, dates and the corrections log.
+
+- Changed: the Sitemap page shows a jump bar and a card for each section (Start here, the six sections, the Journal, About this website), each with a count and a line on every page, in the manner of the grouped sitemaps of large sites. Built when the page loads by `inc/sitemap.php`; `assets/css/sitemap.css`.
+- Changed: dates shown to readers use `j M Y` (1 Jan 2020) in the templates and in the Journal meta rows.
+- Changed: the corrections log shows each date once, as a heading row over the corrections of that day, and lists the corrections of 19 and 20 December 2026.
+
+## 3.60.8
+
+Two sections on the Gospel of Thomas page.
+
+- Added: "Early mentions" (Origen, Cyril of Jerusalem) and "Is it a Gnostic gospel?" (the dispute over the label, after Williams, King and Brakke), with what Thomas says of salvation and the kingdom set against the Qur'an. Three sources added to the page.
+
 ## 3.60.7
 
 Notes on characters the Qur'an does not name.
