@@ -2,6 +2,13 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.60.7
+
+Notes on characters the Qur'an does not name.
+
+- Added: note 48 on Pontius Pilate (with Caiaphas and Herod Antipas) and note 104 on Judas Iscariot and the unnamed disciples. Joseph already has note 34. Later notes move up, so the narrative has 233 notes.
+- Fixed: the composition page sent readers to the wrong note for the two datings of the baptism; it now says note 51.
+
 ## 3.60.6
 
 Shorter footnotes and a note on Mary Magdalene.
