@@ -3,7 +3,7 @@ Tags: blog, one-column, custom-colors, editor-style, full-site-editing, block-pa
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 8.4
-Stable tag: 3.57.1
+Stable tag: 3.57.2
 Template: twentytwentyfive
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -179,6 +179,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * Say so in the site's privacy policy if you switch remote plates on.
 
 == Changelog ==
+= 3.57.2 =
+* Footnote markers that sit side by side, such as 13, 14, are now separated by a comma, so they no longer read as separate numbers.
+
 = 3.57.1 =
 * The read more gate has a Theme colour scheme, now the default: the theme's green pill button on a parchment fade.
 
@@ -621,6 +624,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * New screenshot.
 
 == Upgrade Notice ==
+
+= 3.57.2 =
+Adjacent footnote markers are separated by commas. Upload the whole theme.
 
 = 3.57.1 =
 The Read Full Article button now uses the theme's colours and shape unless you chose another scheme. Upload the whole theme.

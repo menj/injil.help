@@ -2,6 +2,12 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.57.2
+
+Footnote markers that sit together read as a run.
+
+- Fixed: markers side by side, such as 13 and 14, showed as separate numbers. A comma now separates them.
+
 ## 3.57.1
 
 The read more gate wears the theme.
