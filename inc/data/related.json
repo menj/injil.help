@@ -220,6 +220,7 @@
         "gospels/thomas/sayings"
     ],
     "gospels/synoptic-problem": [
+        "gospels/synoptic-parallels",
         "gospels/mark",
         "gospels/matthew",
         "gospels/luke",
@@ -503,6 +504,12 @@
         "quran/servant",
         "quran/same-god",
         "quran/name-of-jesus",
+        "gospels/john"
+    ],
+    "gospels/synoptic-parallels": [
+        "gospels/synoptic-problem",
+        "gospels/discrepancies",
+        "gospels/mark",
         "gospels/john"
     ]
 }

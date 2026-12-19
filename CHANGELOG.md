@@ -2,13 +2,22 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
-## 3.57.2
+## 3.58.1
 
 One footnote number to a statement.
 
 - Fixed: "Protevangelium of James 4" on the resources page no longer links to the Epistle of James. A reference written "Protevangelium of James N" is never linked.
 - Added: `tests/footnote-rule-test.php` and a fixed rule in `SSOT.md`: one footnote number to one statement.
 - Fixed: the narrative carried runs of footnote numbers after one statement (2, 3, 4; 13, 14; 20, 21, 22; 225, 226; 231, 232). Each run is now one note under one number, and the later notes are renumbered, 237 notes becoming 230. Cross-references between notes follow the new numbers.
+
+## 3.58.0
+
+A table of the passages the four gospels share.
+
+- Added: the page /gospels/synoptic-parallels/, 361 passages in 18 sections from the prologue to the endings, each with its place in Matthew, Mark, Luke and John. Every reference links to the text on thebible.exposed. The tables scroll sideways on a phone, an index of sections sits at the top, and printing shows the tables only.
+- Added: the shortcode `[synoptic_parallels]` (`inc/synoptic.php`, data in `inc/data/synoptic.json`, style in `assets/css/synoptic.css`).
+- Added: `tests/synoptic-test.php`.
+- Changed: the starter pages are now 188. The synoptic problem page and the new page link to each other in the Read next row.
 
 ## 3.57.1
 

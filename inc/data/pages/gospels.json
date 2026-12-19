@@ -374,6 +374,22 @@
         ]
     },
     {
+        "path": "gospels/synoptic-parallels",
+        "title": "Synoptic parallels",
+        "excerpt": "Every passage Matthew, Mark, Luke and John share, listed side by side with a link to each text.",
+        "body": [
+            "This page lists the passages of the four gospels in the order of the story, with the place each one is told in Matthew, Mark, Luke and John. A blank means the gospel does not have the passage.",
+            "## How to read the tables",
+            "Each row is one episode or saying. The four columns give the chapter and verse where it stands in each gospel, and each reference links to the text. A letter after a verse number marks part of the verse: 9:37-43a ends in the middle of verse 43.",
+            "Read across a row to compare the wording. Read down a column to see the order a gospel follows. Mark’s order is the one Matthew and Luke mostly keep, which is the observation behind <a href=\"/gospels/synoptic-problem/\">the synoptic problem</a>.",
+            "## What the tables show",
+            "Rows with references in Matthew, Mark and Luke and none in John are the synoptic episodes. Rows with a single reference are one writer’s own material. The whole section on the feast of Tabernacles belongs to John alone, and the long journey section holds many passages found only in Luke or shared only with Matthew.",
+            "Placing differs as well. John puts the cleansing of the Temple at the start of the ministry (2:14-22), and Matthew, Mark and Luke put theirs in the last week (Matthew 21:12-13; Mark 11:15-17; Luke 19:45-46). The order of events is therefore a choice each writer made, and the tables let a reader see where the choices differ. See also <a href=\"/gospels/discrepancies/\">the discrepancy tables</a>.",
+            "## Index and tables",
+            "[synoptic]"
+        ]
+    },
+    {
         "path": "gospels/discrepancies",
         "title": "The discrepancy tables",
         "excerpt": "Genealogies, nativity, Last Supper, crucifixion and resurrection, set side by side with references.",
