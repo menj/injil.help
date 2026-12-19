@@ -1,6 +1,7 @@
 [
     {
         "slug": "woman-taken-in-adultery",
+        "tags": ["pericope adulterae", "gospel of john", "woman taken in adultery", "gospel manuscripts", "textual criticism", "codex bezae"],
         "title": "The woman taken in adultery: a story that moved",
         "date": "2026-10-08 09:00:00",
         "category": "The Gospels",
@@ -43,6 +44,7 @@
     },
     {
         "slug": "aramaic-words-of-jesus",
+        "tags": ["aramaic words of jesus", "talitha koum", "jairus daughter", "language of jesus", "ephphatha", "gospel of mark"],
         "title": "Talitha koum: the Aramaic words of Jesus",
         "date": "2026-10-17 09:00:00",
         "category": "The Gospels",
@@ -89,6 +91,7 @@
     },
     {
         "slug": "kalimah-and-logos",
+        "tags": ["kalimah", "logos", "word of god", "jesus in the quran", "gospel of john", "kalimatullah"],
         "title": "A word from God: kalimah in the Qur’an, logos in John",
         "date": "2026-10-27 09:00:00",
         "category": "Jesus in the Qur’an",
@@ -133,6 +136,7 @@
     },
     {
         "slug": "jesus-at-prayer",
+        "tags": ["jesus at prayer", "prayer in the gospels", "luke gospel", "gethsemane", "prayer of jesus", "gospel of luke"],
         "title": "Jesus at prayer: what the gospels record",
         "date": "2026-11-15 09:00:00",
         "category": "The Gospels",
@@ -181,6 +185,7 @@
     },
     {
         "slug": "advent-and-return-of-jesus",
+        "tags": ["return of jesus", "second coming", "jesus in islam", "quran and the return", "end times", "hour of judgment"],
         "title": "Advent and the return of Jesus",
         "date": "2026-12-01 09:00:00",
         "category": "Jesus in the Qur’an",
@@ -229,6 +234,7 @@
     },
     {
         "slug": "first-commandment-of-jesus",
+        "tags": ["first commandment", "shema", "greatest commandment", "oneness of god", "tawhid", "hear o israel"],
         "title": "Hear, O Israel: the first commandment of Jesus",
         "date": "2026-12-08 09:00:00",
         "category": "The Gospels",
@@ -270,6 +276,7 @@
     },
     {
         "slug": "codex-sinaiticus",
+        "tags": ["codex sinaiticus", "oldest gospel manuscripts", "new testament manuscripts", "uncial manuscripts", "biblical manuscripts", "textual criticism"],
         "title": "Codex Sinaiticus and the oldest complete gospels",
         "date": "2026-12-15 09:00:00",
         "category": "Manuscripts",
@@ -311,6 +318,7 @@
     },
     {
         "slug": "peace-on-day-he-was-born",
+        "tags": ["peace on jesus", "peace be upon him", "maryam", "birth of jesus", "jesus in the quran", "surah maryam"],
         "title": "Peace on the day he was born: Qur’an 19:33",
         "date": "2026-12-22 09:00:00",
         "category": "Jesus in the Qur’an",
@@ -357,6 +365,7 @@
     },
     {
         "slug": "who-chose-four-gospels",
+        "tags": ["four gospels", "canon of the new testament", "gospel canon", "irenaeus", "early church", "who chose the gospels"],
         "title": "Who chose the four gospels?",
         "date": "2027-01-05 09:00:00",
         "category": "The Gospels",
@@ -400,6 +409,7 @@
     },
     {
         "slug": "did-nicaea-choose-books",
+        "tags": ["council of nicaea", "nicaea and the canon", "new testament canon", "canon myths", "early church history", "church councils"],
         "title": "Did Nicaea choose the books?",
         "date": "2027-01-12 09:00:00",
         "category": "The Gospels",
@@ -444,6 +454,7 @@
     },
     {
         "slug": "syriac-bible-twenty-two-books",
+        "tags": ["syriac bible", "peshitta", "twenty-two books", "new testament canon", "syriac christianity", "aramaic bible"],
         "title": "The 22-book Syriac Bible",
         "date": "2027-01-19 09:00:00",
         "category": "Manuscripts",
@@ -488,6 +499,7 @@
     },
     {
         "slug": "paul-and-altered-gospel",
+        "tags": ["paul of tarsus", "altered gospel", "letter to the galatians", "paul and jesus", "pauline epistles", "gospel of paul"],
         "title": "Paul and the altered gospel",
         "date": "2026-11-19 09:00:00",
         "category": "Paul of Tarsus",

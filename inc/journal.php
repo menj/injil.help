@@ -33,6 +33,22 @@ function injil_help_journal_entries() {
 }
 
 /**
+ * The tags of an entry: lowercase, no duplicates, at most 6 (SSOT.md, Journal).
+ *
+ * @return string[]
+ */
+function injil_help_journal_tags( $entry ) {
+	$out = array();
+	foreach ( (array) ( $entry['tags'] ?? array() ) as $tag ) {
+		$tag = trim( mb_strtolower( (string) $tag ) );
+		if ( '' !== $tag && ! in_array( $tag, $out, true ) ) {
+			$out[] = $tag;
+		}
+	}
+	return array_slice( $out, 0, 6 );
+}
+
+/**
  * The status a post gets from its fixed date: "publish" when the date (site time) has passed,
  * "future" when it is still to come. $now is a Unix time, for the tests; default the present.
  */
@@ -153,6 +169,10 @@ function injil_help_journal_seed( $now = null ) {
 			continue;
 		}
 		update_post_meta( $id, INJIL_HELP_POST_META, $entry['slug'] );
+		$tag_names = injil_help_journal_tags( $entry );
+		if ( $tag_names ) {
+			wp_set_post_tags( $id, $tag_names, true ); // appended, so a tag the owner added is kept
+		}
 		injil_help_stamp_page( $id, $content, $entry['title'], $excerpt );
 		++$tally[ $post ? 'updated' : 'created' ];
 		injil_help_log( $entry['title'], $post ? __( 'took the theme\'s new text', 'injil-help' ) : __( 'created', 'injil-help' ) );

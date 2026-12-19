@@ -197,6 +197,9 @@ function wp_insert_post( $data ) {
 	$GLOBALS['ih_writes']++;
 	return $p->ID;
 }
+function wp_set_post_tags( $id, $tags, $append = false ) {
+	$GLOBALS['ih_tags'][ $id ] = array_values( array_unique( array_merge( $append ? ( $GLOBALS['ih_tags'][ $id ] ?? array() ) : array(), (array) $tags ) ) );
+}
 function wp_update_post( $data ) {
 	$p = get_post( $data['ID'] );
 	foreach ( $data as $k => $v ) {
@@ -258,6 +261,15 @@ foreach ( $entries as $e ) {
 		ih_fail( $slug, 'the slug is used twice' );
 	}
 	$slugs[ $slug ] = true;
+	$etags          = (array) ( $e['tags'] ?? array() );
+	if ( ! $etags || count( $etags ) > 6 || count( $etags ) !== count( array_unique( $etags ) ) ) {
+		ih_fail( $slug, 'needs 1 to 6 distinct tags' );
+	}
+	foreach ( $etags as $etag ) {
+		if ( ! preg_match( '/^[a-z][a-z -]*$/', (string) $etag ) ) {
+			ih_fail( $slug, "the tag \"$etag\" must be lowercase words" );
+		}
+	}
 	$tag            = $titles[ 'journal/' . $slug ] ?? $e['title'];
 	if ( mb_strlen( $tag ) > $site_room ) {
 		ih_fail( $slug, "the title tag part is " . mb_strlen( $tag ) . " characters, the room is {$site_room}" );

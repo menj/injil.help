@@ -2,6 +2,12 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.58.3
+
+The Journal posts get tags.
+
+- Added: each of the 12 posts carries 6 or fewer lowercase tags in `posts.json`, set with the post and added to any tags you made yourself. `tests/journal-test.php` fails on an entry with no tags, more than 6, a repeat, or a tag that is not lowercase words.
+
 ## 3.58.2
 
 Full-width pictures keep their shape.
