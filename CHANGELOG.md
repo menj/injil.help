@@ -2,6 +2,12 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.60.1
+
+One question fewer on the commentaries page.
+
+- Removed: the question "Why are there no Shia commentaries?" and its answer, from `index_after` in `inc/data/text.json`.
+
 ## 3.60.0
 
 A chapter list beside each gospel section.

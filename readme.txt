@@ -3,7 +3,7 @@ Tags: blog, one-column, custom-colors, editor-style, full-site-editing, block-pa
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 8.4
-Stable tag: 3.60.0
+Stable tag: 3.60.1
 Template: twentytwentyfive
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -182,6 +182,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * Say so in the site's privacy policy if you switch remote plates on.
 
 == Changelog ==
+= 3.60.1 =
+* The question "Why are there no Shia commentaries?" is removed from the commentaries page.
+
 = 3.60.0 =
 * The sections of The Gospel According to Islam get a side navigation: the sections of the same chapter beside the text, the current one marked, with a link to all 27.
 
@@ -644,6 +647,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * New screenshot.
 
 == Upgrade Notice ==
+
+= 3.60.1 =
+One question comes off the commentaries page. Upload the whole theme, then press "Update all pages from the theme" to remove it from the saved page.
 
 = 3.60.0 =
 A chapter list appears beside each gospel section. It is on by default and can be switched off under Theme Options > Reading. Upload the whole theme.
