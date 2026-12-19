@@ -4,9 +4,9 @@ All notable changes to The Injil theme. The `Changelog` section of `readme.txt` 
 
 ## 3.57.2
 
-Footnote markers that sit together read as a run.
+One footnote number to a statement.
 
-- Fixed: markers side by side, such as 13 and 14, showed as separate numbers. A comma now separates them.
+- Fixed: the narrative carried runs of footnote numbers after one statement (2, 3, 4; 13, 14; 20, 21, 22; 225, 226; 231, 232). Each run is now one note under one number, and the later notes are renumbered, 237 notes becoming 230. Cross-references between notes follow the new numbers.
 
 ## 3.57.1
 

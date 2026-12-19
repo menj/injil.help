@@ -180,7 +180,7 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 
 == Changelog ==
 = 3.57.2 =
-* Footnote markers that sit side by side, such as 13, 14, are now separated by a comma, so they no longer read as separate numbers.
+* One footnote number to a statement: five runs of stacked numbers in the narrative are merged into single notes, and later notes are renumbered.
 
 = 3.57.1 =
 * The read more gate has a Theme colour scheme, now the default: the theme's green pill button on a parchment fade.
@@ -626,7 +626,7 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 == Upgrade Notice ==
 
 = 3.57.2 =
-Adjacent footnote markers are separated by commas. Upload the whole theme.
+Five runs of stacked footnote numbers in the narrative are now single notes, so later notes are renumbered. Upload the whole theme.
 
 = 3.57.1 =
 The Read Full Article button now uses the theme's colours and shape unless you chose another scheme. Upload the whole theme.
