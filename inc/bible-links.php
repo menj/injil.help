@@ -179,7 +179,8 @@ function injil_help_bibleref_text( string $text, int &$count ): string {
 	$name = injil_help_bibleref_name_pattern();
 	$sp   = '(?:\s|&nbsp;|&#160;)';
 	$dash = '(?:-|–|—|&#8211;|&#8212;|&ndash;|&mdash;)';
-	$re   = '/(?<![\p{L}\p{N}])(' . $name . ')' . $sp . '(\d{1,3})(?::(\d{1,3})([a-c](?![A-Za-z]))?(?:' . $sp . '?' . $dash . $sp . '?(?:(\d{1,3}):)?(\d{1,3}))?|(?:' . $sp . '?' . $dash . $sp . '?(\d{1,3}))?)(?![\p{L}\p{N}])/u';
+	// "Protevangelium of James 4" cites a chapter of that text, not the Epistle of James.
+	$re   = '/(?<![\p{L}\p{N}])(?<!Protevangelium of )(?<!Protevangelium of&nbsp;)(' . $name . ')' . $sp . '(\d{1,3})(?::(\d{1,3})([a-c](?![A-Za-z]))?(?:' . $sp . '?' . $dash . $sp . '?(?:(\d{1,3}):)?(\d{1,3}))?|(?:' . $sp . '?' . $dash . $sp . '?(\d{1,3}))?)(?![\p{L}\p{N}])/u';
 
 	$books = injil_help_bibleref_books();
 	$out   = '';

@@ -180,6 +180,7 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 
 == Changelog ==
 = 3.57.2 =
+* "Protevangelium of James 4" is no longer linked to the Epistle of James.
 * One footnote number to a statement: five runs of stacked numbers in the narrative are merged into single notes, and later notes are renumbered.
 
 = 3.57.1 =

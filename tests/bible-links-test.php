@@ -57,6 +57,7 @@ t_is( 'chapter only', t_hrefs( injil_help_bibleref_apply( '<p>Acts 15 records it
 t_is( 'chapter range', t_hrefs( injil_help_bibleref_apply( '<p>Mark 14-16</p>' ) ), array( "Mark 14-16 => {$B}mark/14/" ) );
 t_is( 'numbered', t_hrefs( injil_help_bibleref_apply( '<p>1 Corinthians 15:7 and 1 John 4:2.</p>' ) ), array( "1 Corinthians 15:7 => {$B}1-corinthians/15/#v7", "1 John 4:2 => {$B}1-john/4/#v2" ) );
 t_is( 'roman numeral', t_hrefs( injil_help_bibleref_apply( '<p>II Timothy 3:16</p>' ) ), array( "II Timothy 3:16 => {$B}2-timothy/3/#v16" ) );
+t_is( 'Protevangelium of James is not the Epistle', t_hrefs( injil_help_bibleref_apply( '<p>(Protevangelium of James 4)</p>' ) ), array() );
 t_is( 'abbreviation', t_hrefs( injil_help_bibleref_apply( '<p>Matt. 8:14; Mk 1:30</p>' ) ), array( "Matt. 8:14 => {$B}matthew/8/#v14", "Mk 1:30 => {$B}mark/1/#v30" ) );
 t_is( 'no-break space', t_hrefs( injil_help_bibleref_apply( '<p>John&nbsp;1:1</p>' ) ), array( "John&nbsp;1:1 => {$B}john/1/#v1" ) );
 t_is( 'continuation', t_hrefs( injil_help_bibleref_apply( '<p>(Mark 3:21, 31-35; John 7:5)</p>' ) ), array( "Mark 3:21 => {$B}mark/3/#v21", "31-35 => {$B}mark/3/#v31", "John 7:5 => {$B}john/7/#v5" ) );
