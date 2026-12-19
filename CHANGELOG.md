@@ -2,6 +2,13 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.60.3
+
+A style pass over the site text.
+
+- Changed: wording on the Qur'an, Paul, pillar and Journal pages. Phrases that pointed at unnamed scholars ("some scholars read", "a question scholars argue", "scholars have sorted") now state the claim directly, and the excerpt of "Did Nicaea choose the books?" no longer opens with a denial.
+- Checked, no change needed: contractions, em dashes, the banned vocabulary and the stacked-opening and triad sweeps found nothing in the authored text. The hits for "rich", "journey", "boast" and "Testament" are literal uses (the rich man, a journey, a boast answered, the New Testament).
+
 ## 3.60.2
 
 The base text is credited where credit belongs, and not repeated.
