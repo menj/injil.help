@@ -180,7 +180,7 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 
 == Changelog ==
 = 3.58.2 =
-* A picture set across the full width, such as the manuscript at the head of each section of the Gospel according to Islam, keeps its own shape: it is no longer squeezed into a wide, empty frame.
+* A picture set across the full width, such as the manuscript at the head of each section of the Gospel according to Islam, keeps its own shape at the left, with its caption beside it: it is no longer squeezed into a wide, empty frame.
 
 = 3.58.1 =
 * "Protevangelium of James 4" is no longer linked to the Epistle of James.
