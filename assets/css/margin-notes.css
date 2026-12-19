@@ -1,0 +1,36 @@
+/* Margin notes: the footnote beside the paragraph that cites it, from 1100px. Palette tokens only. */
+.ih-sn-on{
+	--ih-sn-w:17rem;
+	--ih-sn-gap:2rem;
+	position:relative;
+	padding-inline-end:calc(var(--ih-sn-w) + var(--ih-sn-gap));
+}
+.ih-sidenote{
+	position:absolute;
+	inset-inline-end:0;
+	box-sizing:border-box;
+	width:var(--ih-sn-w);
+	padding-inline-start:.9rem;
+	border-inline-start:2px solid var(--wp--preset--color--accent-6,#d8cbb2);
+	font-family:var(--ih-serif,inherit);
+	font-size:var(--wp--preset--font-size--small,.9rem);
+	line-height:1.45;
+	color:var(--wp--preset--color--contrast,#222);
+	text-align:start;
+	hyphens:manual;
+	transition:border-color .15s ease,background-color .15s ease;
+}
+.ih-sidenote a{color:var(--wp--preset--color--accent-1,inherit)}
+.ih-sidenote-n{
+	margin-inline-end:.4em;
+	font-family:var(--ih-sans,inherit);
+	font-weight:600;
+	color:var(--wp--preset--color--accent-2,inherit);
+}
+.ih-sidenote.is-active{
+	border-inline-start-color:var(--wp--preset--color--accent-2,#8a3b2a);
+	background:var(--wp--preset--color--gold-tint,transparent);
+}
+/* The note in the foot list that was just opened by its number keeps its tint. */
+@media (prefers-reduced-motion:reduce){.ih-sidenote{transition:none}}
+@media print{.ih-sidenote{display:none}.ih-sn-on{padding-inline-end:0}}

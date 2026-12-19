@@ -2,6 +2,13 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.59.0
+
+Notes in the margin, and a reading comfort button.
+
+- Added: margin notes (`inc/margin-notes.php`, `assets/js/margin-notes.js`, `assets/css/margin-notes.css`). From 1100px each footnote is copied into the right-hand margin beside the paragraph that cites it, stacked so none overlaps, and the number lights its note on hover or focus. Below 1100px, in print and without JavaScript nothing changes: the list under "Notes" stays the note. The tooltip stands down while a margin note shows. Option `margin_notes`, default 1.
+- Added: a reading comfort button (`inc/reading-controls.php`, `assets/js/reading-controls.js`, `assets/css/reading-controls.css`). A fixed "Aa" button on posts and pages opens a panel with 5 text sizes, 3 line spacings and Reset. The choice is kept in `localStorage` under `ih-rc`, applied from the head before the first paint, and never sent anywhere. Only the body text changes. Option `reading_controls`, default 1.
+
 ## 3.58.3
 
 The Journal posts get tags.

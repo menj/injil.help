@@ -3,7 +3,7 @@ Tags: blog, one-column, custom-colors, editor-style, full-site-editing, block-pa
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 8.4
-Stable tag: 3.58.3
+Stable tag: 3.59.0
 Template: twentytwentyfive
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -72,6 +72,8 @@ Modelled on apostleofdoom.org: a title-page hero; each part of the study as a bl
 * Justified text for the text of pages and posts, hyphenated, with a switch for phones; set under Theme Options > Reading.
 * A page of the 44 Arabic dictionaries the website consults (/resources/dictionaries/), and the [auto_toc] contents list.
 * A reading progress bar on single posts and pages, set under Theme Options > Reading.
+* Margin notes: on a screen 1100 pixels wide or more, each footnote stands in the right margin beside the paragraph that cites it. Phones, print and screen readers keep the list under "Notes". Set under Theme Options > Reading.
+* A reading comfort button ("Aa") on posts and pages: the reader picks a text size and a line spacing for the body text. The choice stays in that reader's browser. Set under Theme Options > Reading.
 * A read more gate for long posts, set under Theme Options > Reading.
 * Unlisted posts and pages: open at their address, missing from every listing, feed, search and sitemap, and marked noindex. Tick Unlist in the editor sidebar or in Quick Edit.
 * Search results at /search/term/, with the base set under Settings > Permalinks.
@@ -179,6 +181,10 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * Say so in the site's privacy policy if you switch remote plates on.
 
 == Changelog ==
+= 3.59.0 =
+* Margin notes on wide screens: each footnote beside the paragraph that cites it, as in a printed commentary.
+* A reading comfort button for text size and line spacing, kept in the reader's own browser.
+
 = 3.58.3 =
 * Journal posts carry tags: up to six lowercase phrases each, set when the post is written from the theme.
 
@@ -634,6 +640,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * New screenshot.
 
 == Upgrade Notice ==
+
+= 3.59.0 =
+Two new reading features, both on by default and both switchable under Theme Options > Reading. Upload the whole theme.
 
 = 3.58.3 =
 The Journal posts gain tags. Upload the whole theme.

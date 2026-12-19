@@ -137,6 +137,8 @@ function injil_help_option_defaults() {
 		'gate_skip_logged_in' => 0,
 		'cite_orcid'       => '',
 		'fn_tooltips'      => 1,
+		'margin_notes'     => 1,
+		'reading_controls' => 1,
 		'dropcap'          => 'arch',
 		'bible_refs'       => 1,
 		'hreflang'         => 1,
@@ -295,6 +297,8 @@ function injil_help_sanitize_options( $in ) {
 	$out['gate_skip_logged_in'] = empty( $in['gate_skip_logged_in'] ) ? 0 : 1;
 	$out['cite_orcid']        = mb_substr( sanitize_text_field( $in['cite_orcid'] ?? '' ), 0, 40 );
 	$out['fn_tooltips']    = empty( $in['fn_tooltips'] ) ? 0 : 1;
+	$out['margin_notes']     = empty( $in['margin_notes'] ) ? 0 : 1;
+	$out['reading_controls'] = empty( $in['reading_controls'] ) ? 0 : 1;
 	if ( isset( $in['dropcap'] ) && in_array( $in['dropcap'], array( 'diamond', 'star' ), true ) ) {
 		$in['dropcap'] = 'arch';
 	}
@@ -900,6 +904,14 @@ function injil_help_render_options() {
 
 				injil_help_ui_card_open( __( 'Footnote tooltips', 'injil-help' ), __( 'Pointing at or tabbing to a note number shows the note beside it. A click or a tap still goes to the note.', 'injil-help' ) );
 				injil_help_ui_toggle( $o, 'fn_tooltips', __( 'Show the note beside its number', 'injil-help' ), __( 'Pointer and keyboard only; on a touch screen the number links to the note as before.', 'injil-help' ) );
+				injil_help_ui_card_close();
+
+				injil_help_ui_card_open( __( 'Margin notes', 'injil-help' ), __( 'On a screen 1100 pixels wide or more, each note stands in the right margin beside the paragraph that cites it. The list under "Notes" stays for phones, print and screen readers.', 'injil-help' ) );
+				injil_help_ui_toggle( $o, 'margin_notes', __( 'Show notes in the margin', 'injil-help' ), __( 'Wide screens only. It replaces the tooltip while it is showing.', 'injil-help' ) );
+				injil_help_ui_card_close();
+
+				injil_help_ui_card_open( __( 'Reading comfort', 'injil-help' ), __( 'A small "Aa" button on posts and pages lets a reader choose text size and line spacing. The choice stays in that reader\'s browser; nothing is sent to the site.', 'injil-help' ) );
+				injil_help_ui_toggle( $o, 'reading_controls', __( 'Show the text size control', 'injil-help' ), __( 'Applies to the body text only; the header and footer keep their size.', 'injil-help' ) );
 				injil_help_ui_card_close();
 
 				injil_help_ui_card_open( __( 'Read more gate', 'injil-help' ), __( 'A long post shows its opening, fades the rest and offers a button that opens the full article. Every reader and every crawler receives the whole text in the HTML; only the screen changes. The full article shows without JavaScript and when printing.', 'injil-help' ) );

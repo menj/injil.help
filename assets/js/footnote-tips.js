@@ -36,6 +36,8 @@
 
 	function show( ref ) {
 		clearTimeout( timer );
+		// While the margin shows the note beside its paragraph, the tooltip would say it twice.
+		if ( document.documentElement.classList.contains( 'ih-sn-active' ) ) { return; }
 		var html = noteText( ref );
 		if ( null === html ) { return; }
 		tip.innerHTML = html;
