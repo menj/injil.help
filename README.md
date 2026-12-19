@@ -331,6 +331,8 @@ Since 3.21.0 the theme does the work of four plugins. Each of the last three tur
 
 `php tests/toc-test.php` checks the contents list: the shortcode marker, ids that are kept and never repeated, nesting that stays balanced when levels jump or fall, the automatic list, and a marker that never reaches an excerpt.
 
+`php tests/footnote-rule-test.php` checks the footnote rule: no data file carries two footnote markers side by side.
+
 `php tests/plugin-features-test.php` checks the unlisted filtering and the search addresses.
 
 `php tests/schema-render-test.php` checks the structured data against malformed blocks: it reproduces core's fatal error with a block that has more `null` placeholders than inner blocks, then checks that `injil_help_schema_render()` and `injil_help_expand_patterns()` keep every inner block, the front-page template with a pattern missing, the term links and the 503 guard in `functions.php`. `php tests/hardening-test.php` checks the account-name guards, the fall-back of former addresses, the privacy page, the clean-up of development files and the `.htaccess`.
