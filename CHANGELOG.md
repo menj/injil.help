@@ -2,6 +2,12 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.58.2
+
+Full-width pictures keep their shape.
+
+- Fixed: a picture with no paragraph after it (the manuscript at the head of each section of the Gospel according to Islam, among others) was stretched to the full width at a fixed 320px height, so a tall image shrank into the middle of a wide, empty frame. It now keeps its own proportions, up to 420px high, centred, with its caption centred beneath (`style.css`).
+
 ## 3.58.1
 
 One footnote number to a statement.
