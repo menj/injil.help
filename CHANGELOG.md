@@ -2,6 +2,19 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.60.2
+
+The base text is credited where credit belongs, and not repeated.
+
+- Changed: the author of the base text is no longer named in the running text of the gospel contents page, the site page, the bonus page, the Qur'an page, the corrections log, three notes of the narrative, `readme.txt` and the theme description. He stays on the credits page, the composition page, the bibliography and the schema author.
+- Fixed: the note counts on the gospel pages now say 230, as the narrative has had since 3.58.1.
+
+## 3.60.1
+
+One question fewer on the commentaries page.
+
+- Removed: the question "Why are there no Shia commentaries?" and its answer, from `index_after` in `inc/data/text.json`.
+
 ## 3.60.0
 
 A chapter list beside each gospel section.
