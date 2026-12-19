@@ -180,6 +180,8 @@ function injil_help_markup_to_blocks( $lines ) {
 			$out .= '<!-- wp:paragraph {"className":"is-style-label-' . $m[1] . "\"} -->\n<p class=\"is-style-label-" . $m[1] . '">' . esc_html( $labels[ $m[1] ] ) . "</p>\n<!-- /wp:paragraph -->\n";
 		} elseif ( '[page-list]' === $line ) {
 			$out .= "<!-- wp:page-list /-->\n";
+		} elseif ( '[synoptic]' === $line ) {
+			$out .= "<!-- wp:shortcode -->\n[synoptic_parallels]\n<!-- /wp:shortcode -->\n";
 		} elseif ( '[toc]' === $line ) {
 			$out .= "<!-- wp:shortcode -->\n[auto_toc]\n<!-- /wp:shortcode -->\n";
 		} else {
