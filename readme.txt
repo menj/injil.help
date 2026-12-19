@@ -3,7 +3,7 @@ Tags: blog, one-column, custom-colors, editor-style, full-site-editing, block-pa
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 8.4
-Stable tag: 3.60.1
+Stable tag: 3.60.2
 Template: twentytwentyfive
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -11,7 +11,7 @@ License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Custom child theme of Twenty Twenty-Five built for one site: The Rightly-Guided Injīl at injil.help. It carries that site's pages, content, fonts and licences, and is not intended for use on any other site.
 
 == Description ==
-The Injil is the block theme of The Rightly-Guided Injīl. It answers the Islamic Dilemma with the Qur'an as the measure (5:48) and sets The Gospel According to Islam, after Ahmad Shafaat's text of 1985, like a printed Bible.
+The Injil is the block theme of The Rightly-Guided Injīl. It answers the Islamic Dilemma with the Qur'an as the measure (5:48) and sets The Gospel According to Islam like a printed Bible.
 
 It writes the site's 188 pages and the Journal on activation, prints one JSON-LD graph per page, and carries its own fonts, ornament layer, share row, contextual links and hardening. The theme's own settings live under Appearance > Theme Options; the site title is set under Settings > General and the page text in the editor.
 
@@ -182,6 +182,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * Say so in the site's privacy policy if you switch remote plates on.
 
 == Changelog ==
+= 3.60.2 =
+* The author of the base text is named on the credits page, the composition page and the bibliography only, no longer in the running text of other pages.
+
 = 3.60.1 =
 * The question "Why are there no Shia commentaries?" is removed from the commentaries page.
 
@@ -647,6 +650,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * New screenshot.
 
 == Upgrade Notice ==
+
+= 3.60.2 =
+Wording change on several pages. Upload the whole theme, then press "Update all pages from the theme" to apply it to saved pages.
 
 = 3.60.1 =
 One question comes off the commentaries page. Upload the whole theme, then press "Update all pages from the theme" to remove it from the saved page.
