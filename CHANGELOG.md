@@ -2,6 +2,12 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.64.2
+
+Chapter art kept clear of the text.
+
+- Changed: the band is about a third lower (3.25 to 5 rem), its ends fade out and a double rule frames it, so it reads as a manuscript border. It sits in its own row above the text, never behind or over it, and takes no clicks.
+
 ## 3.64.1
 
 The chapter art picture is part of the theme.
