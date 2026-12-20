@@ -226,7 +226,7 @@ function injil_help_gospel_islam_pages() {
 		}
 		// The Introduction is set like the sections: running head and the text in the Bible columns.
 		$body   = array_merge(
-			array( '[p.ih-running-head] ' . sprintf( injil_help_text( 'gospel', 'running_head' ), $data['front'][ $k ]['title'] ), '[bible]' ),
+			array( '[basmala]', '[p.ih-running-head] ' . sprintf( injil_help_text( 'gospel', 'running_head' ), $data['front'][ $k ]['title'] ), '[bible]' ),
 			$data['front'][ $k ]['paras'],
 			array( '[/bible]' )
 		);

@@ -2,6 +2,13 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.63.0
+
+The Basmala.
+
+- Added: the Basmala in Naskh calligraphy above the running head of the Introduction to The Gospel According to Islam. The page markup has a new token `[basmala]`; `assets/images/basmala.svg` is used unchanged as a CSS mask in `style.css` (`.ih-basmala`), so it takes the text colour. The aria label is `markup.basmala` in `inc/data/text.json`.
+- Credit: the file is by baba66, German Wikipedia, 22 Mar 2006, under cc-by-sa 2.0 de and the GFDL. It is a separate asset and is credited on the credits page.
+
 ## 3.62.1
 
 Quotations on the classical scholars page.
