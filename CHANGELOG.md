@@ -2,6 +2,13 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.64.1
+
+The chapter art picture is part of the theme.
+
+- Added: `assets/images/tilework.webp` (1600 px, WebP) ships with the theme, so the band shows at once.
+- Added: the option `chapter_deco` (on or off, default on). `chapter_deco_image` now sets another picture and is optional.
+
 ## 3.64.0
 
 Chapter art.

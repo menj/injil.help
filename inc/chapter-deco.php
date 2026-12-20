@@ -3,9 +3,8 @@
  * Chapter art (3.64.0): a decorative band of tilework above the Introduction and the 27 sections of
  * The Gospel According to Islam.
  *
- * The picture is not in the theme. The owner uploads it to the Media Library and pastes its address
- * in Theme Options > Reading, because a stock licence does not allow the file to be passed on, and
- * the theme is a public repository. With no address the band is not shown. The band is added when
+ * The picture is assets/images/tilework.webp (owner decision, 20 December 2026: it must be part of
+ * the theme). Theme Options > Reading can switch the band off or point it at another picture. The band is added when
  * the page is shown, so the pages in the database do not change. It is decorative: hidden from
  * screen readers and never the only carrier of meaning. Each section shows a different part of the
  * picture.
@@ -35,12 +34,18 @@ function injil_help_chapter_deco_slot(): int {
 	return $n > 0 ? $n : -1;
 }
 
-/** The band for a slot, or '' when no picture is set. */
-function injil_help_chapter_deco_html( int $slot ): string {
+/** The picture: the address set in Theme Options, else the one in the theme. */
+function injil_help_chapter_deco_url(): string {
 	$url = (string) injil_help_get_option( 'chapter_deco_image' );
-	if ( '' === $url || $slot < 0 ) {
+	return '' !== $url ? $url : get_stylesheet_directory_uri() . '/assets/images/tilework.webp';
+}
+
+/** The band for a slot, or '' when the band is switched off. */
+function injil_help_chapter_deco_html( int $slot ): string {
+	if ( $slot < 0 || ! injil_help_get_option( 'chapter_deco' ) ) {
 		return '';
 	}
+	$url = injil_help_chapter_deco_url();
 	$x = ( $slot * 37 ) % 101;
 	$y = ( $slot * 53 ) % 101;
 	return '<div class="ih-chapter-deco" aria-hidden="true" style="background-image:url(' . esc_url( $url ) . ');background-position:' . (int) $x . '% ' . (int) $y . '%"></div>';
@@ -60,7 +65,7 @@ add_filter(
 add_action(
 	'wp_enqueue_scripts',
 	static function (): void {
-		if ( '' !== (string) injil_help_get_option( 'chapter_deco_image' ) && injil_help_chapter_deco_slot() >= 0 ) {
+		if ( injil_help_get_option( 'chapter_deco' ) && injil_help_chapter_deco_slot() >= 0 ) {
 			wp_enqueue_style( 'injil-help-chapter-deco', get_stylesheet_directory_uri() . '/assets/css/chapter-deco.css', array( 'injil-help' ), INJIL_HELP_VERSION );
 		}
 	}
