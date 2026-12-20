@@ -3,7 +3,7 @@ Tags: blog, one-column, custom-colors, editor-style, full-site-editing, block-pa
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 8.4
-Stable tag: 3.64.1
+Stable tag: 3.64.2
 Template: twentytwentyfive
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -182,6 +182,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * Say so in the site's privacy policy if you switch remote plates on.
 
 == Changelog ==
+= 3.64.2 =
+* The chapter art band is slimmer, with faded ends and a double rule like an illuminated page border. It stays in its own row above the text, takes no clicks and cannot be selected.
+
 = 3.64.1 =
 * The chapter art picture is part of the theme and shows at once. Theme Options > Reading > Chapter art switches it off or sets another picture.
 
@@ -686,6 +689,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * New screenshot.
 
 == Upgrade Notice ==
+
+= 3.64.2 =
+A slimmer chapter art band. Upload the whole theme. No page update is needed.
 
 = 3.64.1 =
 The chapter art picture now ships with the theme. Upload the whole theme. No page update is needed.
