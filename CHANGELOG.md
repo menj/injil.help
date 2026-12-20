@@ -2,6 +2,12 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.62.1
+
+Quotations on the classical scholars page.
+
+- Added: a short quotation from this website's own English translation under twelve arguments on `/resources/classical-scholars/`, each followed by the work, volume and page. Every quotation was checked as an exact passage of the translation in the research workbook.
+
 ## 3.62.0
 
 Classical Muslim scholars on the Gospels.
