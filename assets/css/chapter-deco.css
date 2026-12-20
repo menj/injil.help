@@ -1,0 +1,15 @@
+/* Chapter art: a tilework band above the Introduction and each section (3.64.0). */
+.ih-chapter-deco {
+	height: clamp(5rem, 14vw, 8.5rem);
+	margin: 0 0 var(--wp--preset--spacing--40, 1.5rem);
+	background-size: 260% auto;
+	background-repeat: no-repeat;
+	border: 1px solid var(--wp--preset--color--accent-6, currentColor);
+	border-radius: 6px;
+}
+@media (min-width: 700px) {
+	.ih-chapter-deco { background-size: 160% auto; }
+}
+@media print {
+	.ih-chapter-deco { display: none; }
+}
