@@ -2,6 +2,13 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.62.0
+
+Classical Muslim scholars on the Gospels.
+
+- Added: the page `/resources/classical-scholars/`. It takes the arguments about the Gospels and ʿĪsā that four or more of nine classical Muslim scholars made (ʿAbd al-Jabbār to Turmeda), in this website's own words, with the Gospel passage, the volume and page of each edition and a list of the editions. Short title "Classical scholars: the Gospels" in `inc/data/seo-titles.json`. The Resources section page points to it.
+- Not used: translations in the research workbook (their terms are not known), withdrawn records, and the one passage the workbook marks as unrecovered.
+
 ## 3.61.0
 
 The Sitemap, dates and the corrections log.
