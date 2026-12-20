@@ -3,7 +3,7 @@ Tags: blog, one-column, custom-colors, editor-style, full-site-editing, block-pa
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 8.4
-Stable tag: 3.64.0
+Stable tag: 3.64.1
 Template: twentytwentyfive
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -182,8 +182,11 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * Say so in the site's privacy policy if you switch remote plates on.
 
 == Changelog ==
+= 3.64.1 =
+* The chapter art picture is part of the theme and shows at once. Theme Options > Reading > Chapter art switches it off or sets another picture.
+
 = 3.64.0 =
-* Chapter art: an optional band of tilework above the Introduction and the 27 sections of The Gospel According to Islam, each showing a different part of one picture. The WebP picture is part of the theme; Theme Options > Reading can switch it off or use another.
+* Chapter art: an optional band of tilework above the Introduction and the 27 sections of The Gospel According to Islam, each showing a different part of one picture. The picture is set by address in Theme Options > Reading and is not part of the theme.
 
 = 3.63.0 =
 * The Basmala in Naskh calligraphy opens the Introduction to The Gospel According to Islam. The file is by baba66 and is credited on the credits page.
@@ -684,8 +687,11 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 
 == Upgrade Notice ==
 
+= 3.64.1 =
+The chapter art picture now ships with the theme. Upload the whole theme. No page update is needed.
+
 = 3.64.0 =
-Chapter art above the Introduction and the sections. Upload the whole theme. No page update is needed.
+Optional chapter art. Upload the whole theme, upload your picture to the Media Library and paste its address under Theme Options > Reading > Chapter art. No page update is needed.
 
 = 3.63.0 =
 The Basmala above the Introduction. Upload the whole theme, then press "Update all pages from the theme" to apply it to the saved page.
