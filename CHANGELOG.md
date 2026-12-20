@@ -7,8 +7,7 @@ All notable changes to The Injil theme. The `Changelog` section of `readme.txt` 
 Chapter art.
 
 - Added: an optional decorative band of tilework above the Introduction and the 27 sections of The Gospel According to Islam (`inc/chapter-deco.php`, `assets/css/chapter-deco.css`). Each page shows a different part of one picture. The band is hidden from screen readers and from print.
-- Added: the option `chapter_deco_image` (Theme Options > Reading > Chapter art), the address of a picture in the Media Library. With no address nothing shows.
-- Not in the theme: the picture is a stock photograph whose licence does not allow passing the file on, and the theme is a public repository, so the file stays out of it.
+- Added: the picture, `assets/images/tilework.webp` (1600 px, WebP), is part of the theme. Options `chapter_deco` (on or off, default on) and `chapter_deco_image` (another picture by address), under Theme Options > Reading > Chapter art.
 
 ## 3.63.0
 

@@ -183,7 +183,7 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 
 == Changelog ==
 = 3.64.0 =
-* Chapter art: an optional band of tilework above the Introduction and the 27 sections of The Gospel According to Islam, each showing a different part of one picture. The picture is set by address in Theme Options > Reading and is not part of the theme.
+* Chapter art: an optional band of tilework above the Introduction and the 27 sections of The Gospel According to Islam, each showing a different part of one picture. The WebP picture is part of the theme; Theme Options > Reading can switch it off or use another.
 
 = 3.63.0 =
 * The Basmala in Naskh calligraphy opens the Introduction to The Gospel According to Islam. The file is by baba66 and is credited on the credits page.
@@ -685,7 +685,7 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 == Upgrade Notice ==
 
 = 3.64.0 =
-Optional chapter art. Upload the whole theme, upload your picture to the Media Library and paste its address under Theme Options > Reading > Chapter art. No page update is needed.
+Chapter art above the Introduction and the sections. Upload the whole theme. No page update is needed.
 
 = 3.63.0 =
 The Basmala above the Introduction. Upload the whole theme, then press "Update all pages from the theme" to apply it to the saved page.
