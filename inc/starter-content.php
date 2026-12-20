@@ -19,7 +19,7 @@ require_once get_stylesheet_directory() . '/inc/starter-content-pages.php';
  * "## " heading, "### " sub-heading, "- " list item, "> " quote, "[fig] file | alt | caption" an image from assets/images/journal/, "@consensus|@minority|@islamic"
  * claim label, "[toc]" the contents list, anything else a paragraph. Blank lines are ignored. Inline
  * "{{fn:text}}" becomes a numbered footnote; the notes are listed at the end, or at a "[notes]"
- * token as a reference apparatus. "[v]" opens a numbered verse and "[qS:A]" marks a Qur'anic
+ * token as a reference apparatus. "[basmala]" the Basmala in calligraphy, "[v]" opens a numbered verse and "[qS:A]" marks a Qur'anic
  * verse; "[bible]" ... "[/bible]" wraps a gospel section for the Bible layout; "[p.classes] text"
  * is a paragraph with those classes.
  * A list item may start with [agree], [beyond], [unclear], [conflict] or
@@ -149,6 +149,11 @@ function injil_help_markup_to_blocks( $lines ) {
 		}
 		if ( '[/bible]' === $line ) {
 			$out .= "</div>\n<!-- /wp:group -->\n";
+			continue;
+		}
+		// "[basmala]" is the Basmala in calligraphy (assets/images/basmala.svg), drawn in the page colour through a mask.
+		if ( '[basmala]' === $line ) {
+			$out .= "<!-- wp:paragraph {\"className\":\"ih-basmala\"} -->\n<p class=\"ih-basmala\" role=\"img\" aria-label=\"" . esc_attr( injil_help_text( 'markup', 'basmala' ) ) . "\"></p>\n<!-- /wp:paragraph -->\n";
 			continue;
 		}
 		// "[notes]" prints the notes collected so far as a reference apparatus at this point.

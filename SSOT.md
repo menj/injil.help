@@ -132,6 +132,8 @@ Constants read from `wp-config.php`: `INJIL_HELP_SECURITY_LOCK`, `INJIL_HELP_ALL
 
 ## Built-in plugin features (3.21.0)
 
+- Chapter art (3.64.0): the picture is a stock photograph of tilework chosen by the owner. Its licence does not allow passing the file on, so it is never committed; the owner sets its Media Library address in Theme Options > Reading > Chapter art. No credit is required.
+- The Basmala (3.63.0): `assets/images/basmala.svg` by baba66, German Wikipedia, 22 Mar 2006, cc-by-sa 2.0 de and GFDL. Keep the file unchanged and keep the credit on the credits page; an edited copy would carry the same licences. It opens the Introduction to The Gospel According to Islam (owner decision, 20 December 2026: "you choose").
 - Profile links (41 networks since 3.52.3, the Minimalist Social Icons Pack): `inc/social.php`, inline SVG from `assets/icons/social/`, footer row after `.ih-legal`, shortcode `[injil_help_social]`, pattern `profile-links`.
 - Image lightbox: `assets/js/lightbox.js`, `assets/css/lightbox.css`; loaded on every front-end page; opens `.ih-plate`, `.wp-block-image` and featured-image links in a `<dialog>`, the source link stays in the caption.
 - Reading progress bar: `inc/progress.php`, `assets/css/progress.css`, `assets/js/progress.js`; singular views of `progress_types`, never the front page; `aria-hidden`, decorative.

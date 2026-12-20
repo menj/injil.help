@@ -139,6 +139,7 @@ function injil_help_option_defaults() {
 		'fn_tooltips'      => 1,
 		'margin_notes'     => 1,
 		'section_nav'      => 1,
+		'chapter_deco_image' => '',
 		'reading_controls' => 1,
 		'dropcap'          => 'arch',
 		'bible_refs'       => 1,
@@ -299,6 +300,7 @@ function injil_help_sanitize_options( $in ) {
 	$out['cite_orcid']        = mb_substr( sanitize_text_field( $in['cite_orcid'] ?? '' ), 0, 40 );
 	$out['fn_tooltips']    = empty( $in['fn_tooltips'] ) ? 0 : 1;
 	$out['margin_notes']     = empty( $in['margin_notes'] ) ? 0 : 1;
+	$out['chapter_deco_image'] = esc_url_raw( (string) ( $in['chapter_deco_image'] ?? '' ) );
 	$out['section_nav']      = empty( $in['section_nav'] ) ? 0 : 1;
 	$out['reading_controls'] = empty( $in['reading_controls'] ) ? 0 : 1;
 	if ( isset( $in['dropcap'] ) && in_array( $in['dropcap'], array( 'diamond', 'star' ), true ) ) {
@@ -914,6 +916,10 @@ function injil_help_render_options() {
 
 				injil_help_ui_card_open( __( 'Section navigation', 'injil-help' ), __( 'On the 27 sections of The Gospel According to Islam, a list of the sections in the same chapter stands beside the text, with the current one marked.', 'injil-help' ) );
 				injil_help_ui_toggle( $o, 'section_nav', __( 'Show the chapter list beside the text', 'injil-help' ), __( 'From 1000 pixels wide it is a sticky column on the left; below that it sits above the text.', 'injil-help' ) );
+				injil_help_ui_card_close();
+
+				injil_help_ui_card_open( __( 'Chapter art', 'injil-help' ), __( 'A band of tilework above the Introduction and the 27 sections of The Gospel According to Islam. Each section shows a different part of the picture. Upload the picture to the Media Library and paste its address here; with no address, no band shows.', 'injil-help' ) );
+				injil_help_ui_input( $o, 'chapter_deco_image', __( 'Picture address', 'injil-help' ), 'url', __( 'A wide picture, about 1600 pixels across. WebP, AVIF and JPEG work everywhere.', 'injil-help' ), array( 'placeholder' => 'https://' ) );
 				injil_help_ui_card_close();
 
 				injil_help_ui_card_open( __( 'Reading comfort', 'injil-help' ), __( 'A small "Aa" button on posts and pages lets a reader choose text size and line spacing. The choice stays in that reader\'s browser; nothing is sent to the site.', 'injil-help' ) );

@@ -107,6 +107,7 @@
             "- All other text, including the section titles, the colour-coded Gospel of Thomas sections and their notes, the answers and the replies: this website.",
             "## Images",
             "Manuscript images load from Wikimedia Commons. Five photographs load from Pexels under the Pexels License, and twelve of scrolls, tablets, papyri and manuscripts come from Pixabay under the Pixabay Content License. Each image carries its credit, the photographer's name for a photograph, and a link to its source page in its caption.",
+            "The Basmala above the Introduction is by baba66, made for the German Wikipedia on 22 Mar 2006, and is licensed under cc-by-sa 2.0 de and the GNU Free Documentation Licence, as stated in the file. The file is kept unchanged as <code>assets/images/basmala.svg</code>, separate from the theme’s GPL code, and stays under its own licence.",
             "## Design",
             "Built on the Twenty Twenty-Five theme. Typefaces keep their own licences; see the licence files in the theme’s font folder.",
             "The Qur’anic Arabic is set in KFGQPC HAFS Uthmanic Script, King Fahd Glorious Quran Printing Complex (fonts.qurancomplex.gov.sa), served as a WOFF2 conversion of the original file.",
