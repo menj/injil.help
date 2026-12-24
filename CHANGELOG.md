@@ -2,6 +2,10 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.65.3
+
+- Fixed: the privacy policy said the website has no analytics or advertising. It now names Google Analytics and Google AdSense, which the site loads through the Site Kit plugin, with their cookies and the ways to refuse them. It also covers Google's consent tool, the log of failed log-ins and the saved reading settings.
+
 ## 3.65.2
 
 - Changed: links to apostleofdoom.org name the article alone, in the running text and on five front-page cards, whose label now reads "The case in full". The links are the same.
