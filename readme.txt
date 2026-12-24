@@ -3,7 +3,7 @@ Tags: blog, one-column, custom-colors, editor-style, full-site-editing, block-pa
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 8.4
-Stable tag: 3.64.2
+Stable tag: 3.65.0
 Template: twentytwentyfive
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -182,6 +182,11 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * Say so in the site's privacy policy if you switch remote plates on.
 
 == Changelog ==
+= 3.65.0 =
+* Pages load 1.3 to 2.7 MB of fonts in place of 4.6 to 5.7 MB: the open-licensed fonts are WOFF2, and two large biblical fonts load only where their script is used.
+* Every page has a full description for search results, the four Journal categories have one too, and three vague titles name their subject.
+* Tag archives are kept out of search results and the sitemap.
+
 = 3.64.2 =
 * The chapter art band is slimmer, with faded ends and a double rule like an illuminated page border. It stays in its own row above the text, takes no clicks and cannot be selected.
 
@@ -690,6 +695,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 
 == Upgrade Notice ==
 
+= 3.65.0 =
+Lighter fonts and better search descriptions. Replace the whole theme folder, then open any admin screen once so the page descriptions update.
+
 = 3.64.2 =
 A slimmer chapter art band. Upload the whole theme. No page update is needed.
 
@@ -901,6 +909,7 @@ Fonts (assets/fonts), each under its own licence:
 * EB Garamond (Georg Duffner, Octavio Pardo), Amiri (Khaled Hosny) and UnifrakturCook (j. 'mach' wust, Peter Wiegel): SIL Open Font License 1.1, licence files OFL-EBGaramond.txt, OFL-Amiri.txt and OFL-UnifrakturCook.txt beside them. UnifrakturCook is served unmodified.
 * Noto Naskh Arabic and Noto Sans Cuneiform (The Noto Project Authors, https://github.com/notofonts): SIL Open Font License 1.1, stated in the font files.
 * Evangelion CPA (The Evangelion CPA Project Authors, https://github.com/typiconman/Evangelion-CPA): SIL Open Font License 1.1.
+* EB Garamond, Amiri, Noto Naskh Arabic, Noto Sans Cuneiform and Evangelion CPA are served as WOFF2 conversions of the original files, with no glyph removed.
 * Special Elite (Astigmatic): Apache License 2.0, stated in the font file.
 * KFGQPC HAFS Uthmanic Script (King Fahd Glorious Qur'an Printing Complex): free use and distribution, no modification; KFGQPC-Hafs-Uthmanic-LICENSE.txt beside it. Served as a WOFF2 conversion by the owner's decision of 26 October 2026.
 * SBL Greek, SBL Hebrew and SBL BibLit (John Hudson, Tiro Typeworks, for the Society of Biblical Literature): the SBL font EULA, free for non-commercial use.

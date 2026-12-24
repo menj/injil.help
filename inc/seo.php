@@ -151,6 +151,18 @@ function injil_help_trim_description( $text, $max = 160 ) {
 	return rtrim( $cut, ' ,;:' ) . '…';
 }
 
+/**
+ * The theme's description of the category being shown, from `categories` in inc/data/text.json,
+ * for a Journal category the owner has not described; '' for any other term.
+ */
+function injil_help_category_description() {
+	$term = is_category() ? get_queried_object() : null;
+	if ( ! $term instanceof WP_Term || ! function_exists( 'injil_help_text' ) ) {
+		return '';
+	}
+	return (string) injil_help_text( 'categories', $term->slug );
+}
+
 function injil_help_meta_description() {
 	$d = injil_help_seo_defaults();
 	if ( is_front_page() ) {
@@ -164,22 +176,55 @@ function injil_help_meta_description() {
 		return injil_help_trim_description( wp_strip_all_tags( strip_shortcodes( $post->post_content ) ) );
 	}
 	if ( is_category() || is_tag() ) {
-		return injil_help_trim_description( wp_strip_all_tags( term_description() ) );
+		$own = trim( wp_strip_all_tags( (string) term_description() ) );
+		return injil_help_trim_description( '' !== $own ? $own : injil_help_category_description() );
 	}
 	return injil_help_trim_description( get_bloginfo( 'description' ) );
 }
 
-/** Search result pages and the 404 page are not indexed; the guide asks that crawling be kept off them. Links on the 404 page are still followed. */
+/**
+ * Search result pages, the 404 page and tag archives are not indexed: a tag archive lists the same few
+ * Journal entries as its category. Links on the 404 page and the tag archives are still followed.
+ */
 add_filter(
 	'wp_robots',
 	function ( $robots ) {
-		if ( is_search() || is_404() ) {
+		if ( is_search() || is_404() || is_tag() ) {
 			$robots['noindex'] = true;
 		}
-		if ( is_404() ) {
+		if ( is_404() || is_tag() ) {
 			$robots['follow'] = true;
 		}
 		return $robots;
+	}
+);
+
+// Rank Math prints its own robots tag and sitemap, so tag archives are kept out of both there too.
+add_filter(
+	'rank_math/frontend/robots',
+	function ( $robots ) {
+		if ( is_tag() ) {
+			$robots['index']  = 'noindex';
+			$robots['follow'] = 'follow';
+		}
+		return $robots;
+	}
+);
+add_filter(
+	'rank_math/sitemap/exclude_taxonomy',
+	function ( $exclude, $taxonomy ) {
+		return 'post_tag' === $taxonomy ? true : $exclude;
+	},
+	10,
+	2
+);
+
+/** Core's sitemap lists no address that is kept out of the index. */
+add_filter(
+	'wp_sitemaps_taxonomies',
+	function ( $taxonomies ) {
+		unset( $taxonomies['post_tag'] );
+		return $taxonomies;
 	}
 );
 

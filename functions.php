@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'INJIL_HELP_VERSION', '3.64.2' );
+define( 'INJIL_HELP_VERSION', '3.65.0' );
 
 // PHP 8.4 or later (3.52.0). WordPress already refuses to install or switch to the theme on an older PHP
 // through the "Requires PHP" header; this covers a theme copied in by hand. The site keeps its parent theme.
@@ -145,7 +145,7 @@ add_action(
 add_action(
 	'wp_head',
 	function () {
-		$faces = array( 'EBGaramond-Variable.ttf', 'EvangelionCPA-Regular.ttf' );
+		$faces = array( 'EBGaramond-Variable.woff2', 'EvangelionCPA-Regular.woff2' );
 		// The Bible sections set the chapter numeral in Kagnue; its late swap moved the text beside it.
 		if ( is_singular() && false !== strpos( (string) get_post_field( 'post_content', get_queried_object_id() ), 'ih-bible' ) ) {
 			$faces[] = 'Kagnue-Regular.ttf';
@@ -153,8 +153,9 @@ add_action(
 		foreach ( $faces as $file ) {
 			if ( is_readable( get_stylesheet_directory() . '/assets/fonts/' . $file ) ) {
 				printf(
-					'<link rel="preload" href="%s" as="font" type="font/ttf" crossorigin>' . "\n",
-					esc_url( get_stylesheet_directory_uri() . '/assets/fonts/' . $file )
+					'<link rel="preload" href="%s" as="font" type="font/%s" crossorigin>' . "\n",
+					esc_url( get_stylesheet_directory_uri() . '/assets/fonts/' . $file ),
+					esc_attr( pathinfo( $file, PATHINFO_EXTENSION ) )
 				);
 			}
 		}

@@ -16,6 +16,7 @@ Fonts (assets/fonts), each under its own licence:
 * EB Garamond (Georg Duffner, Octavio Pardo) and Amiri (Khaled Hosny): SIL Open Font License 1.1, licence files OFL-EBGaramond.txt and OFL-Amiri.txt beside them.
 * Noto Naskh Arabic and Noto Sans Cuneiform (The Noto Project Authors, https://github.com/notofonts): SIL Open Font License 1.1, stated in the font files.
 * Evangelion CPA (The Evangelion CPA Project Authors, https://github.com/typiconman/Evangelion-CPA): SIL Open Font License 1.1.
+* EB Garamond, Amiri, Noto Naskh Arabic, Noto Sans Cuneiform and Evangelion CPA are served as WOFF2 conversions of the original files, with no glyph removed.
 * Special Elite (Astigmatic): Apache License 2.0, stated in the font file.
 * KFGQPC HAFS Uthmanic Script (King Fahd Glorious Qur'an Printing Complex): free use and distribution, no modification; KFGQPC-Hafs-Uthmanic-LICENSE.txt beside it. Served as a WOFF2 conversion by the owner's decision of 26 October 2026.
 * SBL Greek, SBL Hebrew and SBL BibLit (John Hudson, Tiro Typeworks, for the Society of Biblical Literature): the SBL font EULA, free for non-commercial use.

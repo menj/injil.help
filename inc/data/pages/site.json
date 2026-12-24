@@ -5,7 +5,7 @@
             "about-the-author"
         ],
         "title": "About",
-        "excerpt": "What injil.help is and how it is written.",
+        "excerpt": "injil.help studies the Injīl, the four gospels and Jesus in the Qur’an from the Islamic side. What it covers, how it is written and how claims are labelled.",
         "body": [
             "injil.help is written from the Islamic side of the question of the Injīl: what the Qur’an means by the Gospel it affirms, what the four gospels are, and how they stand to each other. It carries The Gospel According to Islam, the four gospels and Thomas examined one by one, the Qur’an’s passages on ʿĪsā ibn Maryam with the classical commentaries, and a full answer to the Islamic Dilemma.",
             "## How the website is written",
@@ -30,7 +30,7 @@
     {
         "path": "terms-of-use",
         "title": "Terms of use",
-        "excerpt": "Terms for using injil.help.",
+        "excerpt": "The terms for using injil.help: what you may quote, how to credit it, and what needs permission first.",
         "body": [
             "These terms govern the use of injil.help. They are short because the website is simple: it offers text for study and asks only for fair dealing in return.",
             "## The text",
@@ -73,7 +73,7 @@
     {
         "path": "contact",
         "title": "Contact",
-        "excerpt": "How to reach the author.",
+        "excerpt": "How to reach injil.help: report an error with its source, propose a work or a reading, or ask to reuse a text.",
         "body": [
             "The website can be reached through <a href=\"https://menj.bio\">menj.bio</a>. There is no comment form on this website, by design; correspondence is answered directly.",
             "## Reporting an error",
@@ -91,7 +91,7 @@
     {
         "path": "credits",
         "title": "Credits",
-        "excerpt": "Sources and credits for the texts, images and design of injil.help.",
+        "excerpt": "The sources and credits for the texts, translations, images, fonts and design of injil.help, with the licence of each where one applies.",
         "body": [
             "## Texts",
             "- <strong>The Gospel According to Islam</strong>, sections 1 to 27 and the Introduction: Dr. Ahmad Shafaat, <em>The Gospel According to Islam</em> (New York: Vantage Press, 1985). Spelling and scanning errors were corrected. The text and notes follow the arrangement of <em>The Narrative of Jesus, Son of Mary</em>, in which the Qur’anic passages are set among the sections and the notes are numbered through the whole.",
@@ -119,7 +119,7 @@
     {
         "path": "sitemap",
         "title": "Sitemap",
-        "excerpt": "Every page on injil.help.",
+        "excerpt": "Every page on injil.help in one list, by part: the Islamic Dilemma, the gospels, Paul of Tarsus, Jesus in the Qur’an, the commentaries and the Journal.",
         "body": [
             "[page-list]"
         ]

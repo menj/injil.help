@@ -65,13 +65,13 @@ The theme was already close: no page scrolled sideways at any of the nine widths
 | Gallery captions scroll inside the image when long (core behaviour, axe `scrollable-region-focusable`) | Medium | Medium | Not changed; see below |
 | Two heading-order notices on search results and a section page (content level) | Low | Medium | Not changed; the 3.38.1 accessibility work covers search and archive titles |
 | Block navigation button has no `aria-expanded` of its own (core behaviour); Escape closes the menu and focus returns to the button | Low | Medium | Not changed |
-| Fonts are TTF, 16 MB on disk; a page loads about 2.6 MB of them (EB Garamond 831 KB, SBL Greek 1.1 MB) | Medium | High | Flagged |
+| Fonts are TTF, 16 MB on disk; a page loads about 2.6 MB of them (EB Garamond 831 KB, SBL Greek 1.1 MB) | Medium | High | Fixed for the open-licensed fonts in 3.65.0 |
 | 17 other `max-width` queries in `style.css` and the module stylesheets | Low | High | Flagged |
 | No comment form in the templates, so no form inputs to review besides search and log-in | Info | None | None |
 
 Remaining risks and follow-up:
 
-- Convert the fonts to WOFF2 and subset them, then preload the smaller files. Why: the reading face and the Greek face are 1.9 MB together on every page.
+- Convert Sabon Next, Kagnue and the SBL faces to WOFF2 if their licences allow it. Why: they are the largest fonts left as TTF; Sabon Next alone is most of what a page loads. The open-licensed fonts were converted in 3.65.0.
 - Move the remaining `max-width` queries (`is-style-gospel-verse`, `is-style-objection-reply`, the header and footer groups, the ornament and share rules) to `min-width`, one block at a time with a screenshot at 781 and 782 pixels. Why: they work, but they remove styles at small sizes in place of adding them at large ones.
 - Decide whether gallery captions should clip or grow. Why: core gives them `overflow:auto` inside the image; a long caption on a small image scrolls.
 - Check the pages with a real phone and a screen reader. The lab used Chromium with touch emulation.
@@ -145,6 +145,7 @@ The `(.+/)?` covers WordPress in a subfolder of the `.htaccess` folder too, such
 Git Updater reads the theme header and offers the release whose tag matches `Version:`. After the update, the first load of any admin screen rewrites the starter pages whose text changed, keeps pages you edited (marked "edited, kept on update" on the Content tab), keeps no revisions, and flushes rewrite rules only if permalinks had to be set. "Update all pages from the theme" replaces every page, edited ones included, after a confirmation. Take a database backup before updating; open the Content tab once after.
 
 - **3.20.2.** Nothing to do. A page or Journal post that carries no hash from the theme is kept on every update from now on, so it keeps your text and does not take the new one. To give such a page the theme's text, press "Update all pages from the theme".
+- **3.65.0.** Replace the whole theme folder, clear any page cache, then open any admin screen once: the pages with a new description are rewritten unless you edited them. Nine fonts change from `.ttf` to `.woff2`; an upload over the old folder leaves the nine old files behind, unused and safe to delete. Text you wrote as a category description in WordPress is kept and used. If Rank Math or another plugin holds its own description for a page, that one stays.
 - **3.64.2.** Upload the whole theme. No page update is needed.
 - **3.64.1.** Upload the whole theme. The chapter art shows at once; Theme Options > Reading > Chapter art switches it off or sets another picture. No page update is needed.
 - **3.64.0.** Upload the whole theme. To show the chapter art, upload the picture to the Media Library and paste its address under Theme Options > Reading > Chapter art. The band is added when the page is shown, so no page update is needed.
