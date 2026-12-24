@@ -2,6 +2,19 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.65.0
+
+Lighter fonts and clearer search results, from the search audit of 24 Dec 2026.
+
+- Changed: EB Garamond, Amiri, Evangelion CPA, Noto Naskh Arabic and Noto Sans Cuneiform are served as WOFF2 (1.8 MB, from 5.0 MB). Glyphs, character maps and layout tables are unchanged. Six live pages measured in Chromium with the new files load 1.3 to 2.7 MB of fonts, from 4.6 to 5.7 MB.
+- Changed: the body and heading font stacks no longer name SBL BibLit (1.6 MB), which every page downloaded for letters such as ḥ and ʿ. EB Garamond supplies them.
+- Changed: the Greek glosses in the menus and buttons are set in EB Garamond, so SBL Greek (1.1 MB) loads only on pages with running Greek text.
+- Changed: 20 pages whose description was under 70 characters have a full one, as do the Introduction and the short section pages of The Gospel According to Islam. The parts of a long commentary carry their part number in the description.
+- Changed: short titles for the FAQs, the measure and the signs page name their subject in search results.
+- Added: descriptions for the four Journal categories (`categories` in `inc/data/text.json`). A description written in WordPress comes first.
+- Changed: tag archives are `noindex, follow` and stay out of the sitemap, with and without Rank Math.
+- Added: `tests/seo-test.php`.
+
 ## 3.64.3
 
 Links to the full Muslim reply on islamicdilemma.info.

@@ -1,4 +1,5 @@
 {
+    "answers": "Islamic Dilemma FAQs",
     "bonus/epistle": "Epistle to the Congregation",
     "gospel-according-to-islam/annunciation-and-birth-of-jesus": "Annunciation and birth of Jesus",
     "gospel-according-to-islam/baptism-temptation-and-return-to-nazareth": "Baptism, temptation, Nazareth",
@@ -26,6 +27,7 @@
     "gospel-according-to-islam/traditions-of-elders-and-syrophoenician-woman": "The Syrophoenician woman",
     "gospel-according-to-islam/trial-barabbas-and-raising-of-jesus": "Trial, Barabbas and the raising",
     "gospel-according-to-islam/twelve-and-their-mission": "The twelve and their mission",
+    "gospels/barnabas": "Gospel of Barnabas: what it is",
     "gospels/discrepancies/crucifixion": "Crucifixion accounts compared",
     "gospels/discrepancies/resurrection": "Resurrection accounts compared",
     "gospels/john": "The Gospel of John",
@@ -45,6 +47,7 @@
     "journal/syriac-bible-twenty-two-books": "The 22-book Syriac Bible",
     "journal/who-chose-four-gospels": "Who chose the four gospels?",
     "journal/woman-taken-in-adultery": "The woman taken in adultery",
+    "method": "The Qur’an as the measure",
     "paul/acts-galatians": "Paul of Tarsus in Arabia",
     "paul/false-apostles": "Paul of Tarsus: false apostle?",
     "paul/leave-gospel-of-paul": "Leave Paul of Tarsus’s gospel",
@@ -137,13 +140,13 @@
     "quran/commentaries/table-and-questioning/saadi": "al-Saʿdī on 5:110-120",
     "quran/commentaries/table-and-questioning/tabari": "al-Ṭabarī on 5:110-120",
     "quran/commentaries/table-and-questioning/tanwir": "Tanwīr al-Miqbās on 5:110-120",
-    "quran/servant": "The Messiah in Islam",
-    "resources/borrowing": "Did the Qur’an borrow stories?",
-    "resources/manuscripts": "Manuscripts of other gospels",
-    "why-islam": "Why Islam? A call to Christians",
-    "gospels/barnabas": "Gospel of Barnabas: what it is",
-    "quran/same-god": "Same God? Muslims and Christians",
     "quran/name-of-jesus": "Muslim name for Jesus: ʿĪsā",
+    "quran/same-god": "Same God? Muslims and Christians",
+    "quran/servant": "The Messiah in Islam",
+    "quran/signs": "The signs of Jesus in the Qur’an",
     "quran/son-of-god": "Is Jesus the Son of God?",
-    "resources/classical-scholars": "Classical scholars: the Gospels"
+    "resources/borrowing": "Did the Qur’an borrow stories?",
+    "resources/classical-scholars": "Classical scholars: the Gospels",
+    "resources/manuscripts": "Manuscripts of other gospels",
+    "why-islam": "Why Islam? A call to Christians"
 }

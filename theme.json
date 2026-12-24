@@ -127,7 +127,7 @@
     {
      "name": "Sabon Next LT",
      "slug": "sabon",
-     "fontFamily": "\"Sabon Next LT\", \"SBL BibLit\", \"EB Garamond\", Georgia, serif",
+     "fontFamily": "\"Sabon Next LT\", \"EB Garamond\", Georgia, serif",
      "fontFace": [
       {
        "fontFamily": "Sabon Next LT",
@@ -166,14 +166,14 @@
     {
      "name": "EB Garamond",
      "slug": "garamond",
-     "fontFamily": "\"EB Garamond\", \"SBL BibLit\", Garamond, serif",
+     "fontFamily": "\"EB Garamond\", Garamond, serif",
      "fontFace": [
       {
        "fontFamily": "EB Garamond",
        "fontStyle": "normal",
        "fontWeight": "400 800",
        "src": [
-        "file:./assets/fonts/EBGaramond-Variable.ttf"
+        "file:./assets/fonts/EBGaramond-Variable.woff2"
        ]
       },
       {
@@ -181,7 +181,7 @@
        "fontStyle": "italic",
        "fontWeight": "400 800",
        "src": [
-        "file:./assets/fonts/EBGaramond-Italic-Variable.ttf"
+        "file:./assets/fonts/EBGaramond-Italic-Variable.woff2"
        ]
       }
      ]
@@ -226,7 +226,7 @@
        "fontStyle": "normal",
        "fontWeight": "400",
        "src": [
-        "file:./assets/fonts/EvangelionCPA-Regular.ttf"
+        "file:./assets/fonts/EvangelionCPA-Regular.woff2"
        ]
       }
      ]
@@ -301,7 +301,7 @@
        "fontStyle": "normal",
        "fontWeight": "400",
        "src": [
-        "file:./assets/fonts/Amiri-Regular.ttf"
+        "file:./assets/fonts/Amiri-Regular.woff2"
        ]
       },
       {
@@ -309,7 +309,7 @@
        "fontStyle": "normal",
        "fontWeight": "700",
        "src": [
-        "file:./assets/fonts/Amiri-Bold.ttf"
+        "file:./assets/fonts/Amiri-Bold.woff2"
        ]
       },
       {
@@ -317,7 +317,7 @@
        "fontStyle": "italic",
        "fontWeight": "400",
        "src": [
-        "file:./assets/fonts/Amiri-Italic.ttf"
+        "file:./assets/fonts/Amiri-Italic.woff2"
        ]
       },
       {
@@ -325,7 +325,7 @@
        "fontStyle": "italic",
        "fontWeight": "700",
        "src": [
-        "file:./assets/fonts/Amiri-BoldItalic.ttf"
+        "file:./assets/fonts/Amiri-BoldItalic.woff2"
        ]
       }
      ]
@@ -340,7 +340,7 @@
        "fontStyle": "normal",
        "fontWeight": "400 700",
        "src": [
-        "file:./assets/fonts/NotoNaskhArabic-Variable.ttf"
+        "file:./assets/fonts/NotoNaskhArabic-Variable.woff2"
        ]
       }
      ]
@@ -424,7 +424,7 @@
        "fontStyle": "normal",
        "fontWeight": "400",
        "src": [
-        "file:./assets/fonts/NotoSansCuneiform-Regular.ttf"
+        "file:./assets/fonts/NotoSansCuneiform-Regular.woff2"
        ]
       }
      ]

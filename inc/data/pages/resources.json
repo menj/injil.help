@@ -4,12 +4,12 @@
         "title": "Resources",
         "template": "page-section",
         "pattern": "section-resources",
-        "excerpt": "Timeline, glossary, source library, FAQs and objections."
+        "excerpt": "Reference pages for the study of the Injīl and the gospels: a timeline, a glossary, the source library, answers to objections and more."
     },
     {
         "path": "resources/timeline",
         "title": "Timeline",
-        "excerpt": "From the ministry of ʿĪsā ibn Maryam to the fixing of the canon.",
+        "excerpt": "A timeline of the gospels: from the birth of ʿĪsā ibn Maryam through the letters and manuscripts to the fixing of the canon and the Qur’an.",
         "body": [
             "Dates are approximate and follow the mainstream scholarly range; “c.” means circa. The timeline runs from the birth of ʿĪsā ibn Maryam to the fixing of the Christian canon and the revelation of the Qur’an, so that a reader can see at a glance how far each gospel, letter and manuscript stands from the events it reports. Where a date is disputed, the range is given.",
             "## The first century",
@@ -77,7 +77,7 @@
     {
         "path": "resources/glossary",
         "title": "Glossary",
-        "excerpt": "Greek, Hebrew and Arabic terms used across the website.",
+        "excerpt": "Injīl, taḥrīf, muhaymin, logos, Q and more: the Arabic, Greek, Hebrew and Syriac terms used on this website, each explained in plain English.",
         "body": [
             "Terms used across the website, in Arabic, Greek, Hebrew, Syriac and the vocabulary of New Testament scholarship. Arabic and Greek are transliterated; the Arabic definite article is given where the term is usually read with it.",
             "[toc]",
@@ -133,7 +133,7 @@
     {
         "path": "resources/sources",
         "title": "Source library",
-        "excerpt": "Every work cited, with the pages that cite it.",
+        "excerpt": "Every work cited on injil.help, grouped by kind, with the pages that rest on it: scripture, commentaries, manuscripts and modern scholarship.",
         "body": [
             "Every work cited on this website, grouped by kind, with the pages that lean on it most. Where an article depends on a particular chapter or passage, the article’s own source list gives it; this page is the index. Editions are the standard ones; where a translation is used, it is named.",
             "## Scripture and the base texts",
@@ -369,7 +369,7 @@
     {
         "path": "resources/objections",
         "title": "Objections and replies",
-        "excerpt": "The strongest Christian replies, stated fairly, then answered.",
+        "excerpt": "The strongest Christian replies to the Muslim reading of the Injīl, each put in the form an apologist would use and then answered from the sources.",
         "body": [
             "Each objection is put in the form a Christian apologist would accept, then answered.",
             "Replies to 4 named articles are on <a href=\"/resources/responses/\">Responses to named articles</a>; the source of the Christian case, Pfander’s <em>Balance of Truth</em> of 1829, is answered on <a href=\"/islamic-dilemma/balance-of-truth/\">Pfander’s Balance of Truth</a>.",

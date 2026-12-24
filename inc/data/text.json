@@ -51,7 +51,7 @@
         "part_index": "<a href=\"/%s/\">The classical commentaries</a>",
         "part_title": "%1$s on %2$s%3$s",
         "part_title_part": ", part %d",
-        "part_excerpt": "The complete commentary of %1$s (%2$s) on %3$s, translated into English%4$s.",
+        "part_excerpt": "%1$s on %3$s%4$s: the complete commentary (%2$s) in English.",
         "part_excerpt_part": ", part %d of %d",
         "colophon": "This is a complete English rendering of %1$s on these verses, prepared for this website from the public-domain Arabic text (%2$s). Nothing is abridged: every opinion, every report with its chain of transmission, every verse of poetry and every grammatical note is translated. Qur’anic quotations are in bold; the translator’s own notes are confined to the numbered footnotes and identify names, terms and variant readings only. The modern editors’ apparatus is not part of the classical text and is left untranslated; a second translator has not checked the rendering, and the Arabic is linked so that any passage can be compared.",
         "entry_heading": "On %s",
@@ -67,12 +67,12 @@
         "chapter": "Chapter %1$d, %2$s",
         "argument": "%1$s. %2$d verses.",
         "argument_quran": " With the Qur’an: %s.",
-        "introduction_excerpt": "Introduction to The Gospel According to Islam.",
+        "introduction_excerpt": "Introduction to The Gospel According to Islam: what a gospel is, what the 93 verses on Jesus give, and how the New Testament is used beside them.",
         "prev": "← Section %1$d: %2$s",
         "contents": "Contents",
         "next": "Section %1$d: %2$s →",
         "title": "Section %1$d: %2$s",
-        "excerpt": "Section %d of The Narrative of Jesus, Son of Mary: %s.",
+        "excerpt": "Section %d of The Narrative of Jesus, Son of Mary: %s. Told with the Qur’an as the measure, with notes.",
         "chapter_nav": "Chapter %1$d: %2$s",
         "chapter_nav_label": "Sections in this chapter",
         "all_sections": "All %d sections →"
@@ -207,5 +207,11 @@
             ],
             "again": "Try again"
         }
+    },
+    "categories": {
+        "the-gospels": "Journal entries on the gospels: who wrote them, how they came to be four, and what they keep of the Injīl given to Jesus.",
+        "jesus-in-the-quran": "Journal entries on Jesus in the Qur’an: his names, his birth, his prayer to God, and the verses Christians and Muslims read apart.",
+        "manuscripts": "Journal entries on the manuscripts of the New Testament: the old codices, what they contain, and where their wording differs.",
+        "paul-of-tarsus": "Journal entries on Paul of Tarsus: his letters, his gospel, and where he parts from Jesus and the Jerusalem community."
     }
 }
