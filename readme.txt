@@ -3,7 +3,7 @@ Tags: blog, one-column, custom-colors, editor-style, full-site-editing, block-pa
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 8.4
-Stable tag: 3.65.3
+Stable tag: 3.66.0
 Template: twentytwentyfive
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -183,6 +183,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * Say so in the site's privacy policy if you switch remote plates on.
 
 == Changelog ==
+= 3.66.0 =
+* Every article has a pullquote, set as a green plaque with the star pattern and gold frame of the front page.
+
 = 3.65.3 =
 * The privacy policy names Google Analytics and Google AdSense, their cookies and the ways to refuse them.
 
@@ -707,6 +710,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * New screenshot.
 
 == Upgrade Notice ==
+
+= 3.66.0 =
+Pullquotes in every article. Replace the whole theme folder, then open any admin screen once so the articles update.
 
 = 3.65.3 =
 A corrected privacy policy. Replace the whole theme folder, open any admin screen once, then check that the page is published.

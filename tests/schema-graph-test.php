@@ -335,6 +335,7 @@ require $GLOBALS['ih_theme'] . '/inc/seo.php';
 require $GLOBALS['ih_theme'] . '/inc/schema.php';
 require $GLOBALS['ih_theme'] . '/inc/rank-math.php';
 require $GLOBALS['ih_theme'] . '/inc/journal.php';
+require $GLOBALS['ih_theme'] . '/inc/pullquote.php';
 
 /** The starter page at a path, from the pages the test has built. */
 function get_page_by_path( $path ) {

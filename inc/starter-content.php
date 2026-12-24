@@ -156,6 +156,11 @@ function injil_help_markup_to_blocks( $lines ) {
 			$out .= "<!-- wp:paragraph {\"className\":\"ih-basmala\"} -->\n<p class=\"ih-basmala\" role=\"img\" aria-label=\"" . esc_attr( injil_help_text( 'markup', 'basmala' ) ) . "\"></p>\n<!-- /wp:paragraph -->\n";
 			continue;
 		}
+		// "[pull] sentence" is a pullquote: a sentence of the article, word for word (inc/pullquote.php).
+		if ( 0 === strpos( $line, '[pull] ' ) ) {
+			$out .= injil_help_pullquote_block( substr( $line, 7 ) );
+			continue;
+		}
 		// "[notes]" prints the notes collected so far as a reference apparatus at this point.
 		if ( '[notes]' === $line ) {
 			$print_notes( false );
