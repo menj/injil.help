@@ -125,9 +125,6 @@ $pages = injil_help_starter_pages();
 ih_check( count( $pages ) > 150, count( $pages ) . ' starter pages were built' );
 $seen = array();
 foreach ( $pages as $def ) {
-	if ( 'privacy-policy' === $def['path'] ) {
-		continue; // the owner's to word; it is published by hand.
-	}
 	$text = injil_help_trim_description( $def['excerpt'] ?? '' );
 	$len  = mb_strlen( $text );
 	ih_check( $len >= 70 && $len <= 160, "{$def['path']}: a description of $len characters" );

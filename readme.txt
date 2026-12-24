@@ -3,7 +3,7 @@ Tags: blog, one-column, custom-colors, editor-style, full-site-editing, block-pa
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 8.4
-Stable tag: 3.65.2
+Stable tag: 3.65.3
 Template: twentytwentyfive
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -175,6 +175,7 @@ Browsers ask for /favicon.ico at the top of the domain, such as example.com/favi
 
 == Privacy ==
 The theme sets no cookies and loads no scripts, fonts or styles from another server. All fonts are bundled.
+* Plugins can add their own. The privacy policy page that ships with the theme names Google Analytics and Google AdSense, which injil.help loads through Site Kit. Change that page if your site uses other services.
 * Plates: off by default, readers' browsers load plates only from this site's Media Library. With Theme Options > Content > Load plates from Wikimedia Commons and Pexels switched on, a plate with no local copy loads from commons.wikimedia.org, upload.wikimedia.org or images.pexels.com, and those hosts see the reader's IP address.
 * The server fetches each plate from Commons or Pexels once, on an admin screen load, to store it in the Media Library. No reader data is sent.
 * Share links are plain links; a network sees the reader only after the reader clicks.
@@ -182,6 +183,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * Say so in the site's privacy policy if you switch remote plates on.
 
 == Changelog ==
+= 3.65.3 =
+* The privacy policy names Google Analytics and Google AdSense, their cookies and the ways to refuse them.
+
 = 3.65.2 =
 * The remaining links in the text name the article they lead to and no longer name the website.
 
@@ -703,6 +707,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * New screenshot.
 
 == Upgrade Notice ==
+
+= 3.65.3 =
+A corrected privacy policy. Replace the whole theme folder, open any admin screen once, then check that the page is published.
 
 = 3.65.2 =
 Wording of links. Replace the whole theme folder, then open any admin screen once so the pages update.
