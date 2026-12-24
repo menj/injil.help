@@ -2,6 +2,10 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.65.1
+
+- Changed: links to bestofislam.org name the article alone. The site's name is gone from the running text of the pages and from four front-page cards, whose label now reads "Answer". The links are the same.
+
 ## 3.65.0
 
 Lighter fonts and clearer search results, from the search audit of 24 Dec 2026.
