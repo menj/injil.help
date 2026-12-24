@@ -145,6 +145,7 @@ The `(.+/)?` covers WordPress in a subfolder of the `.htaccess` folder too, such
 Git Updater reads the theme header and offers the release whose tag matches `Version:`. After the update, the first load of any admin screen rewrites the starter pages whose text changed, keeps pages you edited (marked "edited, kept on update" on the Content tab), keeps no revisions, and flushes rewrite rules only if permalinks had to be set. "Update all pages from the theme" replaces every page, edited ones included, after a confirmation. Take a database backup before updating; open the Content tab once after.
 
 - **3.20.2.** Nothing to do. A page or Journal post that carries no hash from the theme is kept on every update from now on, so it keeps your text and does not take the new one. To give such a page the theme's text, press "Update all pages from the theme".
+- **3.64.3.** Upload the whole theme. The first admin load updates the Islamic Dilemma page (`/islamic-dilemma/`); if you edited that page, it is kept, and "Update all pages from the theme" gives it the new text.
 - **3.64.2.** Upload the whole theme. No page update is needed.
 - **3.64.1.** Upload the whole theme. The chapter art shows at once; Theme Options > Reading > Chapter art switches it off or sets another picture. No page update is needed.
 - **3.64.0.** Upload the whole theme. To show the chapter art, upload the picture to the Media Library and paste its address under Theme Options > Reading > Chapter art. The band is added when the page is shown, so no page update is needed.

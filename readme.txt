@@ -3,7 +3,7 @@ Tags: blog, one-column, custom-colors, editor-style, full-site-editing, block-pa
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 8.4
-Stable tag: 3.64.2
+Stable tag: 3.64.3
 Template: twentytwentyfive
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -182,6 +182,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * Say so in the site's privacy policy if you switch remote plates on.
 
 == Changelog ==
+= 3.64.3 =
+* The Islamic Dilemma page links to the full Muslim reply on islamicdilemma.info, from its closing note and from its Sources.
+
 = 3.64.2 =
 * The chapter art band is slimmer, with faded ends and a double rule like an illuminated page border. It stays in its own row above the text, takes no clicks and cannot be selected.
 
@@ -689,6 +692,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * New screenshot.
 
 == Upgrade Notice ==
+
+= 3.64.3 =
+Two new links on the Islamic Dilemma page. Upload the whole theme; the page updates on the first admin load unless you edited it. An edited page is kept; "Update all pages from the theme" gives it the new text.
 
 = 3.64.2 =
 A slimmer chapter art band. Upload the whole theme. No page update is needed.

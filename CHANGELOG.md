@@ -2,6 +2,12 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.64.3
+
+Links to the full Muslim reply on islamicdilemma.info.
+
+- Changed: the Islamic Dilemma page (`inc/data/patterns/islamic-dilemma-page.json`) ends its closing note with a link to `https://islamicdilemma.info/muslim-response/`, and its Sources entry for *Reconsidering the "Islamic Dilemma"* links to the same page.
+
 ## 3.64.2
 
 Chapter art kept clear of the text.
