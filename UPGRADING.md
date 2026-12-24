@@ -146,6 +146,7 @@ Git Updater reads the theme header and offers the release whose tag matches `Ver
 
 - **3.20.2.** Nothing to do. A page or Journal post that carries no hash from the theme is kept on every update from now on, so it keeps your text and does not take the new one. To give such a page the theme's text, press "Update all pages from the theme".
 - **3.65.0.** Replace the whole theme folder, clear any page cache, then open any admin screen once: the pages with a new description are rewritten unless you edited them. Nine fonts change from `.ttf` to `.woff2`; an upload over the old folder leaves the nine old files behind, unused and safe to delete. Text you wrote as a category description in WordPress is kept and used. If Rank Math or another plugin holds its own description for a page, that one stays.
+- **3.64.3.** Upload the whole theme. The first admin load updates the Islamic Dilemma page (`/islamic-dilemma/`); if you edited that page, it is kept, and "Update all pages from the theme" gives it the new text.
 - **3.64.2.** Upload the whole theme. No page update is needed.
 - **3.64.1.** Upload the whole theme. The chapter art shows at once; Theme Options > Reading > Chapter art switches it off or sets another picture. No page update is needed.
 - **3.64.0.** Upload the whole theme. To show the chapter art, upload the picture to the Media Library and paste its address under Theme Options > Reading > Chapter art. The band is added when the page is shown, so no page update is needed.

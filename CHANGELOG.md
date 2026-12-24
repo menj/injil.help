@@ -15,6 +15,12 @@ Lighter fonts and clearer search results, from the search audit of 24 Dec 2026.
 - Changed: tag archives are `noindex, follow` and stay out of the sitemap, with and without Rank Math.
 - Added: `tests/seo-test.php`.
 
+## 3.64.3
+
+Links to the full Muslim reply on islamicdilemma.info.
+
+- Changed: the Islamic Dilemma page (`inc/data/patterns/islamic-dilemma-page.json`) ends its closing note with a link to `https://islamicdilemma.info/muslim-response/`, and its Sources entry for *Reconsidering the "Islamic Dilemma"* links to the same page.
+
 ## 3.64.2
 
 Chapter art kept clear of the text.

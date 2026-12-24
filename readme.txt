@@ -187,6 +187,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * Every page has a full description for search results, the four Journal categories have one too, and three vague titles name their subject.
 * Tag archives are kept out of search results and the sitemap.
 
+= 3.64.3 =
+* The Islamic Dilemma page links to the full Muslim reply on islamicdilemma.info, from its closing note and from its Sources.
+
 = 3.64.2 =
 * The chapter art band is slimmer, with faded ends and a double rule like an illuminated page border. It stays in its own row above the text, takes no clicks and cannot be selected.
 
@@ -697,6 +700,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 
 = 3.65.0 =
 Lighter fonts and better search descriptions. Replace the whole theme folder, then open any admin screen once so the page descriptions update.
+
+= 3.64.3 =
+Two new links on the Islamic Dilemma page. Upload the whole theme; the page updates on the first admin load unless you edited it. An edited page is kept; "Update all pages from the theme" gives it the new text.
 
 = 3.64.2 =
 A slimmer chapter art band. Upload the whole theme. No page update is needed.
