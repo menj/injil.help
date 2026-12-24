@@ -2,6 +2,16 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.66.0
+
+Pullquotes.
+
+- Added: a pullquote in each of the 52 articles, a sentence of the article word for word with its main phrase marked. The page markup has a new line, `[pull] sentence`, which writes a Pullquote block.
+- Changed: the Pullquote block is a green plaque with the star lattice, the colour wash and the fine gold frame of the front-page cover, and a gold eight-pointed star on its top edge (`assets/css/pullquote.css`, `inc/pullquote.php`). It follows the site's colours and the Ornament option.
+- Changed: a pullquote that repeats a sentence of its article is hidden from screen readers and search snippets, so the sentence is read once.
+- Fixed: a sentence on Pfander's Balance of Truth that granted force to one of his arguments.
+- Added: `tests/pullquote-test.php`.
+
 ## 3.65.3
 
 - Fixed: the privacy policy said the website has no analytics or advertising. It now names Google Analytics and Google AdSense, which the site loads through the Site Kit plugin, with their cookies and the ways to refuse them. It also covers Google's consent tool, the log of failed log-ins and the saved reading settings.

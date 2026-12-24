@@ -278,7 +278,7 @@ function injil_help_bibleref_text( string $text, int &$count ): string {
 function injil_help_bibleref_forbids( string $tag, string $piece ): bool {
 	static $tags    = array( 'a', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'code', 'pre', 'kbd', 'samp', 'sup', 'sub', 'nav', 'button', 'label', 'select', 'textarea', 'summary', 'script', 'style', 'svg', 'math', 'title' );
 	// Arabic, the Qur'an, hadith, the gospel text itself, running heads and the breadcrumb.
-	static $classes = array( 'ih-ar', 'ih-quran', 'ih-hadith', 'ih-translit', 'ih-fnref', 'ih-bible', 'ih-running-head', 'ih-chapter-head', 'ih-eyebrow', 'ih-breadcrumb', 'ih-share', 'is-style-gospel-verse', 'ih-bibleref', 'ih-ctx-link' );
+	static $classes = array( 'ih-ar', 'ih-quran', 'ih-hadith', 'ih-translit', 'ih-fnref', 'ih-bible', 'ih-running-head', 'ih-chapter-head', 'ih-eyebrow', 'ih-breadcrumb', 'ih-share', 'is-style-gospel-verse', 'ih-bibleref', 'ih-ctx-link', 'ih-pull' );
 	if ( in_array( $tag, $tags, true ) ) {
 		return true;
 	}

@@ -227,6 +227,7 @@ if ( ! function_exists( 'get_page_uri' ) ) { function get_page_uri( $p ) { retur
 require $GLOBALS['ih_theme'] . '/inc/options.php';
 require $GLOBALS['ih_theme'] . '/inc/starter-content.php';
 require $GLOBALS['ih_theme'] . '/inc/journal.php';
+require $GLOBALS['ih_theme'] . '/inc/pullquote.php';
 require $GLOBALS['ih_theme'] . '/inc/supersede.php';
 
 $fail = 0;
