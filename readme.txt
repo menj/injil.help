@@ -694,7 +694,7 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 == Upgrade Notice ==
 
 = 3.64.3 =
-Two new links on the Islamic Dilemma page. Upload the whole theme; the page updates on the first admin load.
+Two new links on the Islamic Dilemma page. Upload the whole theme; the page updates on the first admin load unless you edited it. An edited page is kept; "Update all pages from the theme" gives it the new text.
 
 = 3.64.2 =
 A slimmer chapter art band. Upload the whole theme. No page update is needed.
