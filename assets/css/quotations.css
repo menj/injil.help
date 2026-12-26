@@ -1,0 +1,33 @@
+/* Quotations and verses (inc/quotations.php, 3.70.0). Palette tokens only; everything under body.ih-qv. */
+
+/* Verse numbers: old-style figures; gospel in rubric, Qur'an references in lapis. */
+body.ih-qv .wp-block-post-content .ih-v{font-family:var(--wp--preset--font-family--garamond);font-size:.78em;font-weight:600;font-variant-numeric:oldstyle-nums;line-height:0;letter-spacing:.01em;vertical-align:.28em;margin-inline-end:.3em;color:var(--wp--preset--color--accent-2)}
+body.ih-qv .wp-block-post-content .ih-v.ih-vq{background:none;border-radius:0;padding:0;color:var(--wp--preset--color--accent-4)}
+body.ih-qv .wp-block-post-content .ih-v:target,body.ih-qv .wp-block-post-content .ih-v:has(+ span[id]:target){background:var(--wp--preset--color--gold-tint)}
+
+/* One verse to a line (the class is set by the script): the number hangs in the margin. */
+body.ih-qv .wp-block-post-content p.ih-line{position:relative;padding-inline-start:3.4rem;text-align:start}
+body.ih-qv .wp-block-post-content p.ih-line > .ih-v{position:absolute;inset-inline-start:0;top:.4em;width:2.6rem;margin:0;text-align:end;line-height:1.1;vertical-align:0}
+
+/* A quotation: a large rubric mark, the words in ink italic, the source beneath. */
+body.ih-qv :is(.wp-block-post-content,.ih-sec-main) > blockquote.wp-block-quote{position:relative;background:none;border:0;border-radius:0;margin-block:2.6rem;padding-block:0;padding-inline:3.6rem 0;font-family:var(--wp--preset--font-family--sabon);font-style:italic;font-size:1.25rem;line-height:1.5;color:var(--wp--preset--color--contrast)}
+body.ih-qv :is(.wp-block-post-content,.ih-sec-main) > blockquote.wp-block-quote::before{content:"\201C";position:absolute;inset-inline-start:0;top:-.14em;width:auto;height:auto;margin:0;transform:none;background:none;-webkit-mask:none;mask:none;font-family:var(--wp--preset--font-family--garamond);font-style:normal;font-size:4.2em;line-height:1;color:var(--wp--preset--color--accent-2)}
+body.ih-qv .wp-block-quote .ih-qm{display:none}
+body.ih-qv .wp-block-quote .ih-attrib{display:block;margin-top:.6rem;font-family:var(--wp--preset--font-family--garamond);font-style:normal;font-size:.82em;font-variant-caps:all-small-caps;letter-spacing:.09em;color:var(--wp--preset--color--muted)}
+body.ih-qv .wp-block-quote .ih-attrib::before{content:"\2013\2009";content:"\2013\2009" / ""}
+
+/* A Qur'anic verse shown in Arabic, framed in gold with a star at each corner. */
+body.ih-qv .wp-block-post-content .ih-gloss-row:has(> p.ih-quran + p.ih-cite):not(:where(.ih-cover *)){position:relative;display:block;margin-block:3rem;margin-inline:6px;padding:1.8rem 1.5rem 1.3rem;border:1px solid var(--wp--preset--color--accent-3);outline:1px solid var(--wp--preset--color--accent-3);outline-offset:4px;text-align:center}
+body.ih-qv .wp-block-post-content .ih-gloss-row:has(> p.ih-quran + p.ih-cite):not(:where(.ih-cover *))::before{content:"";position:absolute;inset:-13px;pointer-events:none;background:var(--wp--preset--color--accent-3);
+	-webkit-mask:url(../icons/star-solid.svg) left top/18px 18px no-repeat,url(../icons/star-solid.svg) right top/18px 18px no-repeat,url(../icons/star-solid.svg) left bottom/18px 18px no-repeat,url(../icons/star-solid.svg) right bottom/18px 18px no-repeat;
+	mask:url(../icons/star-solid.svg) left top/18px 18px no-repeat,url(../icons/star-solid.svg) right top/18px 18px no-repeat,url(../icons/star-solid.svg) left bottom/18px 18px no-repeat,url(../icons/star-solid.svg) right bottom/18px 18px no-repeat}
+body.ih-qv .wp-block-post-content .ih-gloss-row:has(> p.ih-quran + p.ih-cite) > p.ih-quran{margin:0 0 .4rem;font-size:2.2rem;line-height:1.9;text-align:center;color:var(--wp--preset--color--contrast)}
+body.ih-qv .wp-block-post-content .ih-gloss-row:has(> p.ih-quran + p.ih-cite) > p.ih-cite{margin:0;font-style:italic;font-size:1.1rem;text-align:center}
+
+/* Greek words in the running text. */
+body.ih-qv .wp-block-post-content :is(p,li,td) span[lang="el"]:not(.ih-gloss){font-family:var(--wp--preset--font-family--garamond);line-height:1.8}
+body.ih-qv .wp-block-post-content :is(p,li) span[lang="el"]:not(.ih-gloss)::before{content:"Greek";content:"Greek" / "";margin-inline-end:.4em;font-size:.8em;font-weight:600;font-variant-caps:all-small-caps;letter-spacing:.14em;color:var(--wp--preset--color--accent-4);border-bottom:1px solid var(--wp--preset--color--accent-4)}
+
+@media print{
+	body.ih-qv .wp-block-quote .ih-qm{display:none}
+}
