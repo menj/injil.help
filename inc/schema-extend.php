@@ -145,10 +145,12 @@ function injil_help_schema_verse_quotes( $html, $url, $quran_id ) {
 
 /** The sayings of Thomas on a full-text page, in order: "Saying N: Title" headings or "<strong>N.</strong>" paragraphs. */
 function injil_help_schema_sayings( $html, $url, $work_id ) {
+	// The saying's number as printed ("ih-v") is read back as the "N." form, then left out of the text.
+	$html  = (string) preg_replace( '#<span class="ih-v" id="saying-(\d+)">\d+</span>#', '<strong>$1.</strong>', (string) $html );
 	$items = array();
 	if ( preg_match_all( '#<h3[^>]*>\s*Saying (\d+)(?::\s*(.*?))?</h3>((?:\s*(?:<!--[^>]*-->\s*)*<p[^>]*>.*?</p>)+)#s', $html, $m, PREG_SET_ORDER ) ) {
 		foreach ( $m as $s ) {
-			preg_match_all( '#<p[^>]*>(.*?)</p>#s', $s[3], $ps );
+			preg_match_all( '#<p[^>]*>(?:\s*<strong>\d+\.</strong>)?(.*?)</p>#s', $s[3], $ps );
 			$items[] = array( (int) $s[1], injil_help_schema_text( $s[2] ), injil_help_schema_text( implode( ' ', $ps[1] ) ) );
 		}
 	} elseif ( preg_match_all( '#<p[^>]*>\s*<strong>(\d+)\.</strong>\s*(.*?)</p>((?:\s*(?:<!--[^>]*-->\s*)*<p(?:\s[^>]*)?>(?!\s*<strong>\d+\.</strong>).*?</p>)*)#s', $html, $m, PREG_SET_ORDER ) ) {

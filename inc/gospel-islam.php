@@ -42,10 +42,22 @@ function injil_help_gospel_thomas_sections() {
 
 /** Everything woven into a section after Shafaat's text: Thomas, the early writings, the infancy gospels, then the substitution witnesses. Keyed by section number. */
 function injil_help_gospel_woven_sections() {
-	$out = array();
-	foreach ( array( injil_help_gospel_thomas_sections(), injil_help_data_file( 'early-writings' ), injil_help_data_file( 'infancy' ), injil_help_data_file( 'substitution' ) ) as $set ) {
+	$out  = array();
+	$used = array(); // anchors per section
+	$sets = array(
+		'thomas'         => injil_help_gospel_thomas_sections(),
+		'early-writings' => injil_help_data_file( 'early-writings' ),
+		'infancy'        => injil_help_data_file( 'infancy' ),
+		'substitution'   => injil_help_data_file( 'substitution' ),
+	);
+	foreach ( $sets as $name => $set ) {
 		foreach ( (array) $set as $n => $lines ) {
-			$out[ (string) $n ] = array_merge( $out[ (string) $n ] ?? array(), array_values( (array) $lines ) );
+			$lines = array_values( (array) $lines );
+			if ( function_exists( 'injil_help_pseud_number_lines' ) ) {
+				$used[ (string) $n ] = $used[ (string) $n ] ?? array();
+				$lines               = injil_help_pseud_number_lines( $lines, $name, $used[ (string) $n ] );
+			}
+			$out[ (string) $n ] = array_merge( $out[ (string) $n ] ?? array(), $lines );
 		}
 	}
 	return $out;
