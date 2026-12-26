@@ -2,6 +2,18 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.67.0
+
+The scholarly apparatus.
+
+- Added: `inc/apparatus.php`, `assets/css/apparatus.css`, `assets/js/apparatus.js` and the option `apparatus` (Theme Options > Reading > Scholarly apparatus, default on). All rules sit under `body.ih-ap`.
+- Changed: note numbers are rubric red in the text face, add no line spacing and have a 24px target.
+- Changed: the note beside a number is a square slip with a gold rule, a pointer and the note's number; a long note says to select the number to read it in full.
+- Changed: margin notes are cut to about five lines and open on pointing or focus, joined to their number by a gold thread.
+- Changed: the list of notes has a double rule, a small-capitals heading, rubric numbers, a column rule and a "↑ text" link that shows the sentence the reader left.
+- Changed: links in the text have a gold rule that thickens on pointing; Bible references are ink over lapis dots; links to other websites carry an arrow.
+- Changed: the authors of the books cited in the narrative's notes are set in small capitals and the titles in italic.
+
 ## 3.66.0
 
 Pullquotes.

@@ -27,6 +27,39 @@
 		return copy.innerHTML.trim();
 	}
 
+	var scholar = document.body.classList.contains( 'ih-ap' );
+	var line = null;
+
+	function unthread() {
+		if ( line ) { line.remove(); }
+		line = null;
+	}
+
+	function clear() {
+		unthread();
+		notes.forEach( function ( n ) {
+			n.el.classList.remove( 'is-active' );
+			n.ref.classList.remove( 'is-open' );
+		} );
+	}
+
+	/* A gold thread from the number to its note, run under the line of text. */
+	function thread( ref, aside ) {
+		var b = box.getBoundingClientRect();
+		var r = ref.getBoundingClientRect();
+		var x1 = r.right - b.left;
+		var y1 = r.bottom - b.top + 10;
+		var x2 = aside.offsetLeft;
+		var ns = 'http://www.w3.org/2000/svg';
+		line = document.createElementNS( ns, 'svg' );
+		line.setAttribute( 'class', 'ih-thread' );
+		line.setAttribute( 'aria-hidden', 'true' );
+		var path = document.createElementNS( ns, 'path' );
+		path.setAttribute( 'd', 'M' + x1 + ' ' + ( y1 - 11 ) + ' V' + y1 + ' H' + ( x2 - 22 ) + ' L' + x2 + ' ' + ( aside.offsetTop + 11 ) );
+		line.appendChild( path );
+		box.appendChild( line );
+	}
+
 	function build() {
 		refs.forEach( function ( ref ) {
 			var html = noteHtml( ref );
@@ -36,12 +69,34 @@
 			aside.setAttribute( 'aria-label', 'Note ' + ref.textContent.trim() );
 			// The list stays the note for assistive technology; the margin copy is a visual aid.
 			aside.setAttribute( 'aria-hidden', 'true' );
-			aside.innerHTML = '<span class="ih-sidenote-n">' + ref.textContent.trim() + '</span>' + html;
+			var number = '<span class="ih-sidenote-n">' + ref.textContent.trim() + '</span>';
+			aside.innerHTML = scholar ? number + '<div class="ih-sidenote-body">' + html + '</div>' : number + html;
 			box.appendChild( aside );
 			notes.push( { ref: ref, el: aside } );
 
-			function on() { aside.classList.add( 'is-active' ); }
-			function off() { aside.classList.remove( 'is-active' ); }
+			var wait = 0;
+			function on() {
+				clearTimeout( wait );
+				if ( scholar ) { clear(); }
+				aside.classList.add( 'is-active' );
+				if ( scholar && wide.matches ) {
+					ref.classList.add( 'is-open' );
+					thread( ref, aside );
+				}
+			}
+			function off() {
+				clearTimeout( wait );
+				// A moment's grace, so the pointer can cross to the note and read it in full.
+				wait = setTimeout( function () {
+					aside.classList.remove( 'is-active' );
+					ref.classList.remove( 'is-open' );
+					unthread();
+				}, scholar ? 250 : 0 );
+			}
+			if ( scholar ) {
+				aside.addEventListener( 'mouseenter', on );
+				aside.addEventListener( 'mouseleave', off );
+			}
 			ref.addEventListener( 'mouseenter', on );
 			ref.addEventListener( 'focus', on );
 			ref.addEventListener( 'mouseleave', off );
@@ -53,7 +108,10 @@
 		raf = 0;
 		var base = box.getBoundingClientRect().top + window.scrollY;
 		var floor = 0;
+		unthread();
 		notes.forEach( function ( n ) {
+			var body = n.el.querySelector( '.ih-sidenote-body' );
+			if ( body && ! n.el.classList.contains( 'is-active' ) ) { body.classList.toggle( 'is-long', body.scrollHeight > body.clientHeight + 2 ); }
 			var top = n.ref.getBoundingClientRect().top + window.scrollY - base;
 			top = Math.max( top, floor );
 			n.el.style.top = top + 'px';
@@ -73,6 +131,7 @@
 			notes.forEach( function ( n ) { n.el.hidden = false; } );
 			schedule();
 		} else {
+			unthread();
 			box.classList.remove( 'ih-sn-on' );
 			root.classList.remove( 'ih-sn-active' );
 			notes.forEach( function ( n ) { n.el.hidden = true; } );

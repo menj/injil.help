@@ -14,6 +14,8 @@
 	var current = null;
 	var timer = 0;
 
+	function scholar() { return document.body.classList.contains( 'ih-ap' ); }
+
 	function noteText( ref ) {
 		var note = document.getElementById( ref.getAttribute( 'href' ).slice( 1 ) );
 		if ( ! note ) { return null; }
@@ -30,6 +32,13 @@
 		var left = Math.max( 8, Math.min( window.innerWidth - w - 8, r.left + r.width / 2 - w / 2 ) );
 		var above = r.top - h - 8;
 		var top = above >= 8 ? above : r.bottom + 8;
+		if ( scholar() ) {
+			// The gloss opens under the number, and above it only where there is no room below.
+			var up = r.bottom + h + 16 > window.innerHeight && above >= 8;
+			top = up ? r.top - h - 10 : r.bottom + 10;
+			tip.classList.toggle( 'is-above', up );
+			tip.style.setProperty( '--nx', ( r.left + r.width / 2 - left ) + 'px' );
+		}
 		tip.style.left = ( left + window.scrollX ) + 'px';
 		tip.style.top = ( top + window.scrollY ) + 'px';
 	}
@@ -40,15 +49,32 @@
 		if ( document.documentElement.classList.contains( 'ih-sn-active' ) ) { return; }
 		var html = noteText( ref );
 		if ( null === html ) { return; }
-		tip.innerHTML = html;
+		if ( current ) { current.classList.remove( 'is-open' ); }
+		tip.innerHTML = scholar() ? '<span class="ih-fntip__head"></span><div class="ih-fntip__body">' + html + '</div>' : html;
 		tip.hidden = false;
+		if ( scholar() ) {
+			var words = window.ihApparatus || {};
+			tip.firstChild.textContent = ( words.note || '' ) + ' ' + ref.textContent.trim();
+			var body = tip.lastChild;
+			if ( body.scrollHeight > body.clientHeight + 2 ) {
+				body.classList.add( 'is-long' );
+				var more = document.createElement( 'span' );
+				more.className = 'ih-fntip__more';
+				more.textContent = words.more || '';
+				tip.appendChild( more );
+			}
+			ref.classList.add( 'is-open' );
+		}
 		current = ref;
 		ref.setAttribute( 'aria-describedby', 'ih-fntip' );
 		place( ref );
 	}
 
 	function hide() {
-		if ( current ) { current.removeAttribute( 'aria-describedby' ); }
+		if ( current ) {
+			current.removeAttribute( 'aria-describedby' );
+			current.classList.remove( 'is-open' );
+		}
 		current = null;
 		tip.hidden = true;
 	}

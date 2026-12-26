@@ -1,0 +1,85 @@
+/* The scholarly apparatus (inc/apparatus.php, 3.67.0): reference numbers, note gloss, margin notes,
+   the list of notes, links in the text and citations. Palette tokens only; everything under body.ih-ap. */
+
+/* Reference numbers: rubric, in the text face, adding no leading, with a generous target. */
+body.ih-ap .ih-fnref{position:relative;top:-.55em;vertical-align:baseline;line-height:0;font-size:.64em;margin-inline-start:.06em}
+body.ih-ap .ih-fnref a{position:relative;padding:0 .12em;font-family:var(--wp--preset--font-family--sabon);font-weight:400;font-variant-numeric:lining-nums;letter-spacing:.02em;color:var(--wp--preset--color--accent-2);text-decoration:none}
+body.ih-ap .ih-fnref a::before{content:"";position:absolute;left:50%;top:50%;width:24px;height:24px;transform:translate(-50%,-50%)}
+body.ih-ap .ih-fnref a::after{content:"";position:absolute;left:.1em;right:.1em;bottom:-.12em;height:1px;background:var(--wp--preset--color--accent-3);transform:scaleX(0);transition:transform .15s ease}
+body.ih-ap .ih-fnref a:hover::after,body.ih-ap .ih-fnref a:focus-visible::after,body.ih-ap .ih-fnref a.is-open::after{transform:scaleX(1)}
+body.ih-ap .ih-fnref a.is-open{background:var(--wp--preset--color--gold-tint)}
+body.ih-ap .ih-fnref + .ih-fnref{margin-inline-start:.3em}
+
+/* Links in the text: green ink over a fine gold rule, which thickens from the left. */
+body.ih-ap .wp-block-post-content :is(p,li,td,dd,figcaption) a:is(:not([class]),.ih-ctx-link,.ih-ext):not([href^="#fnref-"]):not(:where(.ih-fnref *,.ih-cover *,.wp-block-pullquote *,.ih-secnav *,.ih-foot-list *,.ih-legal *,.ih-breadcrumb *,.ih-share *,.ih-entry *,.ih-sm-grid *,.ih-toc *,nav *)){
+	text-decoration:none;
+	background:linear-gradient(var(--wp--preset--color--accent-3),var(--wp--preset--color--accent-3)) 0 100%/100% 1px no-repeat,linear-gradient(var(--wp--preset--color--accent-1),var(--wp--preset--color--accent-1)) 0 100%/0 2px no-repeat;
+	-webkit-box-decoration-break:clone;
+	box-decoration-break:clone;
+	transition:background-size .18s ease,color .18s ease;
+}
+body.ih-ap .wp-block-post-content :is(p,li,td,dd,figcaption) a:is(:not([class]),.ih-ctx-link,.ih-ext):not([href^="#fnref-"]):not(:where(.ih-fnref *,.ih-cover *,.wp-block-pullquote *,.ih-secnav *,.ih-foot-list *,.ih-legal *,.ih-breadcrumb *,.ih-share *,.ih-entry *,.ih-sm-grid *,.ih-toc *,nav *)):is(:hover,:focus-visible){
+	color:var(--wp--preset--color--green-deep);
+	background-size:100% 1px,100% 2px;
+}
+/* Scripture: ink over lapis dots, so a citation reads apart from a link to a page. */
+body.ih-ap a.ih-bibleref{color:inherit;text-decoration-color:var(--wp--preset--color--accent-4);text-decoration-thickness:1.5px;text-underline-offset:.24em;transition:color .15s ease}
+body.ih-ap a.ih-bibleref:is(:hover,:focus-visible){color:var(--wp--preset--color--accent-4)}
+/* Another website. */
+body.ih-ap a.ih-ext::after{content:"\2009\2197";content:"\2009\2197" / "";font-size:.75em;vertical-align:.2em;color:var(--wp--preset--color--muted)}
+
+/* The gloss beside a number. */
+body.ih-ap .ih-fntip{
+	max-width:min(25rem,calc(100vw - 16px));
+	max-height:none;
+	overflow:visible;
+	-webkit-mask-image:none;
+	mask-image:none;
+	padding:14px 18px 12px;
+	border-radius:0;
+	border-top:2px solid var(--wp--preset--color--accent-3);
+	background:linear-gradient(115deg,color-mix(in srgb,#fff 45%,var(--wp--preset--color--base)),var(--wp--preset--color--base));
+	box-shadow:0 14px 30px -14px color-mix(in srgb,var(--wp--preset--color--contrast) 40%,transparent);
+	font-family:var(--wp--preset--font-family--sabon);
+	animation:ih-ap-drift .14s ease-out;
+}
+body.ih-ap .ih-fntip::before{content:"";position:absolute;left:var(--nx,50%);top:-7px;width:10px;height:10px;background:var(--wp--preset--color--base);border-left:2px solid var(--wp--preset--color--accent-3);border-top:2px solid var(--wp--preset--color--accent-3);transform:translateX(-5px) rotate(45deg)}
+body.ih-ap .ih-fntip.is-above::before{top:auto;bottom:-6px;border:0;border-right:1px solid var(--wp--preset--color--accent-6);border-bottom:1px solid var(--wp--preset--color--accent-6)}
+@keyframes ih-ap-drift{from{opacity:0;transform:translateY(3px)}}
+.ih-fntip__head{display:block;margin-bottom:8px;padding-bottom:3px;border-bottom:1px solid var(--wp--preset--color--accent-6);font-variant-caps:all-small-caps;letter-spacing:.12em;color:var(--wp--preset--color--accent-2)}
+.ih-fntip__body{max-height:min(15rem,50vh);overflow:hidden}
+.ih-fntip__body.is-long{-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
+.ih-fntip__more{display:block;margin-top:6px;font-variant-caps:all-small-caps;letter-spacing:.08em;color:var(--wp--preset--color--accent-2)}
+
+/* Margin notes as a marginal gloss. */
+body.ih-ap .ih-sidenote{margin:0;padding-inline-start:30px;border-inline-start:1px solid color-mix(in srgb,var(--wp--preset--color--accent-2) 35%,transparent);font-family:var(--wp--preset--font-family--sabon);color:color-mix(in srgb,var(--wp--preset--color--contrast) 84%,var(--wp--preset--color--base))}
+body.ih-ap .ih-sidenote-n{position:absolute;inset-inline-start:8px;top:.15em;margin:0;font-family:var(--wp--preset--font-family--sabon);font-weight:400;font-size:.8em;color:var(--wp--preset--color--accent-2)}
+body.ih-ap .ih-sidenote-body{max-height:7.3em;overflow:hidden}
+body.ih-ap .ih-sidenote-body.is-long{-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+body.ih-ap .ih-sidenote.is-active{z-index:2;color:var(--wp--preset--color--contrast);border-inline-start:2px solid var(--wp--preset--color--accent-2);background:var(--wp--preset--color--base);box-shadow:0 10px 18px -14px color-mix(in srgb,var(--wp--preset--color--contrast) 40%,transparent)}
+body.ih-ap .ih-sidenote:is(.is-active,:focus-within) .ih-sidenote-body{max-height:24em;overflow:auto;-webkit-mask-image:none;mask-image:none}
+body.ih-ap .wp-block-post-content > svg.ih-thread{position:absolute;left:0;top:0;width:1px;height:1px;max-width:none;margin:0 !important;overflow:visible;pointer-events:none}
+.ih-thread path{fill:none;stroke:var(--wp--preset--color--accent-3);stroke-width:1;opacity:.85;stroke-dasharray:1600;animation:ih-ap-draw .5s ease-out}
+@keyframes ih-ap-draw{from{stroke-dashoffset:1600}to{stroke-dashoffset:0}}
+
+/* The list of notes, set as the apparatus of an edition. */
+body.ih-ap .wp-block-post-content h2#notes{border-top:3px double var(--wp--preset--color--accent-3);padding-top:.8em;text-align:center;font-variant-caps:all-small-caps;letter-spacing:.2em}
+body.ih-ap .wp-block-post-content ol.ih-apparatus{border-top:3px double var(--wp--preset--color--accent-3);padding-top:1em}
+@media (min-width:900px){body.ih-ap .wp-block-post-content ol.ih-footnotes{column-rule:1px solid var(--wp--preset--color--accent-6)}}
+body.ih-ap .wp-block-post-content .ih-footnotes li{line-height:1.55;padding-inline-start:.2em;scroll-margin-top:100px}
+body.ih-ap .ih-footnotes li::marker{font-family:var(--wp--preset--font-family--sabon);font-variant-numeric:lining-nums;color:var(--wp--preset--color--accent-2)}
+body.ih-ap .ih-footnotes li:target{background:var(--wp--preset--color--gold-tint);box-shadow:-3px 0 0 var(--wp--preset--color--accent-2)}
+body.ih-ap .ih-footnotes a[href^="#fnref-"]{display:inline-block;min-height:24px;margin-inline-start:.4em;padding:0 6px;white-space:nowrap;text-decoration:none;font-variant-caps:all-small-caps;letter-spacing:.08em;color:var(--wp--preset--color--accent-2)}
+body.ih-ap .ih-footnotes a[href^="#fnref-"]:is(:hover,:focus-visible){background:var(--wp--preset--color--gold-tint)}
+/* The sentence the reader left, shown for a moment on the way back. */
+.ih-return{background:var(--wp--preset--color--gold-tint);box-shadow:0 2px 0 var(--wp--preset--color--accent-3)}
+
+/* Citations in the notes. */
+body.ih-ap .ih-ref-au{font-variant-caps:small-caps;letter-spacing:.03em}
+
+@media (prefers-reduced-motion:reduce){
+	body.ih-ap .ih-fnref a::after,body.ih-ap .wp-block-post-content a,.ih-thread path,body.ih-ap .ih-fntip{transition:none !important;animation:none !important}
+}
+@media print{
+	.ih-thread,body.ih-ap a.ih-ext::after{display:none}
+}
