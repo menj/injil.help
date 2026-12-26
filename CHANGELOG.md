@@ -2,6 +2,17 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.70.0
+
+Quotations and verses.
+
+- Added: `inc/quotations.php`, `assets/css/quotations.css`, `assets/js/quotations.js` and the option `quotations` (Theme Options > Reading > Quotations and verses, default on). All rules sit under `body.ih-qv`, on single posts and pages, not the front page.
+- Changed: verse numbers are old-style figures, rubric for the gospel and lapis for Qur'an references, in place of the pills.
+- Changed: on a page where each verse has its own line, such as the Qur'an passages and the Gospel of Thomas, the number hangs in the margin.
+- Changed: a quotation stands under a large rubric mark, ink italic, with its source on its own line in small capitals.
+- Changed: a Qur'anic verse shown in Arabic with its translation is framed in gold with a star at each corner.
+- Added: a small "Greek" tag before Greek words in the running text.
+
 ## 3.69.0
 
 Pseudepigrapha numbered and linked like the canonical texts.

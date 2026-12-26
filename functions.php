@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'INJIL_HELP_VERSION', '3.69.0' );
+define( 'INJIL_HELP_VERSION', '3.70.0' );
 
 // PHP 8.4 or later (3.52.0). WordPress already refuses to install or switch to the theme on an older PHP
 // through the "Requires PHP" header; this covers a theme copied in by hand. The site keeps its parent theme.
@@ -31,7 +31,7 @@ if ( PHP_VERSION_ID < ( defined( 'INJIL_HELP_PHP_MIN_ID' ) ? INJIL_HELP_PHP_MIN_
  */
 function injil_help_theme_files() {
 	return array(
-		'load' => array( 'options', 'starter-content', 'journal', 'supersede', 'seo', 'schema', 'rank-math', 'share', 'contextual-links', 'security', 'login', 'favicon', 'social', 'progress', 'unlist', 'search-permalinks', 'error-pages', 'article', 'toc', 'pexels', 'a11y', 'justify', 'endmark', 'footnote-tips', 'margin-notes', 'section-nav', 'reading-controls', 'hide-login', 'hreflang', 'dropcap', 'bible-links', 'abstract-box', 'citepress', 'read-more', 'synoptic', 'sitemap', 'chapter-deco', 'pullquote', 'apparatus', 'typography', 'pseudepigrapha' ),
+		'load' => array( 'options', 'starter-content', 'journal', 'supersede', 'seo', 'schema', 'rank-math', 'share', 'contextual-links', 'security', 'login', 'favicon', 'social', 'progress', 'unlist', 'search-permalinks', 'error-pages', 'article', 'toc', 'pexels', 'a11y', 'justify', 'endmark', 'footnote-tips', 'margin-notes', 'section-nav', 'reading-controls', 'hide-login', 'hreflang', 'dropcap', 'bible-links', 'abstract-box', 'citepress', 'read-more', 'synoptic', 'sitemap', 'chapter-deco', 'pullquote', 'apparatus', 'typography', 'pseudepigrapha', 'quotations' ),
 		'also' => array( 'starter-content-pages', 'gospel-islam', 'tafsir', 'quran-jesus', 'images', 'schema-content', 'schema-extend', 'security-detector', 'unlist-admin', 'error-page-html' ),
 	);
 }
