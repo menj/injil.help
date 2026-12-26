@@ -2,6 +2,10 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.71.0
+
+- Added: the Journal post "Not in me but in him who sent me", on Jesus as the one sent in John's gospel, dated 26 Jan 2027 so that it publishes on that day. Papyrus 66 is its image.
+
 ## 3.70.1
 
 Faults found in an audit of the live site.
