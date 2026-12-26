@@ -2,6 +2,18 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.70.1
+
+Faults found in an audit of the live site.
+
+- Fixed: the parallax moved home page cards up and down in turn until they covered each other. Cards no longer move.
+- Fixed: small gold text on the green hero and footer had a contrast of 2.98:1. It now uses the gold tint.
+- Fixed: the contextual linker linked "injil" inside "injil.help". A phrase that is part of a domain name is left alone.
+- Fixed: a short paragraph with a drop cap let the next heading wrap beside the initial.
+- Fixed: the labels and glosses of the open phone menu sat at different indents, and the entries ran off the left edge.
+- Fixed: the breadcrumb and the section list were justified, with wide gaps on phones.
+- Fixed: a citation gave the account's log-in name as the author. The site name is used when the account has no name of its own.
+
 ## 3.70.0
 
 Quotations and verses.

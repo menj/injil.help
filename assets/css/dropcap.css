@@ -4,6 +4,8 @@
  * the text is read whole. "arch" sets the letter under a pointed arch, a lancet window and a mihrab at once, with a small three-lobed finial; "plain" sets the
  * letter large. Colours follow the palette.
  */
+/* The paragraph holds its initial, so a short one does not let the next heading wrap beside it. */
+body.ih-dropcap .wp-block-post-content > :is(p:first-child, .ih-breadcrumb + p, p[class*="is-style-label-"] + p):not([class*="ih-"], [class*="is-style"], .has-text-align-center, [dir="rtl"], :lang(ar), :has(> .ih-v:first-child)) { display: flow-root; }
 body.ih-dropcap .wp-block-post-content > :is(p:first-child, .ih-breadcrumb + p, p[class*="is-style-label-"] + p):not([class*="ih-"], [class*="is-style"], .has-text-align-center, [dir="rtl"], :lang(ar), :has(> .ih-v:first-child))::first-letter {
 	float: left;
 	font-family: var(--ih-display, inherit);

@@ -92,6 +92,13 @@ function injil_help_cite_authors( $post ): array {
 	} else {
 		$names[] = sanitize_text_field( (string) get_the_author_meta( 'display_name', (int) $post->post_author ) );
 	}
+	if ( ! $guest ) {
+		// An account that was never given a name shows its log-in name; cite the site instead.
+		$login = (string) get_the_author_meta( 'user_login', (int) $post->post_author );
+		$host  = (string) wp_parse_url( home_url(), PHP_URL_HOST );
+		$label = (string) strtok( (string) preg_replace( '/^www\./i', '', $host ), '.' );
+		$names = array_filter( $names, static fn( $n ) => 0 !== strcasecmp( $n, $login ) && 0 !== strcasecmp( $n, $label ) );
+	}
 	$names = array_values( array_filter( $names ) );
 	return (array) apply_filters( 'injil_help_cite_authors', $names ?: array( html_entity_decode( get_bloginfo( 'name' ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ), $post );
 }
