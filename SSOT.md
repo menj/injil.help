@@ -136,6 +136,7 @@ Constants read from `wp-config.php`: `INJIL_HELP_SECURITY_LOCK`, `INJIL_HELP_ALL
 ## Built-in plugin features (3.21.0)
 
 - Every article carries at least one pullquote (owner, 24 Dec 2026): a sentence of the article word for word. The design is the green plaque of `assets/css/pullquote.css`, drawn from the front-page cover. Exempt: reference lists, reproduced texts, tables of data and the notices of the site, listed in `tests/pullquote-test.php`.
+- Scholarly apparatus (3.67.0, owner approved from a mock-up, 26 December 2026): notes and links are set as in a critical edition, with square corners and numbers in the text face. Red marks note numbers, gold marks rules and the active state, green marks links, lapis dots mark Bible references. In a note, mark a cited author with `span.ih-ref-au` and a book title with `<em>`.
 - Chapter art (3.64.0, 3.64.2): the band must never sit behind or over the text; keep it ornamental and slim.
 - Chapter art (3.64.0): the picture is a stock photograph of tilework chosen by the owner. It is `assets/images/tilework.webp`, part of the theme by the owner's decision (20 December 2026). The owner holds the stock licence and is responsible for it covering this use; no credit is required.
 - The Basmala (3.63.0): `assets/images/basmala.svg` by baba66, German Wikipedia, 22 Mar 2006, cc-by-sa 2.0 de and GFDL. Keep the file unchanged and keep the credit on the credits page; an edited copy would carry the same licences. It opens the Introduction to The Gospel According to Islam (owner decision, 20 December 2026: "you choose").

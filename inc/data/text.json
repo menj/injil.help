@@ -93,6 +93,9 @@
         "label": "Read next"
     },
     "markup": {
+        "note_label": "Note",
+        "note_more": "Select the number to read in full ↓",
+        "note_return": "↑ text",
         "consensus": "Scholarly consensus",
         "minority": "Minority view",
         "islamic": "Islamic position",

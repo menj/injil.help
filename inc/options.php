@@ -136,6 +136,7 @@ function injil_help_option_defaults() {
 		'gate_exclude_posts' => '',
 		'gate_skip_logged_in' => 0,
 		'cite_orcid'       => '',
+		'apparatus'        => 1,
 		'fn_tooltips'      => 1,
 		'margin_notes'     => 1,
 		'section_nav'      => 1,
@@ -299,6 +300,7 @@ function injil_help_sanitize_options( $in ) {
 	$out['gate_exclude_posts'] = implode( ', ', array_filter( array_map( 'absint', preg_split( '/[\s,]+/', (string) ( $in['gate_exclude_posts'] ?? '' ) ) ?: array() ) ) );
 	$out['gate_skip_logged_in'] = empty( $in['gate_skip_logged_in'] ) ? 0 : 1;
 	$out['cite_orcid']        = mb_substr( sanitize_text_field( $in['cite_orcid'] ?? '' ), 0, 40 );
+	$out['apparatus']      = empty( $in['apparatus'] ) ? 0 : 1;
 	$out['fn_tooltips']    = empty( $in['fn_tooltips'] ) ? 0 : 1;
 	$out['margin_notes']     = empty( $in['margin_notes'] ) ? 0 : 1;
 	$out['chapter_deco']     = empty( $in['chapter_deco'] ) ? 0 : 1;
@@ -906,6 +908,10 @@ function injil_help_render_options() {
 				injil_help_ui_toggle( $o, 'endmark_mobile_hide', __( 'Hide it on phones', 'injil-help' ), __( 'Under 768 pixels wide.', 'injil-help' ) );
 				injil_help_ui_toggle( $o, 'endmark_amp', __( 'Leave it out of AMP pages', 'injil-help' ), __( 'Applies only when an AMP plugin is active.', 'injil-help' ) );
 				injil_help_ui_toggle( $o, 'endmark_schema', __( 'Add schema.org JSON-LD for the mark', 'injil-help' ), __( 'A small WebPageElement that is part of the page. Off by default.', 'injil-help' ) );
+				injil_help_ui_card_close();
+
+				injil_help_ui_card_open( __( 'Scholarly apparatus', 'injil-help' ), __( 'Note numbers, the gloss and margin notes, the list of notes, links in the text and citations are set as in a critical edition.', 'injil-help' ) );
+				injil_help_ui_toggle( $o, 'apparatus', __( 'Use the apparatus design', 'injil-help' ), __( 'Off returns the plainer look. The notes work the same way either way.', 'injil-help' ) );
 				injil_help_ui_card_close();
 
 				injil_help_ui_card_open( __( 'Footnote tooltips', 'injil-help' ), __( 'Pointing at or tabbing to a note number shows the note beside it. A click or a tap still goes to the note.', 'injil-help' ) );
