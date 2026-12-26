@@ -136,6 +136,7 @@ Constants read from `wp-config.php`: `INJIL_HELP_SECURITY_LOCK`, `INJIL_HELP_ALL
 ## Built-in plugin features (3.21.0)
 
 - Every article carries at least one pullquote (owner, 24 Dec 2026): a sentence of the article word for word. The design is the green plaque of `assets/css/pullquote.css`, drawn from the front-page cover. Exempt: reference lists, reproduced texts, tables of data and the notices of the site, listed in `tests/pullquote-test.php`.
+- Pseudepigrapha (3.69.0, owner instruction, 26 December 2026): they are numbered and anchor linked the same way the canonical texts are. A new passage woven into a section starts `- [status] <strong>Source N.</strong>` so that it is numbered and anchored; a saying of Thomas in a full-text file starts `[s:N]`.
 - Typography and colour (3.68.0, owner approved from a mock-up, 26 December 2026): text in Sabon, the eight-pointed star as section mark, the parchment colour unchanged, no paper grain and no dark mode (dark mode deferred). Gold is for rules and ornaments, never for text. Full text width stays.
 - Scholarly apparatus (3.67.0, owner approved from a mock-up, 26 December 2026): notes and links are set as in a critical edition, with square corners and numbers in the text face. Red marks note numbers, gold marks rules and the active state, green marks links, lapis dots mark Bible references. In a note, mark a cited author with `span.ih-ref-au` and a book title with `<em>`.
 - Chapter art (3.64.0, 3.64.2): the band must never sit behind or over the text; keep it ornamental and slim.

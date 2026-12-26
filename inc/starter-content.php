@@ -42,7 +42,9 @@ function injil_help_markup_to_blocks( $lines ) {
 	$flushed  = 0; // notes already printed by an earlier [notes] token on this page
 	$verse    = 0; // "[v]" verse breaks, numbered per page
 	$footnote = function ( $text ) use ( &$notes, &$flushed, &$verse ) {
-		// "[v]" opens a numbered verse; "[qS:A]" marks a Qur'anic verse by chapter and verse.
+		// "[v]" opens a numbered verse; "[qS:A]" marks a Qur'anic verse by chapter and verse;
+		// "[s:N]" numbers saying N of the Gospel of Thomas, at #saying-N.
+		$text = preg_replace( '/\[s:(\d+)\]/', '<span class="ih-v" id="saying-$1">$1</span>', $text );
 		$text = preg_replace_callback(
 			'/\[v\]/',
 			function () use ( &$verse ) {
@@ -101,7 +103,13 @@ function injil_help_markup_to_blocks( $lines ) {
 				$badge = '<span class="ih-badge">' . esc_html( $status[ $m[1] ] ) . '</span> ';
 				$item  = substr( $item, strlen( $m[0] ) );
 			}
-			$item = $badge . wp_kses_post( $footnote( $item ) );
+			// A numbered item takes its number first, ahead of the badge, as a verse does.
+			$lead = '';
+			if ( 0 === strpos( $item, '[v]' ) ) {
+				$lead = $footnote( '[v]' );
+				$item = substr( $item, 3 );
+			}
+			$item = $lead . $badge . wp_kses_post( $footnote( $item ) );
 			if ( $class ) {
 				$out .= '<!-- wp:list-item {"className":"' . $class . "\"} -->\n<li class=\"" . $class . '">' . $item . "</li>\n<!-- /wp:list-item -->";
 			} else {

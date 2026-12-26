@@ -2,6 +2,16 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.69.0
+
+Pseudepigrapha numbered and linked like the canonical texts.
+
+- Changed: in the 27 sections, each passage from the Gospel of Thomas, the infancy gospels, the early writings and the substitution witnesses carries the next verse number of its page and an anchor named after its source (`#thomas-79`, `#infancy-james-4`). The label of a Thomas saying links to its translation.
+- Changed: each saying on the two Gospel of Thomas pages is numbered at `#saying-N`.
+- Changed: the bonus epistle is set in numbered, anchored verses.
+- Added: citations such as "Thomas 79", "saying 3", "Protevangelium of James 4" or "1 Clement 13:2" link to the passage (`inc/pseudepigrapha.php`), under the same setting as Bible references. A passage the website does not carry is not linked.
+- Added: the number a link leads to is lit; `tests/pseudepigrapha-test.php`.
+
 ## 3.68.0
 
 Typography and colour.
