@@ -64,7 +64,7 @@ function injil_help_ctx_patterns( $keys ) {
 				$alts[] = str_replace( ' ', '(?:\s|&nbsp;|&\\#160;|\x{00A0})+', $alt );
 			}
 			// A whole phrase: no letter or digit on either side, and never part of an entity.
-			$pattern = '/(?<![\p{L}\p{N}&#])(?:' . implode( '|', $alts ) . ')(?![\p{L}\p{N}])/iu';
+			$pattern = '/(?<![\p{L}\p{N}&#])(?<![\p{L}\p{N}]\.)(?:' . implode( '|', $alts ) . ')(?![\p{L}\p{N}]|\.[\p{L}\p{N}])/iu';
 			if ( false !== @preg_match( $pattern, '' ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- the failure is handled here.
 				$patterns[] = $pattern;
 			} elseif ( count( $part ) > 1 ) {

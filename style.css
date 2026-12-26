@@ -5,7 +5,7 @@ Description: Custom child theme of Twenty Twenty-Five built for one site, The Ri
 Author: MENJ
 Author URI: https://menj.blog
 Template: twentytwentyfive
-Version: 3.70.0
+Version: 3.70.1
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 8.4
@@ -337,7 +337,7 @@ body .wp-block-post-content.is-layout-constrained > :where(h3,h4){margin-block-s
 .ih-section-head h1,.ih-section-head h2,.ih-numeral{font-family:var(--ih-display);font-weight:400;letter-spacing:.01em}
 .ih-k,.ih-eyebrow,.ih-chapter-head,p[class*="is-style-label-"]{font-family:var(--ih-sans)}
 .ih-k,.ih-eyebrow{letter-spacing:.14em}
-.ih-cover-gloss{font-size:26px !important;color:var(--wp--preset--color--accent-3) !important;margin-bottom:var(--wp--preset--spacing--20) !important}
+.ih-cover-gloss{font-size:26px !important;color:var(--wp--preset--color--gold-tint) !important;margin-bottom:var(--wp--preset--spacing--20) !important}
 .ih-cover-title{text-wrap:balance}
 .ih-footer .ih-gloss{color:var(--wp--preset--color--accent-3)}
 
@@ -452,7 +452,7 @@ img,video,iframe{max-width:100%;height:auto}
 .ih-nav .wp-block-navigation__responsive-container.is-menu-open{background:var(--wp--preset--color--base);color:var(--wp--preset--color--contrast);padding:var(--wp--preset--spacing--30) var(--wp--preset--spacing--30)}
 .ih-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container{display:grid !important;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:6px !important;width:100%;flex-wrap:wrap !important}
 .ih-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item{width:100%}
-.ih-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content{width:100%;padding:12px 16px !important;white-space:normal;font-size:17px;background:var(--wp--preset--color--accent-5);border-radius:var(--ih-r-md)}
+.ih-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content{width:100%;box-sizing:border-box;padding:12px 16px !important;white-space:normal;font-size:17px;background:var(--wp--preset--color--accent-5);border-radius:var(--ih-r-md)}
 .ih-nav .wp-block-navigation__responsive-container.is-menu-open .ih-gloss{font-size:14px}
 .ih-nav .wp-block-navigation__responsive-container.is-menu-open .ih-gloss.ih-ar{font-size:18px}
 .ih-nav .wp-block-navigation__responsive-container-close{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center}
@@ -509,3 +509,11 @@ img,video,iframe{max-width:100%;height:auto}
  .ih-nav .wp-block-navigation-item__content,.wp-block-button__link{min-height:44px}
  .ih-entry h3 a,.ih-full a{padding-block:4px}
 }
+
+/* 3.70.1 */
+/* Small gold text on the green of the hero and the footer was 2.98:1; the gold tint passes. */
+.ih-footer .ih-eyebrow,.ih-footer .ih-gloss,.ih-cover .ih-eyebrow,.ih-cover .ih-gloss:not(.ih-btn-gloss .ih-gloss){color:var(--wp--preset--color--gold-tint)}
+/* The open phone menu: the English label and its gloss share one edge. */
+.ih-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__label,.ih-nav .wp-block-navigation__responsive-container.is-menu-open .ih-gloss{align-items:flex-start;text-align:left}
+/* Short items in narrow columns are not justified. */
+.wp-block-post-content :is(.ih-breadcrumb,.ih-secnav) li{text-align:start;hyphens:manual;-webkit-hyphens:manual}
