@@ -3,7 +3,7 @@ Tags: blog, one-column, custom-colors, editor-style, full-site-editing, block-pa
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 8.4
-Stable tag: 3.67.0
+Stable tag: 3.68.0
 Template: twentytwentyfive
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -183,6 +183,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * Say so in the site's privacy policy if you switch remote plates on.
 
 == Changelog ==
+= 3.68.0 =
+* Typography and colour on posts and pages: four distinct heading levels, ruled claim labels, quotations ruled in lapis, hairline tables, a star section break and small capitals for BCE, CE and AH. Theme Options > Reading switches it off.
+
 = 3.67.0 =
 * The scholarly apparatus: new note numbers, a gloss beside each number, margin notes as a marginal gloss, a list of notes set as in a critical edition, new links in the text and marked citations. Theme Options > Reading switches it off.
 
@@ -713,6 +716,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * New screenshot.
 
 == Upgrade Notice ==
+
+= 3.68.0 =
+New typography for posts and pages. Upload the whole theme. No page update is needed.
 
 = 3.67.0 =
 A new design for notes and links. Upload the whole theme, then press "Update all pages from the theme" for the citation styling.

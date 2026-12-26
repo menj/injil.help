@@ -2,6 +2,17 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.68.0
+
+Typography and colour.
+
+- Added: `inc/typography.php`, `assets/css/typography.css`, `assets/js/typography.js` and the option `typography` (Theme Options > Reading > Typography and colour, default on). All rules sit under `body.ih-ty`, on single posts and pages, not the front page.
+- Changed: page titles in Kagnue over a double rule; second-level headings in italic with the star; third-level in small capitals; fourth-level in red italic.
+- Changed: claim labels are ruled small capitals in place of pills.
+- Changed: quotations carry a lapis rule in place of the tinted box; comparison tables are hairline-ruled with small-capital headings; a plain section break is a gold rule with the eight-pointed star.
+- Changed: BCE, CE and AH are set in small capitals.
+- Unchanged: the text face (Sabon), the parchment colour and the text width.
+
 ## 3.67.0
 
 The scholarly apparatus.
