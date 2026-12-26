@@ -137,6 +137,7 @@ function injil_help_option_defaults() {
 		'gate_skip_logged_in' => 0,
 		'cite_orcid'       => '',
 		'apparatus'        => 1,
+		'typography'       => 1,
 		'fn_tooltips'      => 1,
 		'margin_notes'     => 1,
 		'section_nav'      => 1,
@@ -300,6 +301,7 @@ function injil_help_sanitize_options( $in ) {
 	$out['gate_exclude_posts'] = implode( ', ', array_filter( array_map( 'absint', preg_split( '/[\s,]+/', (string) ( $in['gate_exclude_posts'] ?? '' ) ) ?: array() ) ) );
 	$out['gate_skip_logged_in'] = empty( $in['gate_skip_logged_in'] ) ? 0 : 1;
 	$out['cite_orcid']        = mb_substr( sanitize_text_field( $in['cite_orcid'] ?? '' ), 0, 40 );
+	$out['typography']     = empty( $in['typography'] ) ? 0 : 1;
 	$out['apparatus']      = empty( $in['apparatus'] ) ? 0 : 1;
 	$out['fn_tooltips']    = empty( $in['fn_tooltips'] ) ? 0 : 1;
 	$out['margin_notes']     = empty( $in['margin_notes'] ) ? 0 : 1;
@@ -912,6 +914,10 @@ function injil_help_render_options() {
 
 				injil_help_ui_card_open( __( 'Scholarly apparatus', 'injil-help' ), __( 'Note numbers, the gloss and margin notes, the list of notes, links in the text and citations are set as in a critical edition.', 'injil-help' ) );
 				injil_help_ui_toggle( $o, 'apparatus', __( 'Use the apparatus design', 'injil-help' ), __( 'Off returns the plainer look. The notes work the same way either way.', 'injil-help' ) );
+				injil_help_ui_card_close();
+
+				injil_help_ui_card_open( __( 'Typography and colour', 'injil-help' ), __( 'On posts and pages: heading levels, claim labels, quotations, tables and section breaks. The front page is not changed.', 'injil-help' ) );
+				injil_help_ui_toggle( $o, 'typography', __( 'Use the new typography', 'injil-help' ), __( 'The text face and the column width stay as they are either way.', 'injil-help' ) );
 				injil_help_ui_card_close();
 
 				injil_help_ui_card_open( __( 'Footnote tooltips', 'injil-help' ), __( 'Pointing at or tabbing to a note number shows the note beside it. A click or a tap still goes to the note.', 'injil-help' ) );
