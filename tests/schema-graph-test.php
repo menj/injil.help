@@ -613,6 +613,12 @@ function ih_check_speakable( $where, $graph, $content, $is_front ) {
 foreach ( $defs as $def ) {
 	$p               = $by[ $def['path'] ];
 	$p->post_content = injil_help_page_content( $def );
+	// An anchor must name one place on its page.
+	preg_match_all( '/\sid="([^"]+)"/', $p->post_content, $ids );
+	$twice = array_keys( array_filter( array_count_values( $ids[1] ), static fn( $c ) => $c > 1 ) );
+	if ( $twice ) {
+		ih_fail( $def['path'], 'repeated id: ' . implode( ', ', $twice ) );
+	}
 	$GLOBALS['ih_post'] = $p;
 	$GLOBALS['ih_rm']   = false;
 	$graph = injil_help_schema_graph();

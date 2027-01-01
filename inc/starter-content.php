@@ -41,7 +41,8 @@ function injil_help_markup_to_blocks( $lines ) {
 	// Replace {{fn:...}} with a numbered superscript link and collect the note.
 	$flushed  = 0; // notes already printed by an earlier [notes] token on this page
 	$verse    = 0; // "[v]" verse breaks, numbered per page
-	$footnote = function ( $text ) use ( &$notes, &$flushed, &$verse ) {
+	$quran    = array(); // Qur'an verses already anchored on this page
+	$footnote = function ( $text ) use ( &$notes, &$flushed, &$verse, &$quran ) {
 		// "[v]" opens a numbered verse; "[qS:A]" marks a Qur'anic verse by chapter and verse;
 		// "[s:N]" numbers saying N of the Gospel of Thomas, at #saying-N.
 		$text = preg_replace( '/\[s:(\d+)\]/', '<span class="ih-v" id="saying-$1">$1</span>', $text );
@@ -55,8 +56,12 @@ function injil_help_markup_to_blocks( $lines ) {
 		);
 		$text = preg_replace_callback(
 			'/\[q(\d+):(\d+)\]/',
-			function ( $m ) {
-				return '<span class="ih-v ih-vq" id="q' . $m[1] . '-' . $m[2] . '">' . $m[1] . ':' . $m[2] . '</span>';
+			function ( $m ) use ( &$quran ) {
+				// A verse quoted twice on a page is anchored where it first appears.
+				$id = 'q' . $m[1] . '-' . $m[2];
+				$at = isset( $quran[ $id ] ) ? '' : ' id="' . $id . '"';
+				$quran[ $id ] = true;
+				return '<span class="ih-v ih-vq"' . $at . '>' . $m[1] . ':' . $m[2] . '</span>';
 			},
 			$text
 		);
