@@ -2,6 +2,10 @@
 
 All notable changes to The Injil theme. The `Changelog` section of `readme.txt` mirrors this file; `UPGRADING.md` says what each release means for an existing site. Versions follow `Version:` in `style.css` and the tag on `main`.
 
+## 3.71.1
+
+- Fixed: section 19 (the rich man) quotes Qur'an 5:72 and 5:73 twice and gave both copies the same anchor. The first copy alone is anchored. `tests/schema-graph-test.php` now fails on a repeated id on any starter page.
+
 ## 3.71.0
 
 - Added: the Journal post "Not in me but in him who sent me", on Jesus as the one sent in John's gospel, dated 26 Jan 2027 so that it publishes on that day. Papyrus 66 is its image.

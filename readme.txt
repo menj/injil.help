@@ -3,7 +3,7 @@ Tags: blog, one-column, custom-colors, editor-style, full-site-editing, block-pa
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 8.4
-Stable tag: 3.71.0
+Stable tag: 3.71.1
 Template: twentytwentyfive
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -183,6 +183,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * Say so in the site's privacy policy if you switch remote plates on.
 
 == Changelog ==
+= 3.71.1 =
+* Fix: a Qur'an verse quoted twice on a page no longer carries the same anchor twice.
+
 = 3.71.0 =
 * New Journal post, dated 26 Jan 2027: Jesus as the one sent in John's gospel.
 
@@ -728,6 +731,9 @@ The theme sets no cookies and loads no scripts, fonts or styles from another ser
 * New screenshot.
 
 == Upgrade Notice ==
+
+= 3.71.1 =
+Upload the whole theme, then press "Update all pages from the theme".
 
 = 3.71.0 =
 One new Journal post, scheduled for 26 Jan 2027. Upload the whole theme, then press "Update all pages from the theme" for its image.
