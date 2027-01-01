@@ -4,7 +4,7 @@ All notable changes to The Injil theme. The `Changelog` section of `readme.txt` 
 
 ## 3.71.1
 
-- Fixed: section 12 quotes Qur'an 5:72 and 5:73 twice and gave both copies the same anchor. The first copy alone is anchored. `tests/schema-graph-test.php` now fails on a repeated id on any starter page.
+- Fixed: section 19 (the rich man) quotes Qur'an 5:72 and 5:73 twice and gave both copies the same anchor. The first copy alone is anchored. `tests/schema-graph-test.php` now fails on a repeated id on any starter page.
 
 ## 3.71.0
 
